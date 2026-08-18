@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Start of cometstartechnologieslimited Zendesk Widget script -->
+<script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=bae13b94-fc17-4a1f-89fa-f591258130d2"> 
+</script>
+<!-- End of cometstartechnologieslimited Zendesk Widget script -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --red:#af0e0e; --red-l:#d41212; --red-d:#8a0b0b;
+  --blue:#033579; --blue-l:#0549a8; --blue-d:#022660;
+  --black:#033579; --near:#022660;
+  --deep:#021d4d;
+  --white:#fff; --grey:#f4f7fc; --grey2:#e9eff8;
+  --text:#0d1b33; --muted:#61738f;
+  /* hero type scale — one source of truth */
+  --hfs: clamp(1.7rem, 4.6vw, 3.9rem);
+  --hlh: 1.06;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em;line-height:.92;text-transform:uppercase;}
+h1,h2,h3,h4{font-family:'Archivo Black',sans-serif;line-height:1;letter-spacing:-.01em;}
+
+/* ── KEYFRAMES ── */
+@keyframes cardUp{
+  0%   {opacity:0; transform:translateY(240px) rotate(calc(var(--rot,0deg) * .3)) scale(.82);}
+  45%  {opacity:1; transform:translateY(-34px) rotate(calc(var(--rot,0deg) * 1.14)) scale(1.05);}
+  62%  {transform:translateY(12px) rotate(calc(var(--rot,0deg) * .93)) scale(.985);}
+  76%  {transform:translateY(-12px) rotate(calc(var(--rot,0deg) * 1.05)) scale(1.015);}
+  88%  {transform:translateY(4px) rotate(calc(var(--rot,0deg) * .98)) scale(.996);}
+  95%  {transform:translateY(-2px) rotate(calc(var(--rot,0deg) * 1.01)) scale(1.002);}
+  100% {opacity:1; transform:translateY(0) rotate(var(--rot,0deg)) scale(1);}
+}
+@keyframes starDown{
+  0%{opacity:0;transform:translateY(-120px) scale(.3) rotate(-90deg);}
+  70%{transform:translateY(8px) scale(1.15) rotate(10deg);}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);}
+}
+@keyframes textUp{from{opacity:0;transform:translateY(38px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(var(--rot,0deg));}50%{transform:translateY(-14px) rotate(var(--rot,0deg));}}
+@keyframes twinkle{0%,100%{opacity:.85;transform:scale(1) rotate(0deg);}50%{opacity:1;transform:scale(1.15) rotate(14deg);}}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes barGrow{from{width:0;}to{width:var(--w);}}
+@keyframes spinSlow{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+/* ── SCROLL REVEAL (pop up) ── */
+.pop{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop.in{opacity:1;transform:translateY(0) scale(1);}
+.pop-l{opacity:0;transform:translateX(-50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop-l.in{opacity:1;transform:translateX(0);}
+.pop-r{opacity:0;transform:translateX(50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop-r.in{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.09s!important;} .d2{transition-delay:.18s!important;}
+.d3{transition-delay:.27s!important;} .d4{transition-delay:.36s!important;}
+.d5{transition-delay:.45s!important;} .d6{transition-delay:.54s!important;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:74px;padding:0 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border-bottom:1px solid rgba(3,53,121,.08);transition:box-shadow .35s;}
+nav.scrolled{box-shadow:0 4px 26px rgba(3,53,121,.09);}
+.logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;}
+.logo img{display:block;height:44px;width:auto;}
+
+/* nav links */
+.nav-links{display:flex;gap:.35rem;list-style:none;align-items:center;}
+.nav-links > li{position:static;}
+.nav-links > li > a{font-size:.86rem;font-weight:600;color:var(--text);text-decoration:none;
+  padding:.55rem .85rem;border-radius:9px;display:flex;align-items:center;gap:.35rem;
+  transition:background .28s,color .28s;white-space:nowrap;}
+.nav-links > li > a:hover,.nav-links > li.open > a{background:rgba(3,53,121,.06);color:var(--blue);}
+.nav-links > li > a .caret{font-size:.55rem;opacity:.55;transition:transform .3s;}
+.nav-links > li.open > a .caret{transform:rotate(180deg);}
+
+/* ── MEGA DROPDOWN ── */
+.mega{position:fixed;top:74px;left:4%;right:4%;background:#fff;border-radius:16px;
+  border:1px solid rgba(3,53,121,.09);box-shadow:0 22px 60px rgba(3,53,121,.14);
+  padding:1.5rem;opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility .3s;
+  z-index:999;}
+.mega.show{opacity:1;visibility:visible;transform:translateY(0);}
+/* invisible bridge above the panel so the pointer never crosses dead space */
+.mega::before{content:'';position:absolute;top:-22px;left:-4%;right:-4%;height:24px;}
+/* each trigger keeps a hover zone extending to the panel */
+.nav-links > li[data-menu]{position:relative;}
+.nav-links > li[data-menu]::after{content:'';position:absolute;left:-6px;right:-6px;top:100%;
+  height:22px;display:none;}
+.nav-links > li[data-menu]:hover::after,
+.nav-links > li[data-menu].open::after{display:block;}
+.mega-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:2rem;}
+.mega-side{background:linear-gradient(150deg,var(--blue),var(--deep));border-radius:13px;
+  padding:1.4rem;color:#fff;display:flex;flex-direction:column;justify-content:space-between;}
+.mega-side h4{font-family:'Archivo Black',sans-serif;font-size:1.02rem;line-height:1.2;margin-bottom:.5rem;}
+.mega-side p{font-size:.74rem;line-height:1.6;color:rgba(255,255,255,.6);margin-bottom:1.1rem;}
+.mega-side a{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;
+  color:#fff;text-decoration:none;background:var(--red);padding:.5rem 1rem;border-radius:50px;
+  width:fit-content;transition:all .3s;}
+.mega-side a:hover{background:var(--red-l);transform:translateX(3px);}
+.mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;align-content:start;}
+.mega-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:10px;
+  text-decoration:none;transition:background .25s,transform .25s;}
+.mega-item:hover{background:rgba(3,53,121,.05);transform:translateX(3px);}
+.mega-item:hover .mi-ic{transform:scale(1.1);}
+.mi-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;flex-shrink:0;transition:transform .3s;}
+.mi-red{background:rgba(175,14,14,.09);color:var(--red);}
+.mi-blue{background:rgba(3,53,121,.08);color:var(--blue);}
+.mi-green{background:rgba(5,150,105,.09);color:#059669;}
+.mi-gold{background:rgba(217,119,6,.1);color:#d97706;}
+.mi-purple{background:rgba(124,58,237,.09);color:#7c3aed;}
+.mi-teal{background:rgba(8,145,178,.09);color:#0891b2;}
+.mi-txt b{display:block;font-size:.78rem;font-weight:700;color:var(--text);line-height:1.25;}
+.mi-txt span{display:block;font-size:.65rem;color:var(--muted);line-height:1.35;margin-top:.1rem;}
+
+/* nav right */
+.nav-cta-group{display:flex;align-items:center;gap:.6rem;}
+.nav-login{font-size:.82rem;font-weight:600;color:var(--blue);text-decoration:none;padding:.45rem 1.05rem;
+  border:1px solid rgba(3,53,121,.2);border-radius:50px;transition:all .3s;white-space:nowrap;}
+.nav-login:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.nav-signup{font-size:.82rem;font-weight:700;color:#fff;text-decoration:none;padding:.48rem 1.2rem;
+  background:var(--red);border-radius:50px;transition:all .3s;white-space:nowrap;}
+.nav-signup:hover{background:var(--red-l);transform:translateY(-1px);box-shadow:0 6px 18px rgba(175,14,14,.42);}
+
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.burger.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.burger.on span:nth-child(2){opacity:0;}
+.burger.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* mobile menu */
+.mob{display:none;position:fixed;top:74px;left:0;right:0;bottom:0;background:#fff;padding:1.2rem 5% 3rem;
+  flex-direction:column;gap:.2rem;z-index:999;overflow-y:auto;border-top:1px solid rgba(3,53,121,.07);}
+.mob.open{display:flex;}
+.mob-group{border-bottom:1px solid rgba(3,53,121,.07);}
+.mob-head{display:flex;align-items:center;justify-content:space-between;padding:.9rem .2rem;
+  font-size:.92rem;font-weight:700;color:var(--text);cursor:pointer;}
+.mob-head i{font-size:.7rem;color:var(--muted);transition:transform .3s;}
+.mob-group.open .mob-head i{transform:rotate(180deg);}
+.mob-sub{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1);
+  display:grid;grid-template-columns:1fr 1fr;gap:.2rem;}
+.mob-group.open .mob-sub{max-height:520px;padding-bottom:.7rem;}
+.mob-sub a{display:flex;align-items:center;gap:.5rem;padding:.55rem .2rem;font-size:.78rem;
+  color:var(--muted);text-decoration:none;border:none;}
+.mob-sub a i{width:22px;height:22px;border-radius:6px;background:rgba(3,53,121,.06);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;}
+.mob > a{color:var(--text);text-decoration:none;font-size:.92rem;font-weight:700;padding:.9rem .2rem;
+  border-bottom:1px solid rgba(3,53,121,.07);}
+.mob-actions{display:flex;gap:.6rem;margin-top:1.2rem;}
+.mob-actions a{flex:1;text-align:center;padding:.75rem;border-radius:50px;font-size:.85rem;
+  font-weight:700;text-decoration:none;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(150deg,#022047 0%,var(--blue) 45%,#02275c 75%,#01152f 100%);
+  min-height:calc(100vh - 74px);position:relative;overflow:hidden;padding:74px 0 0;
+  display:flex;align-items:center;}
+.hero::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:52px 52px;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);z-index:0;}
+.orb-red{background:rgba(175,14,14,.32);}
+.orb-blue{background:rgba(5,73,168,.42);}
+.orb-w{background:rgba(255,255,255,.06);}
+.dark-sec .wrap,.f-wrap{position:relative;z-index:2;}
+
+.hero-grid{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;
+  padding:2.2rem 4% 3.2rem;display:grid;grid-template-columns:.88fr 1.12fr;
+  gap:2.5rem;align-items:center;}
+
+/* ── LEFT TEXT ── */
+.hs-left{position:relative;z-index:3;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:.36rem .95rem;font-size:.72rem;
+  color:rgba(255,255,255,.85);font-weight:500;margin-bottom:1.2rem;min-height:28px;}
+.hero-badge-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite;}
+.txt-slider{position:relative;height:calc(var(--hfs) * var(--hlh) * 3 + .3rem);overflow:hidden;}
+.tslide{position:absolute;inset:0;opacity:0;transform:translateY(100%);pointer-events:none;
+  transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);}
+.tslide.on{opacity:1;transform:translateY(0);pointer-events:auto;}
+.tslide.out{opacity:0;transform:translateY(-100%);}
+.tslide h1,.tslide h2{font-size:var(--hfs);line-height:var(--hlh);color:#fff;margin:0;overflow-wrap:break-word;}
+.tslide h1 em,.tslide h2 em{font-style:normal;color:var(--red);}
+.hero-sub{font-size:.93rem;color:rgba(255,255,255,.58);line-height:1.72;max-width:355px;
+  margin:1rem 0 1.6rem;min-height:3.2em;}
+.hero-btn-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;}
+.btn-pill{background:var(--red);color:#fff;border:none;border-radius:50px;padding:.76rem 1.6rem;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.btn-pill:hover{background:var(--red-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(175,14,14,.45);}
+.btn-arrow{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;border:none;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .35s;
+  text-decoration:none;flex-shrink:0;}
+.btn-arrow:hover{background:var(--red-l);transform:rotate(45deg) translateY(-2px);
+  box-shadow:0 10px 30px rgba(175,14,14,.45);}
+.hero-dots{display:flex;gap:.4rem;margin-top:1.3rem;}
+.hdot{width:24px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);cursor:pointer;
+  overflow:hidden;position:relative;transition:background .3s;border:none;padding:0;}
+.hdot::after{content:'';position:absolute;inset:0;width:0;background:var(--red);border-radius:3px;}
+.hdot.on::after{animation:dotFill 3s linear forwards;}
+.hdot.on{background:rgba(255,255,255,.32);}
+@keyframes dotFill{from{width:0;}to{width:100%;}}
+.hero-users{margin-top:2.2rem;}
+.hu-label{display:flex;align-items:center;gap:.45rem;font-size:.72rem;color:rgba(255,255,255,.48);
+  margin-bottom:.5rem;}
+.hu-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;}
+.hu-row{display:flex;align-items:center;gap:.9rem;}
+.hu-num{font-family:'Archivo Black',sans-serif;font-size:1.7rem;color:#fff;}
+.hu-avatars{display:flex;}
+.hu-av{width:30px;height:30px;border-radius:50%;border:2px solid #022047;margin-left:-9px;
+  display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;
+  font-size:.56rem;font-weight:700;color:#fff;}
+.hu-av:first-child{margin-left:0;}
+
+/* ══ RIGHT: VISUAL SLIDESHOW ══ */
+.vstage{position:relative;width:100%;min-height:clamp(360px,44vw,520px);
+  display:flex;align-items:center;justify-content:center;z-index:3;}
+.vslide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(50px) scale(.94);
+  transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility .5s;}
+.vslide.on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);}
+.vslide.out{opacity:0;transform:translateY(-50px) scale(.94);}
+
+/* ── V1: CARD STACK ── */
+.hero-cards{position:relative;width:clamp(290px,31vw,420px);height:clamp(330px,36vw,460px);}
+.hcard{position:absolute;border-radius:17px;box-shadow:0 32px 74px rgba(0,0,0,.66);opacity:0;}
+.vslide.on .hcard{animation:cardUp 1.05s cubic-bezier(.4,.05,.35,1) forwards;}
+.hcard-1{--rot:-18deg;width:62%;top:34%;left:0;background:linear-gradient(140deg,#0a3f8f,#022047);
+  border:1px solid rgba(255,255,255,.09);z-index:1;}
+.vslide.on .hcard-1{animation-delay:.06s;}
+.hcard-2{--rot:-8deg;width:64%;top:46%;left:14%;background:linear-gradient(140deg,#0e4ba6,#033579);
+  border:1px solid rgba(255,255,255,.11);z-index:2;}
+.vslide.on .hcard-2{animation-delay:.16s;}
+.hcard-3{--rot:11deg;width:78%;top:2%;left:14%;
+  background:linear-gradient(140deg,var(--red-l) 0%,var(--red) 45%,var(--red-d) 100%);z-index:3;}
+.vslide.on .hcard-3{animation-delay:.26s;}
+.hc-body{padding:1rem 1.15rem;aspect-ratio:1.6/1;display:flex;flex-direction:column;
+  justify-content:space-between;}
+.hc-brand{font-family:'Archivo Black',sans-serif;font-size:clamp(.9rem,2vw,1.4rem);color:#fff;
+  letter-spacing:-.02em;}
+.hc-chip{width:26px;height:19px;background:linear-gradient(135deg,#f5c842,#d99a00);border-radius:3px;}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.hc-num{font-size:clamp(.48rem,1vw,.65rem);letter-spacing:.15em;color:rgba(255,255,255,.74);}
+.hc-bot{display:flex;justify-content:space-between;align-items:flex-end;}
+.hc-name{font-size:clamp(.44rem,.95vw,.58rem);color:rgba(255,255,255,.83);font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em;}
+.hc-lbl{font-size:clamp(.34rem,.75vw,.43rem);color:rgba(255,255,255,.4);text-transform:uppercase;
+  letter-spacing:.08em;}
+.hc-visa{font-family:'Archivo Black',sans-serif;font-size:clamp(.48rem,.95vw,.65rem);
+  color:rgba(255,255,255,.85);font-style:italic;}
+.hc-side{position:absolute;right:8%;top:50%;transform:translateY(-50%) rotate(90deg);
+  font-family:'Archivo Black',sans-serif;font-size:clamp(.46rem,1vw,.66rem);
+  color:rgba(255,255,255,.85);white-space:nowrap;}
+.star{position:absolute;color:var(--red);opacity:0;pointer-events:none;z-index:5;}
+.star svg{display:block;}
+.st1{top:-6%;right:2%;width:clamp(30px,3.6vw,54px);}
+.st2{top:5%;right:-7%;width:clamp(16px,2vw,30px);}
+.st3{top:18%;right:10%;width:clamp(10px,1.3vw,18px);}
+.vslide.on .st1{animation:starDown .7s .18s cubic-bezier(.34,1.56,.64,1) forwards,twinkle 3.5s 1.2s ease-in-out infinite;}
+.vslide.on .st2{animation:starDown .7s .28s cubic-bezier(.34,1.56,.64,1) forwards,twinkle 3s 1.5s ease-in-out infinite;}
+.vslide.on .st3{animation:starDown .7s .38s cubic-bezier(.34,1.56,.64,1) forwards,twinkle 4s 1.8s ease-in-out infinite;}
+
+/* ── V2: HAND HOLDING PHONE ── */
+.hold-scene{position:relative;display:flex;align-items:center;justify-content:center;}
+.hold-ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(255,255,255,.08);
+  animation:spinSlow 38s linear infinite;}
+.hr-a{width:clamp(260px,27vw,350px);height:clamp(260px,27vw,350px);}
+.hr-b{width:clamp(320px,34vw,435px);height:clamp(320px,34vw,435px);
+  animation-direction:reverse;animation-duration:50s;border-color:rgba(175,14,14,.14);}
+.hand-wrap{position:relative;width:clamp(175px,18vw,228px);z-index:3;opacity:0;}
+.vslide.on .hand-wrap{animation:handIn 1.05s .08s cubic-bezier(.4,.05,.35,1) forwards;}
+@keyframes handIn{
+  0%{opacity:0;transform:translateY(200px) rotate(2deg) scale(.86);}
+  46%{opacity:1;transform:translateY(-28px) rotate(-4deg) scale(1.04);}
+  64%{transform:translateY(10px) rotate(-1.4deg) scale(.99);}
+  78%{transform:translateY(-9px) rotate(-3.2deg) scale(1.01);}
+  90%{transform:translateY(3px) rotate(-2.2deg) scale(.997);}
+  100%{opacity:1;transform:translateY(0) rotate(-2.6deg) scale(1);}
+}
+.forearm{position:absolute;bottom:-16%;left:50%;transform:translateX(-58%) rotate(6deg);
+  width:52%;height:46%;border-radius:44% 44% 22% 22%/30% 30% 8% 8%;
+  background:linear-gradient(105deg,#8d5524,#a8683a 38%,#7a4620);
+  box-shadow:inset -8px 0 16px rgba(0,0,0,.26);z-index:1;}
+.sleeve{position:absolute;bottom:-19%;left:50%;transform:translateX(-58%) rotate(6deg);
+  width:60%;height:16%;border-radius:14px 14px 20px 20px;
+  background:linear-gradient(120deg,#0a2a5e,#04162f);box-shadow:0 -3px 12px rgba(0,0,0,.34);z-index:2;}
+.palm{position:absolute;bottom:2%;left:50%;transform:translateX(-52%) rotate(-2deg);
+  width:78%;height:44%;border-radius:34% 34% 40% 40%/40% 40% 30% 30%;
+  background:linear-gradient(105deg,#9a6134,#b0703e 45%,#824c25);
+  box-shadow:inset -6px 0 14px rgba(0,0,0,.22);z-index:1;}
+.phone{position:relative;width:100%;aspect-ratio:.487/1;
+  background:linear-gradient(155deg,#1c2233,#080b14);border-radius:clamp(22px,2.4vw,30px);
+  padding:6px;z-index:4;box-shadow:0 30px 72px rgba(0,0,0,.62),0 0 0 1.5px rgba(255,255,255,.1);}
+.phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:32%;height:14px;
+  background:#080b14;border-radius:0 0 10px 10px;z-index:6;}
+.phone-screen{width:100%;height:100%;border-radius:clamp(17px,1.9vw,24px);overflow:hidden;
+  background:linear-gradient(178deg,#022047,#033579 44%,#01152f);
+  display:flex;flex-direction:column;padding:1.4rem .64rem .58rem;gap:.4rem;}
+.finger{position:absolute;border-radius:40px;z-index:5;
+  background:linear-gradient(100deg,#a8683a,#8d5524);
+  box-shadow:inset -3px 0 7px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.3);}
+.f1{width:19%;height:5.4%;right:-8%;top:30%;transform:rotate(-6deg);}
+.f2{width:21%;height:5.6%;right:-9%;top:41%;transform:rotate(-3deg);}
+.f3{width:19%;height:5.4%;right:-8%;top:52%;transform:rotate(1deg);}
+.f4{width:16%;height:5%;right:-6.5%;top:62.5%;transform:rotate(4deg);}
+.thumb{position:absolute;left:-9%;bottom:19%;width:15%;height:26%;border-radius:40px 40px 34px 34px;
+  transform:rotate(15deg);z-index:6;background:linear-gradient(85deg,#b0703e,#8d5524);
+  box-shadow:inset -3px 0 8px rgba(0,0,0,.24),2px 3px 9px rgba(0,0,0,.32);}
+.ps-top{display:flex;align-items:center;justify-content:space-between;}
+.ps-hi{font-size:.39rem;color:rgba(255,255,255,.45);}
+.ps-nm{font-size:.53rem;color:#fff;font-weight:700;}
+.ps-av{width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,var(--red),#6b0000);
+  display:flex;align-items:center;justify-content:center;font-size:.35rem;font-weight:700;color:#fff;}
+.ps-bal{background:linear-gradient(135deg,rgba(175,14,14,.36),rgba(5,73,168,.36));
+  border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:.52rem .6rem;}
+.ps-bal-l{font-size:.36rem;color:rgba(255,255,255,.5);}
+.ps-bal-v{font-family:'Archivo Black',sans-serif;font-size:.84rem;color:#fff;letter-spacing:-.02em;}
+.ps-bal-s{font-size:.32rem;color:#4ade80;margin-top:.07rem;}
+.ps-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:.24rem;}
+.ps-q{background:rgba(255,255,255,.085);border-radius:7px;padding:.33rem .1rem;text-align:center;}
+.ps-q i{font-size:.45rem;color:#fff;display:block;margin-bottom:.08rem;}
+.ps-q span{font-size:.26rem;color:rgba(255,255,255,.55);display:block;}
+.ps-lbl{font-size:.32rem;color:rgba(255,255,255,.32);text-transform:uppercase;letter-spacing:.09em;}
+.ps-tx{display:flex;align-items:center;gap:.3rem;padding:.18rem 0;}
+.ps-tx-ic{width:15px;height:15px;border-radius:5px;display:flex;align-items:center;
+  justify-content:center;font-size:.36rem;flex-shrink:0;}
+.ps-tx-n{font-size:.36rem;color:#fff;font-weight:600;}
+.ps-tx-d{font-size:.28rem;color:rgba(255,255,255,.35);}
+.ps-tx-a{margin-left:auto;font-size:.36rem;font-weight:700;}
+.amt-g{color:#4ade80;}.amt-r{color:#f87171;}
+
+/* ── V3: BILL PAYMENTS GRID ── */
+.bills-scene{position:relative;width:clamp(300px,34vw,450px);}
+.bill-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:22px;padding:1.5rem;backdrop-filter:blur(14px);
+  box-shadow:0 28px 66px rgba(0,0,0,.42);}
+.bp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;}
+.bp-title{font-family:'Archivo Black',sans-serif;font-size:.92rem;color:#fff;}
+.bp-badge{font-size:.6rem;color:#4ade80;background:rgba(74,222,128,.14);border-radius:50px;
+  padding:.2rem .6rem;font-weight:700;}
+.bill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.bill-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);
+  border-radius:13px;padding:.85rem .5rem;text-align:center;opacity:0;
+  transition:background .3s,transform .3s;cursor:default;}
+.vslide.on .bill-item{animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards;}
+.bill-item:hover{background:rgba(255,255,255,.14);transform:translateY(-4px);}
+.bill-ic{width:34px;height:34px;border-radius:10px;margin:0 auto .45rem;display:flex;
+  align-items:center;justify-content:center;font-size:.85rem;color:#fff;}
+.bill-item span{font-size:.6rem;color:rgba(255,255,255,.72);font-weight:600;display:block;}
+@keyframes popIn{from{opacity:0;transform:scale(.6) translateY(14px);}
+  to{opacity:1;transform:scale(1) translateY(0);}}
+.bp-foot{margin-top:1.1rem;background:rgba(175,14,14,.18);border:1px solid rgba(175,14,14,.3);
+  border-radius:13px;padding:.8rem .95rem;display:flex;align-items:center;gap:.7rem;}
+.bpf-ic{width:32px;height:32px;border-radius:9px;background:var(--red);display:flex;
+  align-items:center;justify-content:center;font-size:.8rem;color:#fff;flex-shrink:0;}
+.bpf-t{font-size:.7rem;color:#fff;font-weight:700;}
+.bpf-s{font-size:.56rem;color:rgba(255,255,255,.5);}
+.bpf-a{margin-left:auto;font-family:'Archivo Black',sans-serif;font-size:.78rem;color:#fff;}
+
+/* ── V4: ACCOUNT OPENING ── */
+.onb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.onb-t{font-family:'Archivo Black',sans-serif;font-size:.92rem;color:#fff;}
+.onb-time{font-size:.6rem;color:#4ade80;background:rgba(74,222,128,.14);border-radius:50px;
+  padding:.2rem .6rem;font-weight:700;display:flex;align-items:center;gap:.3rem;}
+.onb-track{background:rgba(255,255,255,.12);border-radius:5px;height:6px;overflow:hidden;
+  margin-bottom:.45rem;}
+.onb-fill{height:100%;border-radius:5px;width:0;
+  background:linear-gradient(90deg,var(--red),#4ade80);}
+.vslide.on .onb-fill{animation:onbGrow 1.5s .3s cubic-bezier(.22,1,.36,1) forwards;}
+@keyframes onbGrow{to{width:88%;}}
+.onb-pct{font-size:.6rem;color:rgba(255,255,255,.42);margin-bottom:1.1rem;}
+.onb-step{display:flex;align-items:center;gap:.65rem;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.65rem .8rem;
+  margin-bottom:.45rem;opacity:0;}
+.vslide.on .onb-step{animation:popIn .5s cubic-bezier(.34,1.4,.64,1) forwards;}
+.vslide.on .onb-step:nth-of-type(1){animation-delay:.35s;}
+.vslide.on .onb-step:nth-of-type(2){animation-delay:.5s;}
+.vslide.on .onb-step:nth-of-type(3){animation-delay:.65s;}
+.vslide.on .onb-step:nth-of-type(4){animation-delay:.8s;}
+.onb-ic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:.6rem;flex-shrink:0;}
+.onb-step.done .onb-ic{background:rgba(74,222,128,.18);color:#4ade80;}
+.onb-step.live .onb-ic{background:rgba(175,14,14,.24);color:#f87171;}
+.onb-step.live{background:rgba(175,14,14,.14);border-color:rgba(175,14,14,.3);}
+.onb-step b{display:block;font-size:.72rem;color:#fff;font-weight:700;}
+.onb-step span{font-size:.58rem;color:rgba(255,255,255,.42);}
+.onb-foot{margin-top:.9rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.1);
+  font-size:.62rem;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:.45rem;}
+.onb-foot i{color:#4ade80;}
+
+/* ── V4 legacy (unused) ── */
+.sav-scene{position:relative;width:clamp(300px,34vw,450px);}
+.sav-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:22px;padding:1.5rem;backdrop-filter:blur(14px);
+  box-shadow:0 28px 66px rgba(0,0,0,.42);}
+.sav-hero{background:linear-gradient(135deg,var(--red),var(--red-d));border-radius:16px;
+  padding:1.15rem 1.25rem;margin-bottom:1rem;}
+.sav-hero-l{font-size:.6rem;color:rgba(255,255,255,.6);}
+.sav-hero-v{font-family:'Archivo Black',sans-serif;font-size:1.7rem;color:#fff;line-height:1;
+  margin:.2rem 0 .1rem;}
+.sav-hero-s{font-size:.58rem;color:rgba(255,255,255,.62);}
+.sav-chart{display:flex;align-items:flex-end;gap:.35rem;height:78px;margin-bottom:.35rem;}
+.sbar{flex:1;border-radius:5px 5px 0 0;background:rgba(255,255,255,.16);transform:scaleY(0);
+  transform-origin:bottom;}
+.vslide.on .sbar{animation:barRise .7s cubic-bezier(.34,1.4,.64,1) forwards;}
+.sbar.hi{background:linear-gradient(180deg,#4ade80,#059669);}
+.sbar.red{background:linear-gradient(180deg,var(--red-l),var(--red));}
+@keyframes barRise{to{transform:scaleY(1);}}
+.sav-labels{display:flex;gap:.35rem;margin-bottom:1rem;}
+.sav-labels span{flex:1;text-align:center;font-size:.48rem;color:rgba(255,255,255,.32);}
+.sav-goals{display:flex;flex-direction:column;gap:.6rem;}
+.sav-goal{background:rgba(255,255,255,.07);border-radius:12px;padding:.75rem .9rem;}
+.sg-top{display:flex;justify-content:space-between;margin-bottom:.4rem;}
+.sg-n{font-size:.65rem;color:#fff;font-weight:600;}
+.sg-p{font-size:.62rem;color:#4ade80;font-weight:700;}
+.sg-bar{background:rgba(255,255,255,.1);border-radius:4px;height:5px;overflow:hidden;}
+.sg-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1) .35s;}
+.vslide.on .sg-fill{width:var(--w);}
+
+/* floating chips (shared) */
+.pchip{position:absolute;background:#fff;border-radius:12px;padding:.48rem .72rem;
+  box-shadow:0 12px 32px rgba(0,0,0,.38);display:flex;align-items:center;gap:.45rem;
+  white-space:nowrap;z-index:7;opacity:0;}
+.vslide.on .pchip{animation:chipIn .55s cubic-bezier(.34,1.56,.64,1) forwards;}
+.pchip i{font-size:.74rem;}
+.pchip b{display:block;font-size:.64rem;font-weight:700;color:var(--text);}
+.pchip small{display:block;font-size:.46rem;color:var(--muted);}
+.pchip.grn{background:linear-gradient(135deg,#059669,#0d9488);}
+.pchip.grn b{color:#fff;} .pchip.grn small{color:rgba(255,255,255,.66);}
+.pchip.red{background:var(--red);}
+.pchip.red b{color:#fff;} .pchip.red small{color:rgba(255,255,255,.6);}
+@keyframes chipIn{from{opacity:0;transform:scale(.7) translateY(12px);}
+  to{opacity:1;transform:scale(1) translateY(0);}}
+.pc-tl{top:6%;left:-7%;} .vslide.on .pc-tl{animation-delay:.6s;}
+.pc-br{bottom:9%;right:-8%;} .vslide.on .pc-br{animation-delay:.72s;}
+.pc-bl{bottom:16%;left:-10%;} .vslide.on .pc-bl{animation-delay:.8s;}
+
+/* ── SECTION HELPERS ── */
+.sec{padding:90px 4%;}
+.wrap{max-width:1400px;margin:0 auto;}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.4rem;}
+.eyebrow.on-dark{color:rgba(255,255,255,.4);}
+.eyebrow.red{color:var(--red);}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-bottom:2.6rem;}
+.sec-title{font-size:clamp(1.7rem,3.4vw,2.7rem);color:var(--black);}
+.sec-title.w{color:#fff;}
+.sec-note{font-size:.9rem;line-height:1.72;color:var(--muted);max-width:420px;justify-self:end;}
+.sec-note.w{color:rgba(255,255,255,.5);}
+
+/* ── ABOUT / STATS ── */
+.stats-row{display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:1rem;}
+.stat{border-radius:18px;padding:1.7rem;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:210px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;}
+.stat:hover{transform:translateY(-7px);}
+.stat-red{background:var(--red);color:#fff;}
+.stat-red:hover{box-shadow:0 22px 50px rgba(175,14,14,.35);}
+.stat-dark{background:linear-gradient(150deg,var(--blue),var(--deep));color:#fff;}
+.stat-dark:hover{box-shadow:0 22px 50px rgba(3,53,121,.35);}
+.stat-grey{background:var(--grey);color:var(--black);}
+.stat-grey:hover{box-shadow:0 22px 50px rgba(0,0,0,.12);}
+.stat-ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;margin-bottom:auto;}
+.stat-red .stat-ic{background:rgba(0,0,0,.25);color:#fff;}
+.stat-dark .stat-ic{background:var(--red);color:#fff;}
+.stat-grey .stat-ic{background:var(--red);color:#fff;}
+.stat-fig{font-family:'Archivo Black',sans-serif;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.85;
+  display:flex;align-items:baseline;gap:.3rem;margin:1rem 0 .9rem;}
+.stat-fig sup{font-size:.36em;font-family:'DM Sans',sans-serif;font-weight:700;}
+.stat-fig .unit{font-family:'DM Sans',sans-serif;font-weight:400;font-size:.42em;
+  text-transform:lowercase;letter-spacing:-.01em;}
+.stat-desc{font-size:.74rem;line-height:1.6;opacity:.72;max-width:270px;}
+
+/* ── FEATURES ACCORDION ── */
+.feat-zone{position:relative;}
+.acc{display:flex;flex-direction:column;gap:.5rem;}
+.acc-row{display:flex;align-items:center;gap:1.6rem;padding:1.5rem 1.8rem;border-radius:12px;
+  background:var(--grey);cursor:pointer;transition:all .45s cubic-bezier(.22,1,.36,1);}
+.acc-row:hover{background:var(--grey2);}
+.acc-row.act{background:var(--blue);}
+.acc-n{font-family:'Archivo Black',sans-serif;font-size:.9rem;color:var(--muted);
+  transition:color .35s;flex-shrink:0;}
+.acc-row.act .acc-n{color:rgba(255,255,255,.4);}
+.acc-t{font-family:'Archivo Black',sans-serif;font-size:.92rem;color:var(--black);line-height:1.32;
+  text-transform:uppercase;transition:color .35s;max-width:230px;}
+.acc-row.act .acc-t{color:#fff;}
+.acc-arrow{margin-left:auto;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.07);
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--black);
+  transition:all .4s;flex-shrink:0;}
+.acc-row.act .acc-arrow{background:var(--red);color:#fff;transform:rotate(45deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),
+  padding .4s;padding:0 1.8rem;}
+.acc-row-wrap.open .acc-body{max-height:130px;padding:.9rem 1.8rem 1.3rem;}
+.acc-body p{font-size:.84rem;line-height:1.7;color:var(--muted);max-width:480px;}
+
+/* Invoice card floating over accordion */
+.inv-card{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(330px,40%);
+  background:#fff;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:0 26px 60px rgba(0,0,0,.16);
+  z-index:4;}
+.inv-dots{display:flex;gap:.28rem;margin-bottom:.9rem;}
+.inv-dots i{width:7px;height:7px;border-radius:50%;background:#dcdcdc;display:block;}
+.inv-h{font-family:'Archivo Black',sans-serif;font-size:.82rem;color:var(--black);margin-bottom:.75rem;}
+.inv-bar{height:7px;border-radius:5px;background:#eee;overflow:hidden;margin-bottom:.7rem;display:flex;}
+.inv-bar i{display:block;height:100%;background:var(--red);width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1);}
+.inv-legend{display:flex;justify-content:space-between;margin-bottom:1rem;}
+.ilg{display:flex;flex-direction:column;gap:.1rem;}
+.ilg b{font-family:'Archivo Black',sans-serif;font-size:.86rem;color:var(--black);}
+.ilg span{font-size:.6rem;color:var(--muted);}
+.ilg.pend b::before,.ilg.canc b::before{content:'';display:inline-block;width:5px;height:5px;
+  border-radius:50%;margin-right:5px;vertical-align:middle;}
+.ilg.pend b::before{background:var(--blue);}
+.ilg.canc b::before{background:#ccc;}
+.inv-row{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid #f0f0f0;}
+.inv-av{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:.52rem;font-weight:700;color:#fff;letter-spacing:.02em;}
+.inv-nm{font-size:.7rem;font-weight:700;color:var(--black);}
+.inv-dt{font-size:.56rem;color:var(--muted);}
+.inv-pill{margin-left:auto;font-size:.52rem;font-weight:800;letter-spacing:.06em;padding:.2rem .5rem;
+  border-radius:4px;text-transform:uppercase;}
+.pill-ok{background:var(--red);color:#fff;}
+.pill-wait{background:var(--blue);color:#fff;}
+
+/* ── BENEFITS ── */
+.ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.ben-cards{position:relative;height:330px;display:flex;align-items:center;justify-content:center;}
+.bcard{position:absolute;border-radius:15px;box-shadow:0 26px 60px rgba(0,0,0,.22);}
+.bc-1{--rot:-14deg;width:44%;left:8%;top:12%;background:linear-gradient(140deg,#0a3f8f,#022047);
+  border:1px solid rgba(255,255,255,.08);animation:floatY 6s ease-in-out infinite;transform:rotate(-14deg);}
+.bc-2{--rot:8deg;width:48%;right:10%;top:6%;
+  background:linear-gradient(140deg,var(--red-l),var(--red) 50%,var(--red-d));
+  animation:floatY 7s .8s ease-in-out infinite;transform:rotate(8deg);}
+.ben-dots{position:absolute;left:-4%;top:50%;transform:translateY(-50%);display:flex;
+  flex-direction:column;gap:.55rem;}
+.ben-dots i{width:6px;height:6px;border-radius:50%;background:#d5d5d5;display:block;transition:all .3s;cursor:pointer;}
+.ben-dots i.on{background:var(--red);transform:scale(1.4);}
+.ben-list{list-style:none;display:flex;flex-direction:column;gap:1.15rem;margin:1.6rem 0 2rem;}
+.ben-list li{display:flex;gap:.9rem;align-items:flex-start;font-size:.85rem;line-height:1.65;
+  color:var(--muted);}
+.ben-ic{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:1px;
+  transition:all .35s;}
+.ben-list li:hover .ben-ic{background:var(--red);transform:scale(1.12);}
+
+/* ── PARTNERS (dark) ── */
+.dark-sec{background:linear-gradient(150deg,#022047,var(--blue) 55%,#02275c);color:#fff;padding:90px 4%;position:relative;overflow:hidden;}
+.part-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem;}
+.pstat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:15px;
+  padding:1.4rem 1.2rem;transition:all .4s cubic-bezier(.22,1,.36,1);}
+.pstat:hover{background:rgba(255,255,255,.1);transform:translateY(-5px);
+  box-shadow:0 18px 44px rgba(0,0,0,.3);border-color:rgba(175,14,14,.32);}
+.pstat-n{font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,3.1vw,2.4rem);color:#fff;
+  display:block;line-height:1;}
+.pstat-l{font-size:.74rem;color:rgba(255,255,255,.45);margin-top:.4rem;display:block;}
+.brand-strip{position:relative;overflow:hidden;margin:2.4rem 0 .5rem;
+  padding:1.5rem 0;border-top:1px solid rgba(255,255,255,.09);
+  border-bottom:1px solid rgba(255,255,255,.09);}
+.brand-strip::before,.brand-strip::after{content:'';position:absolute;top:0;bottom:0;width:90px;z-index:2;}
+.brand-strip::before{left:0;background:linear-gradient(90deg,#022047,transparent);}
+.brand-strip::after{right:0;background:linear-gradient(-90deg,#02275c,transparent);}
+.brand-track{display:flex;align-items:center;gap:2.4rem;width:max-content;
+  animation:marquee 28s linear infinite;}
+.brand-track:hover{animation-play-state:paused;}
+.brand-track img{height:40px;width:auto;object-fit:contain;
+  background:#fff;padding:.5rem .85rem;border-radius:10px;box-sizing:content-box;
+  transition:transform .35s,box-shadow .35s;}
+.brand-track img:hover{transform:scale(1.09) translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.35);}
+
+/* ── TESTIMONIAL ── */
+.testi-sec{background:var(--grey);padding:90px 4%;position:relative;overflow:hidden;}
+.quote-mark{position:absolute;top:64px;right:6%;font-family:'Archivo Black',sans-serif;
+  font-size:clamp(3rem,7vw,6rem);color:var(--red);line-height:.6;opacity:.9;}
+.testi-q{font-size:clamp(1.15rem,2.9vw,2.1rem);line-height:1.42;color:var(--black);
+  font-weight:500;max-width:1000px;margin:1.6rem 0 2.6rem;font-family:'DM Sans',sans-serif;
+  letter-spacing:-.01em;}
+.testi-foot{display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  border-top:1px solid rgba(0,0,0,.1);padding-top:1.5rem;flex-wrap:wrap;}
+.testi-who{display:flex;align-items:center;gap:.8rem;}
+.testi-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;color:#fff;letter-spacing:.02em;
+  flex-shrink:0;}
+.testi-nm{font-size:.85rem;font-weight:700;color:var(--black);}
+.testi-rl{font-size:.72rem;color:var(--muted);}
+.testi-nav{display:flex;gap:.6rem;}
+.tn-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:transparent;
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--blue);
+  cursor:pointer;transition:all .3s;}
+.tn-btn:hover{background:var(--red);border-color:var(--red);color:#fff;}
+
+/* ── BIG WORDMARK + FOOTER ── */
+.mark-sec{background:#fff;padding:2rem 0 0;overflow:hidden;position:relative;}
+.big-mark{font-family:'Archivo Black',sans-serif;font-size:clamp(4.5rem,17.5vw,15rem);
+  color:var(--red);line-height:.78;text-align:center;letter-spacing:-.035em;
+  text-shadow:0 5px 0 var(--red-d),0 10px 0 rgba(138,11,11,.7),0 22px 44px rgba(175,14,14,.3);
+  transform:translateY(28px);}
+footer{background:linear-gradient(160deg,#022047,#01152f);color:#fff;padding:2.4rem 4% 1.6rem;position:relative;z-index:2;}
+.f-wrap{max-width:1400px;margin:0 auto;}
+.f-social{display:flex;gap:1.1rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.09);}
+.f-social a{color:rgba(255,255,255,.5);font-size:.95rem;text-decoration:none;transition:all .3s;}
+.f-social a:hover{color:var(--red);transform:translateY(-2px);}
+.f-main{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:2.5rem;padding:2.4rem 0;}
+.f-logo img{height:42px;width:auto;display:block;margin-bottom:1.1rem;}
+.f-cta h3{font-size:clamp(1.05rem,2.1vw,1.5rem);color:#fff;line-height:1.24;margin-bottom:.85rem;}
+.f-blurb{font-size:.78rem;line-height:1.7;color:rgba(255,255,255,.42);max-width:280px;margin-bottom:1.3rem;}
+.f-stores{display:flex;gap:.6rem;flex-wrap:wrap;}
+.store-btn{display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:.5rem .85rem;text-decoration:none;
+  transition:all .3s;}
+.store-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);transform:translateY(-2px);}
+.store-btn img{height:24px;width:auto;object-fit:contain;}
+.store-btn span{display:flex;flex-direction:column;line-height:1.15;}
+.store-btn small{font-size:.5rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;}
+.store-btn b{font-size:.76rem;color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;}
+.f-col h5{font-size:.76rem;font-weight:700;color:#fff;margin-bottom:1rem;font-family:'DM Sans',sans-serif;
+  letter-spacing:.02em;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.f-col a{font-size:.76rem;color:rgba(255,255,255,.42);text-decoration:none;transition:color .3s;}
+.f-col a:hover{color:#fff;}
+.f-bot{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.09);font-size:.7rem;color:rgba(255,255,255,.32);
+  flex-wrap:wrap;gap:1rem;}
+.f-bot-links{display:flex;gap:1.6rem;}
+.f-bot-links a{color:rgba(255,255,255,.32);text-decoration:none;transition:color .3s;}
+.f-bot-links a:hover{color:#fff;}
+
+/* footer slide up */
+.foot-slide{transform:translateY(90px);opacity:0;
+  transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s cubic-bezier(.22,1,.36,1);}
+.foot-slide.in{transform:translateY(0);opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(min-width:1400px){ :root{--hfs:clamp(2rem,3.2vw,4rem);} }
+
+@media(max-width:1180px){
+  .nav-links > li > a{font-size:.8rem;padding:.5rem .6rem;}
+  .mega-inner{grid-template-columns:200px 1fr;gap:1.4rem;}
+  .mega-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:1250px){
+  .hero-grid{grid-template-columns:.95fr 1.05fr;gap:1.6rem;}
+}
+@media(max-width:1050px){
+  :root{--hfs:clamp(2rem,6.4vw,3.6rem);}
+  .nav-links,.nav-cta-group{display:none;}
+  .burger{display:flex;}
+  .mega{display:none;}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .vstage{min-height:min(430px,96vw);}
+  .hero-cards{width:min(340px,80vw);height:min(380px,88vw);}
+  .bills-scene,.sav-scene{width:min(400px,90vw);}
+  .hand-wrap{width:min(200px,48vw);}
+  .hero-sub{max-width:none;min-height:auto;}
+  .part-stats{grid-template-columns:1fr 1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .stat-red{grid-column:span 2;}
+  .inv-card{position:relative;right:auto;top:auto;transform:none;width:100%;margin-top:1.5rem;}
+  .f-main{grid-template-columns:1fr 1fr 1fr;}
+  .f-cta{grid-column:span 3;}
+  .f-blurb{max-width:none;}
+}
+@media(max-width:820px){
+  :root{--hfs:clamp(1.95rem,6.8vw,3.1rem);}
+  .sec-head{grid-template-columns:1fr;gap:1.2rem;}
+  .sec-note{justify-self:start;}
+  .ben-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .ben-dots{display:none;}
+  .brand-track img{height:32px;}
+}
+@media(max-width:640px){
+  :root{--hfs:clamp(1.6rem,7.6vw,2.4rem);--hlh:1.1;}
+  nav{padding:0 5%;height:68px;}
+  .mega{top:68px;}
+  .logo img{height:38px;}
+  .mob{top:68px;}
+  .hero{padding-top:68px;min-height:auto;}
+  .hero-stage{padding:2rem 5% 2.5rem;}
+  .hslide{padding:2rem 5% 2.5rem;}
+  .sec,.dark-sec,.testi-sec{padding:60px 5%;}
+  .stats-row{grid-template-columns:1fr;}
+  .stat-red{grid-column:span 1;}
+  .part-stats{grid-template-columns:1fr 1fr;gap:.7rem;}
+  .pstat{padding:1.1rem .9rem;}
+  .acc-row{padding:1.1rem;gap:.9rem;}
+  .acc-t{font-size:.8rem;max-width:none;}
+  .acc-body{padding:0 1.1rem;}
+  .acc-row-wrap.open .acc-body{padding:.8rem 1.1rem 1.1rem;}
+  .f-main{grid-template-columns:1fr 1fr;gap:1.8rem;}
+  .f-cta{grid-column:span 2;}
+  .f-bot{flex-direction:column;text-align:center;}
+  .f-bot-links{flex-wrap:wrap;justify-content:center;}
+  .testi-foot{flex-direction:column;align-items:flex-start;}
+  .hu-num{font-size:1.45rem;}
+  .mob-sub{grid-template-columns:1fr;}
+  .pchip{padding:.4rem .58rem;}
+  .pchip b{font-size:.56rem;} .pchip small{font-size:.42rem;}
+  .pc-tl{left:-2%;} .pc-br{right:-2%;}
+  .vstage{min-height:min(400px,110vw);}
+  .bill-panel,.sav-panel{padding:1.15rem;}
+  .bill-item{padding:.7rem .4rem;}
+  .bill-ic{width:29px;height:29px;font-size:.74rem;}
+}
+@media(max-width:380px){
+  :root{--hfs:1.45rem;--hlh:1.12;}
+  .hu-num{font-size:1.3rem;}
+  .btn-pill{padding:.66rem 1.25rem;font-size:.68rem;}
+  .btn-arrow{width:38px;height:38px;}
+  .hero-sub{font-size:.84rem;}
+  .hdot{width:18px;}
+  .logo img{height:34px;}
+  .part-stats{grid-template-columns:1fr;}
+}
+
+/* ══ STAT NUMBER SIZING FIX ══
+   Archivo Black has no ₦ glyph, so browsers substitute another font for it —
+   which renders at different metrics to the digits beside it. Forcing a
+   matching heavy fallback and making the inner <span> inherit everything
+   keeps symbol and number identical in size, weight and baseline. */
+.tstat b, .ustat b, .cstat b, .estat b, .astat b, .kstat b,
+.rstat b, .gstat b, .sstat b, .mstat b, .bstat b, .stat-num,
+.hu-num, .curc-rate, .bunc-p, .spc-p, .pkc-p, .ktc-price,
+.tier-amt, .bp-bv, .rw-ev, .cb-ov, .sav-hero-v, .lcd-v{
+  font-family:'Archivo Black','Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:400;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-synthesis:none;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:0;
+}
+/* the counter span must match its parent exactly */
+[data-count]{
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  font-style:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  color:inherit;
+  font-variant-numeric:inherit;
+  font-feature-settings:inherit;
+  display:inline;
+}
+/* left-aligned stat blocks shouldn't be centred by the flex above */
+.hu-num,.curc-rate,.bp-bv,.rw-ev,.sav-hero-v,.lcd-v{justify-content:flex-start;}
+.cb-ov{justify-content:center;}
+
+/* ══ FOOTER: 5-COLUMN LAYOUT + ADDRESS BLOCK ══ */
+
+/* the footer now carries an extra column, so widen the CTA and
+   let the four link columns share the rest evenly */
+.f-main{grid-template-columns:1.5fr 1fr 1fr 1fr 1.15fr;gap:2rem;}
+
+/* ── address column ── */
+.f-addr address{font-style:normal;display:flex;flex-direction:column;gap:1rem;}
+.fa-row{display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;
+  color:rgba(255,255,255,.55);line-height:1.65;}
+.fa-row i{color:var(--red);font-size:.78rem;width:14px;margin-top:.28rem;flex-shrink:0;}
+.fa-row b{display:block;color:#fff;font-size:.76rem;font-weight:700;margin-bottom:.15rem;}
+.fa-row a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .3s;}
+.fa-row a:hover{color:#fff;}
+.fa-note{color:#4ade80;font-size:.72rem;font-weight:600;}
+.f-offices{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);
+  font-size:.75rem;color:rgba(255,255,255,.4);}
+.f-offices b{color:rgba(255,255,255,.75);font-weight:600;}
+
+/* ── responsive ── */
+@media(max-width:1250px){
+  .f-main{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+  .f-addr{grid-column:2 / -1;}
+  .f-addr address{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .f-offices{grid-column:1/-1;}
+}
+@media(max-width:1050px){
+  .f-main{grid-template-columns:1fr 1fr 1fr;}
+  .f-cta{grid-column:span 3;}
+  .f-addr{grid-column:span 3;}
+  .f-addr address{grid-template-columns:repeat(3,1fr);}
+  .f-blurb{max-width:none;}
+}
+@media(max-width:640px){
+  .f-main{grid-template-columns:1fr 1fr;}
+  .f-cta{grid-column:span 2;}
+  .f-addr{grid-column:span 2;}
+  .f-addr address{grid-template-columns:1fr;gap:.9rem;}
+  .f-bot{flex-direction:column;text-align:center;gap:.7rem;}
+  .f-bot-links{flex-wrap:wrap;justify-content:center;}
+}
+/* ══ NAV DOWNLOAD BUTTON ══
+   Paste with your other nav rules. */
+.nav-download{display:inline-flex;align-items:center;gap:.42rem;
+  background:transparent;border:1.5px solid rgba(3,53,121,.22);border-radius:50px;
+  padding:.5rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;
+  color:var(--blue);text-decoration:none;transition:all .3s;white-space:nowrap;}
+.nav-download i{font-size:.72rem;transition:transform .3s;}
+.nav-download:hover{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 6px 18px rgba(3,53,121,.28);}
+.nav-download:hover i{transform:translateY(2px);}
+
+/* mobile action row: let the download button span both columns */
+.mob-actions a[href="./download.html"]{display:flex;align-items:center;
+  justify-content:center;gap:.45rem;}
+
+/* keep the bar from crowding on mid-size screens */
+@media(max-width:1240px){
+  .nav-download{padding:.46rem .8rem;font-size:.73rem;}
+  .nav-download span{display:none;}
+}
+
+.nav-links > li.has-badge{position:relative;}
+.nav-badge{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;background:linear-gradient(135deg,var(--red-l),var(--red-d));color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;line-height:1;padding:.24rem .52rem;border-radius:50px;
+  box-shadow:0 3px 10px rgba(175,14,14,.38);pointer-events:none;z-index:3;
+  animation:badgeIn .5s .8s cubic-bezier(.34,1.56,.64,1) both;}
+.nav-badge::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:3.5px solid transparent;border-top-color:var(--red-d);}
+@keyframes badgeIn{
+  from{opacity:0;transform:translateX(-50%) translateY(5px) scale(.82);}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}}
+.nav-links > li.has-badge:hover .nav-badge{box-shadow:0 4px 14px rgba(175,14,14,.55);}
+@media(max-width:1300px){.nav-badge{font-size:.46rem;padding:.2rem .44rem;letter-spacing:.03em;}}
+@media(max-width:1050px){.nav-badge{display:none;}}
+.mob-head .mh-label{display:flex;flex-direction:column;align-items:flex-start;gap:.34rem;}
+.mob-head .mh-label{display:flex;flex-direction:column;align-items:flex-start;gap:.34rem;}
+.mob-head .m-badge{display:inline-block;background:var(--red);color:#fff;font-size:.5rem;
+  font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1;
+  padding:.22rem .5rem;border-radius:50px;align-self:flex-start;}
+/* ── red Log In button ── */
+.nav-login-red{background:var(--red);color:#fff;border-radius:50px;padding:.55rem 1.4rem;
+  font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;text-decoration:none;
+  transition:all .3s;white-space:nowrap;display:inline-block;}
+.nav-login-red:hover{background:var(--red-l);transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(175,14,14,.42);}
+
+/* ── Company dropdown has only 4 items: narrower panel, 2 columns ── */
+#mega-company .mega-inner{max-width:760px;}
+#mega-company .mega-grid{grid-template-columns:repeat(2,1fr);}
+
+/* ── 7 top-level items now: tighten spacing so the bar doesn't wrap ── */
+.nav-links{gap:.15rem;}
+.nav-links > li > a{font-size:.82rem;padding:.55rem .68rem;}
+
+@media(max-width:1400px){
+  .nav-links > li > a{font-size:.78rem;padding:.5rem .55rem;}
+  .nav-download{padding:.46rem .78rem;font-size:.73rem;}
+  .nav-login-red{padding:.5rem 1.1rem;font-size:.76rem;}
+}
+
+/* IMPORTANT: the bar runs out of room around 1200px, but the original
+   burger breakpoint was 1050px — that gap made the nav overflow.
+   Switch to the mobile menu earlier. */
+@media(max-width:1200px){
+  .nav-links,.nav-cta-group{display:none;}
+  .burger{display:flex;}
+  .mega{display:none;}
+  .nav-badge{display:none;}
+}
+
+to{opacity:1;transform:translateY(0);}}
+
+/* ═══════ CORE FEATURE SECTIONS ═══════ */
+.fsec{background:#fff;}
+.fsec-alt{background:#f7f9fd;}
+.fsec .sec-title{line-height:1.16;margin-bottom:.9rem;}
+.fsec-p{font-size:.94rem;color:var(--muted);line-height:1.78;max-width:480px;margin-bottom:.4rem;}
+
+/* shared visual frame */
+.fvis{position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:420px;height:420px;}
+/* every section's widget shares one footprint so the sections line up */
+.fvis > .mc-conv,.fvis > .pos-mini,.fvis > .biz-panel{
+  width:min(340px,100%);min-height:330px;box-sizing:border-box;
+  display:flex;flex-direction:column;justify-content:center;}
+.fv-glow{position:absolute;width:280px;height:280px;border-radius:50%;
+  background:rgba(3,53,121,.18);filter:blur(70px);pointer-events:none;}
+.fv-chip{position:absolute;background:#fff;border-radius:13px;padding:.6rem .85rem;
+  box-shadow:0 14px 34px rgba(3,53,121,.16);display:flex;align-items:center;gap:.55rem;
+  white-space:nowrap;z-index:5;}
+.fv-chip b{display:block;font-size:.7rem;font-weight:700;color:var(--text);}
+.fv-chip small{display:block;font-size:.55rem;color:var(--muted);}
+.fvc-a{bottom:6%;left:-2%;} .fvc-b{top:6%;right:-2%;}
+
+/* ── multi currency converter card ── */
+.mc-conv{position:relative;z-index:2;
+  background:linear-gradient(150deg,#022047,#033579 55%,#01152f);border-radius:22px;
+  padding:1.5rem;box-shadow:0 28px 64px rgba(3,53,121,.34);}
+.mc-row{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;padding:.9rem 1rem;}
+.mc-l{font-size:.6rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:.35rem;}
+.mc-v{display:flex;align-items:center;gap:.55rem;}
+.mc-fl{font-size:1.15rem;}
+.mc-v b{font-family:'Archivo Black',sans-serif;font-size:1.15rem;color:#fff;}
+.mc-swap{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+  margin:-10px auto;position:relative;z-index:3;border:3px solid #022047;}
+.mc-rate{display:flex;align-items:center;gap:.4rem;font-size:.65rem;color:#4ade80;
+  margin-top:1rem;justify-content:center;}
+.mc-fee{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;
+  padding-top:.9rem;border-top:1px solid rgba(255,255,255,.1);}
+.mc-fee span{font-size:.7rem;color:rgba(255,255,255,.5);}
+.mc-fee b{font-family:'Archivo Black',sans-serif;font-size:.9rem;color:#4ade80;}
+
+/* ── pos mini device ── */
+.pos-mini{position:relative;z-index:2;
+  background:linear-gradient(160deg,#2a3142,#0d1018);border-radius:22px;padding:1.5rem;
+  box-shadow:0 30px 66px rgba(0,0,0,.4);}
+.pm-top{display:flex;justify-content:space-between;align-items:center;padding:0 .3rem .5rem;}
+.pm-top span{font-family:'Archivo Black',sans-serif;font-size:.6rem;color:rgba(255,255,255,.45);
+  letter-spacing:.08em;}
+.pm-led{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;
+  display:block;animation:pulseDot 2s infinite;}
+.pm-scr{background:linear-gradient(178deg,#04140c,#02240f);border-radius:14px;padding:1.3rem 1rem;
+  border:1px solid rgba(74,222,128,.16);text-align:center;}
+.pm-l{font-size:.55rem;color:rgba(74,222,128,.45);text-transform:uppercase;letter-spacing:.12em;}
+.pm-amt{font-family:'Archivo Black',sans-serif;font-size:1.9rem;color:#4ade80;line-height:1.2;
+  text-shadow:0 0 16px rgba(74,222,128,.45);margin:.2rem 0 .5rem;}
+.pm-st{font-size:.62rem;color:#4ade80;font-weight:700;letter-spacing:.06em;
+  border-top:1px dashed rgba(74,222,128,.2);padding-top:.45rem;}
+.pm-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:1rem;padding:0 .2rem;}
+.pm-keys i{display:block;height:24px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.07);}
+
+/* ── business tool cards ── */
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0 0;}
+.biz-card{background:#fff;border:1px solid rgba(3,53,121,.1);border-radius:16px;padding:1.1rem;
+  text-decoration:none;display:block;transition:all .35s cubic-bezier(.22,1,.36,1);}
+.biz-card:hover{transform:translateY(-4px);border-color:rgba(175,14,14,.3);
+  box-shadow:0 14px 34px rgba(3,53,121,.12);}
+.biz-card:hover .biz-ic{transform:scale(1.1) rotate(-6deg);}
+.biz-card .biz-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:.9rem;line-height:1;margin-bottom:.7rem;
+  transition:transform .35s;flex-shrink:0;}
+.biz-card .biz-ic i{display:block;line-height:1;width:auto;height:auto;text-align:center;}
+.bi-g{background:rgba(5,150,105,.1);color:#059669;}
+.bi-t{background:rgba(8,145,178,.1);color:#0891b2;}
+.bi-p{background:rgba(124,58,237,.1);color:#7c3aed;}
+.bi-b{background:rgba(3,53,121,.09);color:var(--blue);}
+.biz-card b{display:block;font-size:.88rem;color:var(--blue);margin-bottom:.15rem;}
+.biz-card span:not(.biz-ic){display:block;font-size:.72rem;color:var(--muted);line-height:1.5;}
+
+/* ── business dashboard panel ── */
+.biz-panel{position:relative;z-index:2;
+  background:linear-gradient(150deg,#04220f,#053d1c 52%,#022047);border-radius:22px;padding:1.5rem;
+  box-shadow:0 28px 64px rgba(3,53,121,.3);}
+.bp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.bp-head b{font-size:.78rem;color:rgba(255,255,255,.62);}
+.bp-live{font-size:.55rem;color:#4ade80;background:rgba(74,222,128,.14);border-radius:50px;
+  padding:.16rem .55rem;font-weight:700;display:flex;align-items:center;gap:.28rem;}
+.bp-live i{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:pulseDot 2s infinite;}
+.bp-big{font-family:'Archivo Black',sans-serif;font-size:1.75rem;color:#fff;line-height:1.1;}
+.bp-sub{font-size:.62rem;color:rgba(255,255,255,.42);margin-bottom:1.2rem;}
+.bp-bars{display:flex;flex-direction:column;gap:.75rem;}
+.bp-bar{display:grid;grid-template-columns:58px 1fr 52px;align-items:center;gap:.6rem;}
+.bp-bar span{font-size:.62rem;color:rgba(255,255,255,.5);}
+.bp-bar i{height:7px;border-radius:5px;background:rgba(255,255,255,.12);display:block;
+  position:relative;overflow:hidden;}
+.bp-bar i::after{content:'';position:absolute;inset:0;width:0;border-radius:5px;
+  background:linear-gradient(90deg,#059669,#4ade80);}
+.fvis.shown .bp-bar i::after{animation:bpGrow 1.2s cubic-bezier(.22,1,.36,1) forwards;}
+.bp-bar:nth-child(2) i::after{animation-delay:.14s;}
+.bp-bar:nth-child(3) i::after{animation-delay:.28s;}
+@keyframes bpGrow{to{width:var(--w);}}
+.bp-bar b{font-size:.66rem;color:#fff;text-align:right;font-weight:700;}
+
+@media(max-width:900px){
+  .fsec .ben-grid{grid-template-columns:1fr;gap:2.6rem;}
+  /* keep the visual under the text on every section, not above */
+  .fsec .fvis{order:2;min-height:auto;height:auto;}
+  .fsec .ben-grid > div:not(.fvis){order:1;}
+  .fsec-p{max-width:none;}
+  .fv-chip{display:none;}
+}
+@media(max-width:640px){
+  .fsec{padding:56px 5%;}
+  .biz-grid{grid-template-columns:1fr;}
+  .mc-conv,.biz-panel{width:100%;}
+}
+
+</style>
+<title>ComePay — Digital Finance for Nigeria | Transfers &amp; Bills</title>
+<meta name="description" content="Send money to any Nigerian bank in 4 seconds and open an account in under 3 minutes. Pay bills, buy airtime and fund your betting wallet with ComePay.">
+<meta name="keywords" content="digital finance nigeria, online payments app nigeria, mobile money nigeria, send money nigeria, pay bills online nigeria, comepay">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="ComePay Technologies Ltd">
+<link rel="canonical" href="https://www.comepayapp.com/">
+<meta name="theme-color" content="#033579">
+<meta name="geo.region" content="NG">
+<meta name="geo.placename" content="Lagos, Nigeria">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ComePay">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="ComePay — Digital Finance for Nigeria | Transfers &amp; Bills">
+<meta property="og:description" content="Send money to any Nigerian bank in 4 seconds and open an account in under 3 minutes. Pay bills, buy airtime and fund your betting wallet with ComePay.">
+<meta property="og:url" content="https://www.comepayapp.com/">
+<meta property="og:image" content="https://www.comepayapp.com/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@comepayng">
+<meta name="twitter:title" content="ComePay — Digital Finance for Nigeria | Transfers &amp; Bills">
+<meta name="twitter:description" content="Send money to any Nigerian bank in 4 seconds and open an account in under 3 minutes. Pay bills, buy airtime and fund your betting wallet with ComePay.">
+<meta name="twitter:image" content="https://www.comepayapp.com/img/og-home.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "ComePay", "legalName": "ComePay Technologies Ltd", "url": "https://www.comepayapp.com", "logo": "https://www.comepayapp.com/img/logo.png", "description": "Nigerian digital finance platform for bank transfers, bill payments, airtime, betting wallets and multi-currency accounts.", "address": {"@type": "PostalAddress", "streetAddress": "14B Adeola Odeku Street, Victoria Island", "addressLocality": "Lagos", "addressRegion": "Lagos State", "addressCountry": "NG"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+234-800-000-0000", "contactType": "customer support", "areaServed": "NG", "availableLanguage": ["English"]}, "sameAs": ["https://twitter.com/comepayng", "https://instagram.com/comepayng", "https://facebook.com/comepayng", "https://linkedin.com/company/comepay"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ComePay", "url": "https://www.comepayapp.com", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://www.comepayapp.com/search?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="./index.html" class="logo"><img src="./img/logo.png" alt="ComePay"></a>
+
+  <ul class="nav-links">
+    <li><a href="./index.html">Home</a></li>
+    <li data-menu="company"><a href="#">Company <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="personal"><a href="#">For Individuals <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="business"><a href="#">For Businesses <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="multi" class="has-badge"><span class="nav-badge">Send money abroad</span><a href="./multicurrency.html">Multi Currency <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li><a href="./become-an-agent.html">Become an Agent</a></li>
+    <li><a href="./contact-us.html">Contact Us</a></li>
+  </ul>
+
+  <div class="nav-cta-group">
+    <a href="./download.html" class="nav-download"><i class="fa-solid fa-download"></i> Download App</a>
+    <a href="#" class="nav-login-red">Log In</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ─── MEGA: COMPANY ─── -->
+<div class="mega" id="mega-company">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>About<br>ComePay</h4>
+        <p>Who we are, what we're building, and where we're going next.</p>
+      </div>
+      <a href="./about.html">Our Story <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./about.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-circle-info"></i></span><span class="mi-txt"><b>About Us</b><span>Our story &amp; mission</span></span></a>
+      <a class="mega-item" href="https://blog.comepayapp.com/"><span class="mi-ic mi-green"><i class="fa-solid fa-newspaper"></i></span><span class="mi-txt"><b>Blog</b><span>Money tips &amp; guides</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-red"><i class="fa-solid fa-bullhorn"></i></span><span class="mi-txt"><b>Press Release</b><span>News &amp; announcements</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-gold"><i class="fa-solid fa-briefcase"></i></span><span class="mi-txt"><b>Career</b><span>Join the team</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: PERSONAL ─── -->
+<div class="mega" id="mega-personal">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Personal<br>Banking</h4>
+        <p>Everything you need to move, spend and grow your money — in one app.</p>
+      </div>
+      <a href="#">Open Account <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./transfer.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span class="mi-txt"><b>Transfer</b><span>Send to any bank instantly</span></span></a>
+      <a class="mega-item" href="./utility-bills.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-bolt"></i></span><span class="mi-txt"><b>Utility Bills</b><span>Electricity &amp; water</span></span></a>
+      <a class="mega-item" href="./cable-tv.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-tv"></i></span><span class="mi-txt"><b>Cable TV</b><span>DStv, GOtv &amp; more</span></span></a>
+      <a class="mega-item" href="./betting.html"><span class="mi-ic mi-green"><i class="fa-solid fa-dice"></i></span><span class="mi-txt"><b>Betting</b><span>Fund all betting wallets</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-red"><i class="fa-solid fa-phone"></i></span><span class="mi-txt"><b>Airtime</b><span>Top up any network</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-wifi"></i></span><span class="mi-txt"><b>Data</b><span>Cheap data bundles</span></span></a>
+      <a class="mega-item" href="./cards.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Cards</b><span>Virtual &amp; physical cards</span></span></a>
+      <a class="mega-item" href="./refer-earn.html"><span class="mi-ic mi-red"><i class="fa-solid fa-gift"></i></span><span class="mi-txt"><b>Refer &amp; Earn</b><span>Invite friends, get paid</span></span></a>
+      <a class="mega-item" href="./education.html"><span class="mi-ic mi-green"><i class="fa-solid fa-graduation-cap"></i></span><span class="mi-txt"><b>Education</b><span>WAEC, JAMB, school fees</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: BUSINESS ─── -->
+<div class="mega" id="mega-business">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Business<br>Banking</h4>
+        <p>Collect payments, pay staff and grow your operations with ComePay Business.</p>
+      </div>
+      <a href="#">Explore Business <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./pos-terminal.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-store"></i></span><span class="mi-txt"><b>POS</b><span>Accept card payments</span></span></a>
+      <a class="mega-item" href="./payroll.html"><span class="mi-ic mi-green"><i class="fa-solid fa-users"></i></span><span class="mi-txt"><b>Payroll</b><span>Pay your whole team</span></span></a>
+      <a class="mega-item" href="./e-shop.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-bag-shopping"></i></span><span class="mi-txt"><b>E-Shop</b><span>Sell online in minutes</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-teal"><i class="fa-solid fa-link"></i></span><span class="mi-txt"><b>Payment Links</b><span>Get paid with a link</span></span></a>
+      <a class="mega-item" href="./invoice.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-file-invoice"></i></span><span class="mi-txt"><b>Invoice</b><span>Bill clients &amp; track it</span></span></a>
+      <a class="mega-item" href="./utility-bills.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-bolt"></i></span><span class="mi-txt"><b>Utility Bills</b><span>Electricity &amp; water</span></span></a>
+      <a class="mega-item" href="./cable-tv.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-tv"></i></span><span class="mi-txt"><b>Cable TV</b><span>DStv, GOtv &amp; more</span></span></a>
+      <a class="mega-item" href="./education.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-graduation-cap"></i></span><span class="mi-txt"><b>Education</b><span>WAEC, JAMB, school fees</span></span></a>
+      <a class="mega-item" href="./giftcards.html"><span class="mi-ic mi-red"><i class="fa-solid fa-gift"></i></span><span class="mi-txt"><b>Giftcards</b><span>Buy &amp; redeem giftcards</span></span></a>
+      <a class="mega-item" href="./e-sim.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-sim-card"></i></span><span class="mi-txt"><b>E-SIM</b><span>International airtime</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-red"><i class="fa-solid fa-phone"></i></span><span class="mi-txt"><b>Airtime</b><span>Bulk airtime purchase</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-wifi"></i></span><span class="mi-txt"><b>Data</b><span>Bulk data bundles</span></span></a>
+      <a class="mega-item" href="./cards.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Cards</b><span>Expense &amp; team cards</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: MULTI CURRENCY ─── -->
+<div class="mega" id="mega-multi">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Multi<br>Currency</h4>
+        <p>Hold, send and convert money in 7 global currencies at interbank rates.</p>
+      </div>
+      <a href="#">Open FX Wallet <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./multicurrency.html#usd-wallet"><span class="mi-ic mi-blue"><i class="fa-solid fa-dollar-sign"></i></span><span class="mi-txt"><b>USD Wallet</b><span>US Dollar account</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#gbp-wallet"><span class="mi-ic mi-purple"><i class="fa-solid fa-sterling-sign"></i></span><span class="mi-txt"><b>GBP Wallet</b><span>British Pound account</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#eur-wallet"><span class="mi-ic mi-green"><i class="fa-solid fa-euro-sign"></i></span><span class="mi-txt"><b>EUR Wallet</b><span>Euro account with IBAN</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#converter"><span class="mi-ic mi-red"><i class="fa-solid fa-arrows-rotate"></i></span><span class="mi-txt"><b>Currency Converter</b><span>Live interbank rates</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#transfers"><span class="mi-ic mi-gold"><i class="fa-solid fa-paper-plane"></i></span><span class="mi-txt"><b>Intl. Transfers</b><span>Send to 180+ countries</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#virtual-accounts"><span class="mi-ic mi-teal"><i class="fa-solid fa-building-columns"></i></span><span class="mi-txt"><b>Virtual Accounts</b><span>Foreign account numbers</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#dollar-card"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Dollar Card</b><span>Shop internationally</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#rate-alerts"><span class="mi-ic mi-red"><i class="fa-solid fa-bell"></i></span><span class="mi-txt"><b>Rate Alerts</b><span>Get notified on rates</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#rate-lock"><span class="mi-ic mi-green"><i class="fa-solid fa-lock"></i></span><span class="mi-txt"><b>Rate Lock</b><span>Freeze rates for 5mins</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mob" id="mob">
+  <a href="./index.html">Home</a>
+  <div class="mob-group">
+    <div class="mob-head">Company <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./about.html"><i class="fa-solid fa-circle-info"></i>About Us</a>
+      <a href="https://blog.comepayapp.com/"><i class="fa-solid fa-newspaper"></i>Blog</a>
+      <a href="#"><i class="fa-solid fa-bullhorn"></i>Press Release</a>
+      <a href="#"><i class="fa-solid fa-briefcase"></i>Career</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head">For Individuals <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./transfer.html"><i class="fa-solid fa-arrow-right-arrow-left"></i>Transfer</a>
+      <a href="./utility-bills.html"><i class="fa-solid fa-bolt"></i>Utility Bills</a>
+      <a href="./cable-tv.html"><i class="fa-solid fa-tv"></i>Cable TV</a>
+      <a href="./betting.html"><i class="fa-solid fa-dice"></i>Betting</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-phone"></i>Airtime</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-wifi"></i>Data</a>
+      <a href="./cards.html"><i class="fa-solid fa-credit-card"></i>Cards</a>
+      <a href="./refer-earn.html"><i class="fa-solid fa-gift"></i>Refer &amp; Earn</a>
+      <a href="./education.html"><i class="fa-solid fa-graduation-cap"></i>Education</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head">For Businesses <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./pos-terminal.html"><i class="fa-solid fa-store"></i>POS</a>
+      <a href="./payroll.html"><i class="fa-solid fa-users"></i>Payroll</a>
+      <a href="./e-shop.html"><i class="fa-solid fa-bag-shopping"></i>E-Shop</a>
+      <a href="#"><i class="fa-solid fa-link"></i>Payment Links</a>
+      <a href="./invoice.html"><i class="fa-solid fa-file-invoice"></i>Invoice</a>
+      <a href="./utility-bills.html"><i class="fa-solid fa-bolt"></i>Utility Bills</a>
+      <a href="./cable-tv.html"><i class="fa-solid fa-tv"></i>Cable TV</a>
+      <a href="./education.html"><i class="fa-solid fa-graduation-cap"></i>Education</a>
+      <a href="./giftcards.html"><i class="fa-solid fa-gift"></i>Giftcards</a>
+      <a href="./e-sim.html"><i class="fa-solid fa-sim-card"></i>E-SIM</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-phone"></i>Airtime</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-wifi"></i>Data</a>
+      <a href="./cards.html"><i class="fa-solid fa-credit-card"></i>Cards</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head"><span class="mh-label"><span class="m-badge">Send money abroad</span>Multi Currency</span> <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./multicurrency.html#usd-wallet"><i class="fa-solid fa-dollar-sign"></i>USD Wallet</a>
+      <a href="./multicurrency.html#gbp-wallet"><i class="fa-solid fa-sterling-sign"></i>GBP Wallet</a>
+      <a href="./multicurrency.html#eur-wallet"><i class="fa-solid fa-euro-sign"></i>EUR Wallet</a>
+      <a href="./multicurrency.html#converter"><i class="fa-solid fa-arrows-rotate"></i>Converter</a>
+      <a href="./multicurrency.html#transfers"><i class="fa-solid fa-paper-plane"></i>Intl. Transfers</a>
+      <a href="./multicurrency.html#virtual-accounts"><i class="fa-solid fa-building-columns"></i>Virtual Accounts</a>
+      <a href="./multicurrency.html#dollar-card"><i class="fa-solid fa-credit-card"></i>Dollar Card</a>
+      <a href="./multicurrency.html#rate-alerts"><i class="fa-solid fa-bell"></i>Rate Alerts</a>
+      <a href="./multicurrency.html#rate-lock"><i class="fa-solid fa-lock"></i>Rate Lock</a>
+    </div>
+  </div>
+  <a href="./become-an-agent.html">Become an Agent</a>
+  <a href="./contact-us.html">Contact Us</a>
+  <div class="mob-actions">
+    <a href="./download.html" style="background:var(--blue);color:#fff;grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:.45rem"><i class="fa-solid fa-download"></i> Download the App</a>
+    <a href="#" style="background:var(--red);color:#fff;grid-column:span 2">Log In</a>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="orb orb-red" style="width:520px;height:520px;top:-170px;right:-90px;"></div>
+  <div class="orb orb-blue" style="width:420px;height:420px;bottom:-150px;left:-100px;"></div>
+  <div class="orb orb-w" style="width:250px;height:250px;top:44%;left:36%;"></div>
+
+
+  <div class="hero-grid">
+
+    <!-- LEFT -->
+    <div class="hs-left">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> <span id="hbadge">Trusted by 500,000+ users worldwide</span></div>
+      <div class="txt-slider">
+        <div class="tslide on"><h1 class="display">We are more<br>than banking.<br>We are <em>ComePay</em></h1></div>
+        <div class="tslide"><h2 class="display">Super fast<br>bank <em>transfers</em><br>every time</h2></div>
+        <div class="tslide"><h2 class="display">Seamless<br><em>bill payments</em><br>in one tap</h2></div>
+        <div class="tslide"><h2 class="display">Open an account<br>in <em>3 minutes</em>.<br>No branch visit</h2></div>
+      </div>
+      <p class="hero-sub" id="hsub">Enjoy super fast bank transfers and make seamless bill payments using ComePay.</p>
+      <div class="hero-btn-row">
+        <a href="#" class="btn-pill" id="hcta">Get Started</a>
+        <a href="#" class="btn-arrow"><i class="fa-solid fa-arrow-up" style="transform:rotate(45deg);font-size:.78rem"></i></a>
+      </div>
+      <div class="hero-dots" id="hdots">
+        <button class="hdot on" data-i="0"></button><button class="hdot" data-i="1"></button>
+        <button class="hdot" data-i="2"></button><button class="hdot" data-i="3"></button>
+      </div>
+      <div class="hero-users">
+        <div class="hu-label"><span class="hu-dot"></span> <span id="hstatl">Active Users</span></div>
+        <div class="hu-row">
+          <div class="hu-num" id="hstatv">5K+</div>
+          <div class="hu-avatars" id="havs">
+            <span class="hu-av" style="background:linear-gradient(135deg,#af0e0e,#6b0000)">AO</span>
+            <span class="hu-av" style="background:linear-gradient(135deg,#0549a8,#022660)">CF</span>
+            <span class="hu-av" style="background:linear-gradient(135deg,#af0e0e,#033579)">TM</span>
+            <span class="hu-av" style="background:linear-gradient(135deg,#0a3f8f,#01152f)">JA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: VISUAL SLIDESHOW -->
+    <div class="vstage" id="vstage">
+
+      <!-- V1 — CARDS -->
+      <div class="vslide on">
+        <div class="hero-cards">
+          <div class="star st1"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 0C50 27 27 50 0 50c27 0 50 23 50 50 0-27 23-50 50-50-27 0-50-23-50-50z"/></svg></div>
+          <div class="star st2"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 0C50 27 27 50 0 50c27 0 50 23 50 50 0-27 23-50 50-50-27 0-50-23-50-50z"/></svg></div>
+          <div class="star st3"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 0C50 27 27 50 0 50c27 0 50 23 50 50 0-27 23-50 50-50-27 0-50-23-50-50z"/></svg></div>
+          <div class="hcard hcard-1">
+            <div class="hc-body">
+              <div class="hc-top"><div class="hc-chip"></div><div class="hc-visa">VISA</div></div>
+              <div class="hc-num">9270 &nbsp;1002 &nbsp;0323 &nbsp;0186</div>
+              <div class="hc-bot"><div><div class="hc-lbl">CVV</div><div class="hc-name">135</div></div><div class="hc-name">07/28</div></div>
+            </div><div class="hc-side">Jaylen Brown</div>
+          </div>
+          <div class="hcard hcard-2">
+            <div class="hc-body">
+              <div class="hc-top"><div class="hc-chip"></div><div class="hc-visa">VISA</div></div>
+              <div class="hc-num">1002 &nbsp;9270 &nbsp;0186 &nbsp;0323</div>
+              <div class="hc-bot"><div><div class="hc-lbl">CVV</div><div class="hc-name">124</div></div><div class="hc-name">09/28</div></div>
+            </div><div class="hc-side">Ralph Edwards</div>
+          </div>
+          <div class="hcard hcard-3">
+            <div class="hc-body">
+              <div class="hc-top"><div class="hc-brand">comepay</div><div class="hc-chip"></div></div>
+              <div class="hc-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;4829</div>
+              <div class="hc-bot">
+                <div><div class="hc-lbl">Card Holder</div><div class="hc-name">John Adeyemi</div></div>
+                <div><div class="hc-lbl">Exp</div><div class="hc-name">09/28</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 — HAND HOLDING PHONE -->
+      <div class="vslide">
+        <div class="hold-scene">
+          <div class="hold-ring hr-b"></div><div class="hold-ring hr-a"></div>
+          <div class="hand-wrap">
+            <div class="sleeve"></div><div class="forearm"></div><div class="palm"></div>
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="ps-top">
+                  <div><div class="ps-hi">Good morning 👋</div><div class="ps-nm">John Adeyemi</div></div>
+                  <div class="ps-av">JA</div>
+                </div>
+                <div class="ps-bal">
+                  <div class="ps-bal-l">Total Balance</div>
+                  <div class="ps-bal-v">₦1,240,500</div>
+                  <div class="ps-bal-s">↑ +₦35,200 this month</div>
+                </div>
+                <div class="ps-quick">
+                  <div class="ps-q"><i class="fa-solid fa-paper-plane"></i><span>Send</span></div>
+                  <div class="ps-q"><i class="fa-solid fa-download"></i><span>Receive</span></div>
+                  <div class="ps-q"><i class="fa-solid fa-bolt"></i><span>Bills</span></div>
+                  <div class="ps-q"><i class="fa-solid fa-chart-line"></i><span>Invest</span></div>
+                </div>
+                <div class="ps-lbl">Recent</div>
+                <div class="ps-tx"><div class="ps-tx-ic" style="background:rgba(74,222,128,.16)"><i class="fa-solid fa-download" style="color:#4ade80"></i></div><div><div class="ps-tx-n">Salary Credit</div><div class="ps-tx-d">Today</div></div><div class="ps-tx-a amt-g">+₦350K</div></div>
+                <div class="ps-tx"><div class="ps-tx-ic" style="background:rgba(248,113,113,.16)"><i class="fa-solid fa-bolt" style="color:#f87171"></i></div><div><div class="ps-tx-n">IKEDC Bill</div><div class="ps-tx-d">Yesterday</div></div><div class="ps-tx-a amt-r">-₦12K</div></div>
+                <div class="ps-tx"><div class="ps-tx-ic" style="background:rgba(96,165,250,.16)"><i class="fa-solid fa-tv" style="color:#60a5fa"></i></div><div><div class="ps-tx-n">DStv Renewal</div><div class="ps-tx-d">2 days ago</div></div><div class="ps-tx-a amt-r">-₦8.9K</div></div>
+              </div>
+            </div>
+            <span class="finger f1"></span><span class="finger f2"></span>
+            <span class="finger f3"></span><span class="finger f4"></span><span class="thumb"></span>
+          </div>
+          <div class="pchip pc-tl"><i class="fa-solid fa-bolt" style="color:#d97706"></i><div><b>4 seconds</b><small>Transfer speed</small></div></div>
+          <div class="pchip grn pc-br"><i class="fa-solid fa-check" style="color:#fff"></i><div><b>+₦125,000</b><small>Money received</small></div></div>
+        </div>
+      </div>
+
+      <!-- V3 — BILL PAYMENTS -->
+      <div class="vslide">
+        <div class="bills-scene">
+          <div class="bill-panel">
+            <div class="bp-head"><div class="bp-title">Pay a Bill</div><div class="bp-badge">200+ billers</div></div>
+            <div class="bill-grid">
+              <div class="bill-item" style="animation-delay:.15s"><div class="bill-ic" style="background:rgba(217,119,6,.28)"><i class="fa-solid fa-bolt"></i></div><span>Electricity</span></div>
+              <div class="bill-item" style="animation-delay:.22s"><div class="bill-ic" style="background:rgba(124,58,237,.28)"><i class="fa-solid fa-tv"></i></div><span>Cable TV</span></div>
+              <div class="bill-item" style="animation-delay:.29s"><div class="bill-ic" style="background:rgba(175,14,14,.32)"><i class="fa-solid fa-phone"></i></div><span>Airtime</span></div>
+              <div class="bill-item" style="animation-delay:.36s"><div class="bill-ic" style="background:rgba(8,145,178,.28)"><i class="fa-solid fa-wifi"></i></div><span>Data</span></div>
+              <div class="bill-item" style="animation-delay:.43s"><div class="bill-ic" style="background:rgba(5,150,105,.28)"><i class="fa-solid fa-graduation-cap"></i></div><span>Education</span></div>
+              <div class="bill-item" style="animation-delay:.5s"><div class="bill-ic" style="background:rgba(59,130,246,.28)"><i class="fa-solid fa-droplet"></i></div><span>Water</span></div>
+              <div class="bill-item" style="animation-delay:.57s"><div class="bill-ic" style="background:rgba(190,24,93,.28)"><i class="fa-solid fa-gift"></i></div><span>Giftcards</span></div>
+              <div class="bill-item" style="animation-delay:.64s"><div class="bill-ic" style="background:rgba(234,88,12,.28)"><i class="fa-solid fa-dice"></i></div><span>Betting</span></div>
+              <div class="bill-item" style="animation-delay:.71s"><div class="bill-ic" style="background:rgba(20,184,166,.28)"><i class="fa-solid fa-sim-card"></i></div><span>E-SIM</span></div>
+            </div>
+            <div class="bp-foot">
+              <div class="bpf-ic"><i class="fa-solid fa-check"></i></div>
+              <div><div class="bpf-t">IKEDC Prepaid</div><div class="bpf-s">Token sent instantly</div></div>
+              <div class="bpf-a">₦12,000</div>
+            </div>
+          </div>
+          <div class="pchip pc-tl"><i class="fa-solid fa-clock" style="color:#0891b2"></i><div><b>Auto-pay on</b><small>Never miss a bill</small></div></div>
+          <div class="pchip red pc-br"><i class="fa-solid fa-percent" style="color:#fff"></i><div><b>Cashback earned</b><small>₦340 this week</small></div></div>
+        </div>
+      </div>
+
+      <!-- V4 — SAVINGS DASHBOARD -->
+      <div class="vslide">
+        <div class="sav-scene">
+          <div class="sav-panel">
+            <div class="onb-head">
+              <div class="onb-t">Create your account</div>
+              <div class="onb-time"><i class="fa-solid fa-clock"></i> 2:41 elapsed</div>
+            </div>
+
+            <div class="onb-track"><div class="onb-fill"></div></div>
+            <div class="onb-pct">Step 4 of 4 · almost done</div>
+
+            <div class="onb-step done">
+              <span class="onb-ic"><i class="fa-solid fa-check"></i></span>
+              <div><b>Phone number</b><span>0803 456 7890 verified</span></div>
+            </div>
+            <div class="onb-step done">
+              <span class="onb-ic"><i class="fa-solid fa-check"></i></span>
+              <div><b>BVN verified</b><span>John Adeyemi</span></div>
+            </div>
+            <div class="onb-step done">
+              <span class="onb-ic"><i class="fa-solid fa-check"></i></span>
+              <div><b>Photo ID uploaded</b><span>Approved instantly</span></div>
+            </div>
+            <div class="onb-step live">
+              <span class="onb-ic"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+              <div><b>Creating your account</b><span>Setting up wallet &amp; card…</span></div>
+            </div>
+
+            <div class="onb-foot">
+              <i class="fa-solid fa-shield-halved"></i> No branch visit · no paperwork
+            </div>
+          </div>
+          <div class="pchip grn pc-tl"><i class="fa-solid fa-bolt" style="color:#fff"></i><div><b>Under 3 min</b><small>Signup time</small></div></div>
+          <div class="pchip pc-br"><i class="fa-solid fa-id-card" style="color:#af0e0e"></i><div><b>BVN only</b><small>No paperwork</small></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT / STATS ══ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="eyebrow pop">About Us</div>
+    <div class="sec-head">
+      <h2 class="sec-title pop display">Getting to<br>know ComePay</h2>
+      <p class="sec-note pop d1">We are more than just a financial service provider; we are your trusted partner in navigating the complexities of money in Nigeria and beyond.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat stat-red pop d1">
+        <div class="stat-ic"><i class="fa-solid fa-user"></i></div>
+        <div class="stat-fig"><span data-count="5">0</span><span class="unit">K+ users</span></div>
+        <p class="stat-desc">ComePay rapidly attracting a substantial user base of over 5000 active customers across Nigeria.</p>
+      </div>
+      <div class="stat stat-dark pop d2">
+        <div class="stat-ic"><i class="fa-solid fa-bolt"></i></div>
+        <div class="stat-fig"><span data-count="99">0</span><sup>.9%</sup></div>
+        <p class="stat-desc">Uptime SLA — users enjoy faster transaction processing with instant settlement.</p>
+      </div>
+      <div class="stat stat-grey pop d3">
+        <div class="stat-ic"><i class="fa-solid fa-naira-sign"></i></div>
+        <div class="stat-fig"><span data-count="2">0</span><sup>.4B+</sup></div>
+        <p class="stat-desc">Processed daily across transfers, bill payments and merchant settlements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="sec" id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow pop">Features</div>
+    <div class="sec-head">
+      <h2 class="sec-title pop display">Our core<br>services</h2>
+      <p class="sec-note pop d1">A complete suite of financial services designed to simplify your money life every single day.</p>
+    </div>
+
+    <div class="feat-zone">
+      <div class="acc" id="acc">
+        <div class="acc-row-wrap pop open acc-row.act  d1">
+          <div class="acc-row act" data-i="0">
+            <div class="acc-n">01</div>
+            <div class="acc-t">Money transfers<br>&amp; card issuance</div>
+            <div class="acc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+          <div class="acc-body"><p>Send money instantly to any bank account in Nigeria or overseas. Get a naira or dollar virtual card in seconds, with physical cards delivered to your door.</p></div>
+        </div>
+        <div class="acc-row-wrap pop d2">
+          <div class="acc-row" data-i="1">
+            <div class="acc-n">02</div>
+            <div class="acc-t">Bill payments<br>&amp; airtime top-up</div>
+            <div class="acc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+          <div class="acc-body"><p>Pay electricity, cable TV, internet and school fees without leaving the app. Set recurring payments and never miss a due date again.</p></div>
+        </div>
+        
+        <div class="acc-row-wrap pop d4">
+          <div class="acc-row" data-i="3">
+            <div class="acc-n">04</div>
+            <div class="acc-t">Foreign exchange<br>&amp; business API</div>
+            <div class="acc-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+          <div class="acc-body"><p>Buy and sell FX at competitive rates with zero surprise charges. Integrate ComePay into your product to accept payments and automate disbursements.</p></div>
+        </div>
+      </div>
+
+      <!-- Invoice card -->
+      <div class="inv-card pop-r d2" id="invCard">
+        <div class="inv-dots"><i></i><i></i><i></i></div>
+        <div class="inv-h">Latest Invoice</div>
+        <div class="inv-bar"><i id="invFill" style="--w:67%"></i></div>
+        <div class="inv-legend">
+          <div class="ilg"><b>67%</b><span>Success</span></div>
+          <div class="ilg pend"><b>14%</b><span>Pending</span></div>
+          <div class="ilg canc"><b>19%</b><span>Cancel</span></div>
+        </div>
+        <div class="inv-row">
+          <span class="inv-av" style="background:linear-gradient(135deg,#0549a8,#022660)">CF</span>
+          <div><div class="inv-nm">Chioma Fashola</div><div class="inv-dt">4 July 2025</div></div>
+          <div class="inv-pill pill-ok">Success</div>
+        </div>
+        <div class="inv-row">
+          <span class="inv-av" style="background:linear-gradient(135deg,#af0e0e,#6b0000)">TM</span>
+          <div><div class="inv-nm">Tunde Musa</div><div class="inv-dt">3 July 2025</div></div>
+          <div class="inv-pill pill-ok">Success</div>
+        </div>
+        <div class="inv-row">
+          <span class="inv-av" style="background:linear-gradient(135deg,#0a3f8f,#01152f)">AO</span>
+          <div><div class="inv-nm">Adeola Okonkwo</div><div class="inv-dt">2 July 2025</div></div>
+          <div class="inv-pill pill-wait">Pending</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFITS ══ -->
+<section class="sec" id="benefits">
+  <div class="wrap">
+    <div class="ben-grid">
+      <div class="ben-cards pop-l">
+        <div class="ben-dots"><i class="on"></i><i></i><i></i></div>
+        <div class="bcard bc-1">
+          <div class="hc-body">
+            <div class="hc-top"><div class="hc-chip"></div><div class="hc-visa">VISA</div></div>
+            <div class="hc-num">0323 &nbsp;9270 &nbsp;1002 &nbsp;0186</div>
+            <div class="hc-bot"><div><div class="hc-lbl">CVV</div><div class="hc-name">124</div></div><div class="hc-name">09/28</div></div>
+          </div>
+          <div class="hc-side">Ralph Edwards</div>
+        </div>
+        <div class="bcard bc-2">
+          <div class="hc-body">
+            <div class="hc-top"><div class="hc-brand">comepay</div><div class="hc-chip"></div></div>
+            <div class="hc-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;4829</div>
+            <div class="hc-bot"><div><div class="hc-lbl">Card Holder</div><div class="hc-name">John Adeyemi</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow pop-r">Our Products</div>
+        <h2 class="sec-title pop-r d1 display">ComePay<br>cards</h2>
+        <ul class="ben-list">
+          <li class="pop-r d2"><span class="ben-ic"><i class="fa-solid fa-credit-card"></i></span>Naira and USD virtual &amp; physical cards. Shop online globally and withdraw at any ATM.</li>
+          <li class="pop-r d3"><span class="ben-ic"><i class="fa-solid fa-sliders"></i></span>Set custom spending limits and freeze or unfreeze your card in real time.</li>
+          <li class="pop-r d4"><span class="ben-ic"><i class="fa-solid fa-shield-halved"></i></span>Full purchase protection with 256-bit encryption on every transaction.</li>
+        </ul>
+        <div class="hero-btn-row pop-r d5" style="animation:none;opacity:1;margin-top:0">
+          <a href="./cards.html" class="btn-pill">Learn More</a>
+          <a href="#" class="btn-arrow"><i class="fa-solid fa-arrow-up" style="transform:rotate(45deg);font-size:.8rem"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARTNERS ══ -->
+<!-- ══ MULTI CURRENCY ══ -->
+<section class="sec fsec fsec-alt" id="multicurrency">
+  <div class="wrap">
+    <div class="ben-grid">
+      <div>
+        <div class="eyebrow pop-l">Multi Currency</div>
+        <h2 class="sec-title pop-l d1 display">Use ComePay to send money internationally in minutes, with no hidden fees</h2>
+        <p class="fsec-p pop-l d2">Need to send money? Send money securely and with ease from Nigeria to North America, Europe and 180+ countries — or from abroad straight into a Nigerian account.</p>
+        <ul class="ben-list">
+          <li class="pop-l d3"><span class="ben-ic"><i class="fa-solid fa-wallet"></i></span>Hold seven currencies — USD, GBP, EUR, CAD, CNY, ZAR and GHS — alongside your naira balance.</li>
+          <li class="pop-l d4"><span class="ben-ic"><i class="fa-solid fa-arrows-rotate"></i></span>Convert at live interbank rates with no markup buried in the exchange rate.</li>
+          <li class="pop-l d5"><span class="ben-ic"><i class="fa-solid fa-building-columns"></i></span>Get real USD, GBP and EUR account details in your own name.</li>
+        </ul>
+        <div class="hero-btn-row pop-l d5" style="animation:none;opacity:1;margin-top:0">
+          <a href="./multicurrency.html" class="btn-pill">Learn More</a>
+          <a href="./multicurrency.html" class="btn-arrow"><i class="fa-solid fa-arrow-up" style="transform:rotate(45deg);font-size:.8rem"></i></a>
+        </div>
+      </div>
+
+      <div class="fvis fv-mc pop-r">
+        <div class="fv-glow"></div>
+        <div class="mc-conv">
+          <div class="mc-row">
+            <div class="mc-l">You send</div>
+            <div class="mc-v"><span class="mc-fl">🇳🇬</span><b>₦1,000,000</b></div>
+          </div>
+          <div class="mc-swap"><i class="fa-solid fa-arrow-down"></i></div>
+          <div class="mc-row">
+            <div class="mc-l">They receive</div>
+            <div class="mc-v"><span class="mc-fl">🇺🇸</span><b>$769.23</b></div>
+          </div>
+          <div class="mc-rate"><i class="fa-solid fa-bolt"></i> 1 USD = ₦1,300 · interbank rate</div>
+          <div class="mc-fee"><span>Transfer fee</span><b>₦0</b></div>
+        </div>
+        <div class="fv-chip fvc-a"><i class="fa-solid fa-globe" style="color:#059669"></i><div><b>180+ countries</b><small>Send anywhere</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ POS TERMINAL ══ -->
+<section class="sec fsec" id="pos">
+  <div class="wrap">
+    <div class="ben-grid">
+      <div class="fvis fv-pos pop-l">
+        <div class="fv-glow" style="background:rgba(79,70,229,.3)"></div>
+        <div class="pos-mini">
+          <div class="pm-top"><span>COMEPAY POS</span><i class="pm-led"></i></div>
+          <div class="pm-scr">
+            <div class="pm-l">Amount</div>
+            <div class="pm-amt">₦12,500</div>
+            <div class="pm-st">✓ APPROVED</div>
+          </div>
+          <div class="pm-keys">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="fv-chip fvc-b"><i class="fa-solid fa-percent" style="color:#4f46e5"></i><div><b>Earn per swipe</b><small>Same-day payout</small></div></div>
+      </div>
+
+      <div>
+        <div class="eyebrow pop-r">POS Terminal</div>
+        <h2 class="sec-title pop-r d1 display">Turn your shop into a banking point</h2>
+        <p class="fsec-p pop-r d2">Take card payments at your counter, or become a ComePay agent and earn commission every time someone withdraws cash, transfers money or pays a bill.</p>
+        <ul class="ben-list">
+          <li class="pop-r d3"><span class="ben-ic"><i class="fa-solid fa-naira-sign"></i></span>Free terminal delivered in 48 hours. No rental, no monthly fee.</li>
+          <li class="pop-r d4"><span class="ben-ic"><i class="fa-solid fa-bolt"></i></span>Same-day settlement — today's takings land before you close.</li>
+          <li class="pop-r d5"><span class="ben-ic"><i class="fa-solid fa-wifi"></i></span>Works offline and syncs when the network returns, so you never lose a sale.</li>
+        </ul>
+        <div class="hero-btn-row pop-r d5" style="animation:none;opacity:1;margin-top:0">
+          <a href="./become-an-agent.html" class="btn-pill">Become an Agent</a>
+          <a href="./pos-terminal.html" class="btn-arrow"><i class="fa-solid fa-arrow-up" style="transform:rotate(45deg);font-size:.8rem"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUSINESS TOOLS ══ -->
+<section class="sec fsec fsec-alt" id="business-tools">
+  <div class="wrap">
+    <div class="ben-grid">
+      <div>
+        <div class="eyebrow pop-l">For Businesses</div>
+        <h2 class="sec-title pop-l d1 display">Run the money side of your business</h2>
+        <p class="fsec-p pop-l d2">Pay your staff, bill your clients and sell online — without a spreadsheet, an accountant on speed dial, or a developer.</p>
+        <div class="biz-grid">
+          <a href="./payroll.html" class="biz-card pop-l d3">
+            <span class="biz-ic bi-g"><i class="fa-solid fa-users"></i></span>
+            <b>Payroll</b><span>Pay your whole team in one tap</span>
+          </a>
+          <a href="./invoice.html" class="biz-card pop-l d3">
+            <span class="biz-ic bi-t"><i class="fa-solid fa-file-invoice"></i></span>
+            <b>Invoice</b><span>Get paid on time, chased for you</span>
+          </a>
+          <a href="./e-shop.html" class="biz-card pop-l d4">
+            <span class="biz-ic bi-p"><i class="fa-solid fa-bag-shopping"></i></span>
+            <b>E-Shop</b><span>Your shop online in 10 minutes</span>
+          </a>
+          <a href="#" class="biz-card pop-l d4">
+            <span class="biz-ic bi-b"><i class="fa-solid fa-link"></i></span>
+            <b>Payment Links</b><span>Get paid with a single link</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="fvis fv-biz pop-r">
+        <div class="fv-glow" style="background:rgba(5,150,105,.28)"></div>
+        <div class="biz-panel">
+          <div class="bp-head"><b>This month</b><span class="bp-live"><i></i> Live</span></div>
+          <div class="bp-big">₦2,140,000</div>
+          <div class="bp-sub">Collected across 4 tools</div>
+          <div class="bp-bars">
+            <div class="bp-bar"><span>Invoices</span><i style="--w:78%"></i><b>₦1.2M</b></div>
+            <div class="bp-bar"><span>E-Shop</span><i style="--w:52%"></i><b>₦620K</b></div>
+            <div class="bp-bar"><span>Links</span><i style="--w:26%"></i><b>₦320K</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-sec" id="partners">
+  <div class="orb orb-red" style="width:420px;height:420px;top:-120px;left:-80px;"></div>
+  <div class="orb orb-blue" style="width:340px;height:340px;bottom:-100px;right:-70px;"></div>
+  <div class="wrap">
+    <div class="eyebrow on-dark pop">Our Trusted Partners</div>
+    <div class="sec-head">
+      <h2 class="sec-title w pop display">Brands that<br>trust ComePay</h2>
+      <p class="sec-note w pop d1">Powering payments for hundreds of top companies across Nigeria and Africa. Pay your bills, subscriptions and levies directly from the app.</p>
+    </div>
+
+    <div class="brand-strip pop d1">
+      <div class="brand-track">
+        <img src="./img/gotv.png" alt="GOtv" loading="lazy" decoding="async"><img src="./img/ikeja.png" alt="Ikeja Electric" loading="lazy" decoding="async">
+        <img src="./img/waec.png" alt="WAEC" loading="lazy" decoding="async"><img src="./img/airtel.png" alt="Airtel" loading="lazy" decoding="async">
+        <img src="./img/dstv.png" alt="DStv" loading="lazy" decoding="async"><img src="./img/9mobile.png" alt="9mobile" loading="lazy" decoding="async">
+        <img src="./img/glo.png" alt="Glo" loading="lazy" decoding="async">
+        
+        <span class="brand-chip" style="--bc:#0a7d3e" role="img" aria-label="Bet9ja — fund your betting account on ComePay" title="Bet9ja — fund your betting account on ComePay"><img src="./img/bet9ja.jpg" alt="Bet9ja" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#e30613" role="img" aria-label="SportyBet — fund your betting account on ComePay" title="SportyBet — fund your betting account on ComePay"><img src="./img/sporty.jpeg" alt="SportyBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#0a3d62" role="img" aria-label="1xBet — fund your betting account on ComePay" title="1xBet — fund your betting account on ComePay"><img src="./img/1xbet.png" alt="1xBET" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#f5a623" role="img" aria-label="BetKing — fund your betting account on ComePay" title="BetKing — fund your betting account on ComePay"><img src="./img/betking.png" alt="BetKing" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#00a651" role="img" aria-label="NairaBet — fund your betting account on ComePay" title="NairaBet — fund your betting account on ComePay"><img src="./img/nairabet.png" alt="NairaBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#8e44ad" role="img" aria-label="MerryBet — fund your betting account on ComePay" title="MerryBet — fund your betting account on ComePay"><img src="./img/merrybet.jpg" alt="MerryBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#00b74a" role="img" aria-label="BetWay — fund your betting account on ComePay" title="BetWay — fund your betting account on ComePay"><img src="./img/betway.png" alt="Betway" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#ff6b00" role="img" aria-label="BangBet — fund your betting account on ComePay" title="BangBet — fund your betting account on ComePay"><img src="./img/bangbet.jpg" alt="BangBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#0057b8" role="img" aria-label="Msport — fund your betting account on ComePay" title="Msport — fund your betting account on ComePay"><img src="./img/msport.webp" alt="MSport" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#ffd400" role="img" aria-label="Parimatch — fund your betting account on ComePay" title="Parimatch — fund your betting account on ComePay"><img src="./img/parimatch.png" alt="PariMatch" loading="lazy" decoding="async"></span>
+        <img src="./img/gotv.png" alt="GOtv — renew your subscription on ComePay" loading="lazy" decoding="async"><img src="./img/ikeja.png" alt="Ikeja Electric (IKEDC) — buy prepaid electricity tokens on ComePay" loading="lazy" decoding="async">
+        <img src="./img/waec.png" alt="WAEC — buy result checker PINs on ComePay" loading="lazy" decoding="async"><img src="./img/airtel.png" alt="Airtel Nigeria — buy airtime and data on ComePay" loading="lazy" decoding="async">
+        <img src="./img/dstv.png" alt="DStv — renew your subscription on ComePay" loading="lazy" decoding="async"><img src="./img/9mobile.png" alt="9mobile Nigeria — buy airtime and data on ComePay" loading="lazy" decoding="async">
+        <img src="./img/glo.png" alt="Glo Nigeria — buy airtime and data on ComePay" loading="lazy" decoding="async">
+        <span class="brand-chip" style="--bc:#0a7d3e" role="img" aria-label="Bet9ja — fund your betting account on ComePay" title="Bet9ja — fund your betting account on ComePay"><img src="./img/bet9ja.jpg" alt="Bet9ja" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#e30613" role="img" aria-label="SportyBet — fund your betting account on ComePay" title="SportyBet — fund your betting account on ComePay"><img src="./img/sporty.jpeg" alt="SportyBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#0a3d62" role="img" aria-label="1xBet — fund your betting account on ComePay" title="1xBet — fund your betting account on ComePay"><img src="./img/1xbet.png" alt="1xBET" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#f5a623" role="img" aria-label="BetKing — fund your betting account on ComePay" title="BetKing — fund your betting account on ComePay"><img src="./img/betking.png" alt="BetKing" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#00a651" role="img" aria-label="NairaBet — fund your betting account on ComePay" title="NairaBet — fund your betting account on ComePay"><img src="./img/nairabet.png" alt="NairaBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#8e44ad" role="img" aria-label="MerryBet — fund your betting account on ComePay" title="MerryBet — fund your betting account on ComePay"><img src="./img/merrybet.jpg" alt="MerryBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#00b74a" role="img" aria-label="BetWay — fund your betting account on ComePay" title="BetWay — fund your betting account on ComePay"><img src="./img/betway.png" alt="Betway" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#ff6b00" role="img" aria-label="BangBet — fund your betting account on ComePay" title="BangBet — fund your betting account on ComePay"><img src="./img/bangbet.jpg" alt="BangBet" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#0057b8" role="img" aria-label="Msport — fund your betting account on ComePay" title="Msport — fund your betting account on ComePay"><img src="./img/msport.webp" alt="MSport" loading="lazy" decoding="async"></span>
+        <span class="brand-chip" style="--bc:#ffd400" role="img" aria-label="Parimatch — fund your betting account on ComePay" title="Parimatch — fund your betting account on ComePay"><img src="./img/parimatch.png" alt="PariMatch" loading="lazy" decoding="async"></span>
+      </div>
+    </div>
+
+    <div class="part-stats pop d2">
+      <div class="pstat"><span class="pstat-n"><span data-count="200">0</span>+</span><span class="pstat-l">Billers connected</span></div>
+      <div class="pstat"><span class="pstat-n"><span data-count="98">0</span>%</span><span class="pstat-l">Partner satisfaction</span></div>
+      <div class="pstat"><span class="pstat-n"><span data-count="24">0</span>/7</span><span class="pstat-l">Always available</span></div>
+      <div class="pstat"><span class="pstat-n"><span data-count="99">0</span>.9%</span><span class="pstat-l">Uptime SLA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIAL ══ -->
+<section class="testi-sec">
+  <div class="quote-mark pop">&rdquo;</div>
+  <div class="wrap">
+    <div class="eyebrow red pop">What They Say About Us</div>
+    <p class="testi-q pop d1" id="tq">"ComePay transformed how I manage my business payroll. What used to take 3 days now takes 10 minutes. I can't imagine running my company without it."</p>
+    <div class="testi-foot pop d2">
+      <div class="testi-who">
+        <span class="testi-av" id="tav" style="background:linear-gradient(135deg,#af0e0e,#6b0000)">AO</span>
+        <div><div class="testi-nm" id="tnm">Adeola Okonkwo</div><div class="testi-rl" id="trl">CEO, Okonkwo Logistics</div></div>
+      </div>
+      <div class="testi-nav">
+        <button class="tn-btn" onclick="tPrev()"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="tn-btn" onclick="tNext()"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BIG MARK ══ -->
+<div class="mark-sec">
+  <div class="big-mark pop">ComePay</div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="foot-slide" id="foot" style="overflow:hidden">
+  <div class="orb orb-red" style="width:360px;height:360px;top:-140px;right:-60px;opacity:.5;"></div>
+  <div class="f-wrap">
+    <div class="f-social">
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <div class="f-main">
+
+      <div class="f-cta">
+        <div class="f-logo"><img src="./img/logo.png" alt="ComePay"></div>
+        <h3 class="display">Ready to take<br>control of your<br>financial future</h3>
+        <p class="f-blurb">Nigeria's most trusted digital finance platform. Move money, save smart, invest boldly — all on one app.</p>
+        <div class="f-stores">
+          <a href="https://apps.apple.com/us/app/comepay-transfer-and-bills/id6755052091" class="store-btn">
+            <img src="./img/apple.png" alt="App Store" loading="lazy" decoding="async">
+            <span><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.comepay.business" class="store-btn">
+            <img src="./img/play.png" alt="Google Play" loading="lazy" decoding="async">
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="f-col">
+        <h5>Personal</h5>
+        <ul>
+          <li><a href="./transfer.html">Transfer</a></li>
+          <li><a href="./utility-bills.html">Utility Bills</a></li>
+          <li><a href="./cable-tv.html">Cable TV</a></li>
+          <li><a href="./betting.html">Betting</a></li>
+          <li><a href="./airtime-data.html">Airtime &amp; Data</a></li>
+          <li><a href="./cards.html">Cards</a></li>
+          <li><a href="./refer-earn.html">Refer &amp; Earn</a></li>
+          <li><a href="./education.html">Education</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Business</h5>
+        <ul>
+          <li><a href="./pos-terminal.html">POS Terminal</a></li>
+          <li><a href="./payroll.html">Payroll</a></li>
+          <li><a href="#">E-Shop</a></li>
+          <li><a href="#">Payment Links</a></li>
+          <li><a href="#">Invoice</a></li>
+          <li><a href="./giftcards.html">Giftcards</a></li>
+          <li><a href="./e-sim.html">E-SIM</a></li>
+          <li><a href="./multicurrency.html">Multi Currency</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="./contact-us.html">Contact Us</a></li>
+          <li><a href="./contact-us.html">Help Center</a></li>
+          <li><a href="https://blog.comepayapp.com">Blog</a></li>
+          <li><a href="./legal.html">Legal &amp; Policies</a></li>
+          <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="./terms-of-service.html">Terms of Service</a></li>
+          <li><a href="./agency-agreement.html">Agency &amp; Merchant Agreement</a></li>
+          <li><a href="./remittance-terms.html">Remittance Terms</a></li>
+          <li><a href="./cardholder-agreement.html">Cardholder Agreement</a></li>
+          <li><a href="./aml-kyc-policy.html">AML &amp; KYC Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col f-addr">
+        <h5>Company Offices</h5>
+        <address>
+          
+          <div class="fa-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              
+              <b>Nigeria Office</b>
+              226 Awolowo Road Ikoyi<br>
+              Lagos State, Nigeria
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <b>Canada Office</b>
+              1200 Bay Street, Unit 1201, <br>
+              Toronto, Ontario, M5R2A5, Canada.
+              
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <b>Call us</b>
+              <a href="tel:+2348100817985">+234 810 081 7985</a>
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <b>Email</b>
+              <a href="mailto:customercare@comepayapp.com">customercare@comepayapp.com</a>
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <b>Open</b>
+              Mon – Fri, 8am – 6pm<br>
+              <span class="fa-note">Live chat 24/7</span>
+            </div>
+          </div>
+        </address>
+        
+      </div>
+
+    </div>
+    <div class="f-bot">
+      <span style="color: #fff;">© 2026 ComePay Technologies Ltd. RC: 7885651.</span>
+      <p class="f-note" style="color: #fff;">ComePay is a financial technology company, not a bank. Banking services, deposit accounts, and card issuing are provided by our Central Bank of Nigeria (CBN)-licensed partner banks and regulated financial institutions.
+        Cometstar Technologies Limited is subsidiary of Cometstar Group working alongside our sister company, Cometstar Manufacturing Limited. <br> <br>
+        Cometstar Technologies Limited is registered as a Money Service Business (MSB) with the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC) under registration number 1001018721 to provide foreign exchange and money transfer services with its address located 
+        International money transfers and currency exchange services are conducted in compliance with applicable cross-border regulatory frameworks. Virtual cards are issued in partnership with PCI-DSS compliant infrastructure providers. Smart POS terminal operations and payment switching are facilitated through CBN-licensed merchant acquiring banks and switching partners. <br> <br>
+        Registered Canadian Business Address : 1200 Bay Street, Unit 1201, Toronto, Ontario, M5R2A5, Canada. <br>
+        Registered Nigerian Business Address : 226 Awolowo Road, Ikoyi, Lagos State,
+      </p>
+
+      <!-- ADDRESS : 1200 BAY STREET, UNIT 1201, TORONTO, ONTARIO, M5R2A5, CANADA-->
+      <div class="f-bot-links">
+        <a href="./about.html">About Us</a>
+        <a href="https://blog.comepayapp.com/">Blog</a>
+        <a href="#">Careers</a>
+        <a href="./terms-of-service.html">Terms of Service</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAV shadow on scroll ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10));
+
+/* ── MEGA DROPDOWNS ── */
+const megaItems = document.querySelectorAll('.nav-links > li[data-menu]');
+let openMenu = null, closeTimer = null;
+
+function closeAll(){
+  document.querySelectorAll('.mega').forEach(m => m.classList.remove('show'));
+  megaItems.forEach(li => li.classList.remove('open'));
+  openMenu = null;
+}
+
+function openMega(id){
+  clearTimeout(closeTimer);
+  if(openMenu === id) return;
+  const panel = document.getElementById('mega-' + id);
+  const li = document.querySelector(`.nav-links > li[data-menu="${id}"]`);
+  if(!panel || !li) return;
+  document.querySelectorAll('.mega').forEach(m => m.classList.remove('show'));
+  megaItems.forEach(x => x.classList.remove('open'));
+  li.classList.add('open');
+  panel.classList.add('show');
+  openMenu = id;
+}
+
+function scheduleClose(){
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(closeAll, 320);
+}
+
+/* Single document-level hover tracker — immune to gaps between
+   the nav item and the panel, which is what caused the flicker-close. */
+document.addEventListener('mouseover', e => {
+  const trigger = e.target.closest('.nav-links > li[data-menu]');
+  const panel   = e.target.closest('.mega');
+  const inNav   = e.target.closest('nav');
+
+  if(trigger){                      // hovering a dropdown trigger
+    openMega(trigger.dataset.menu);
+    return;
+  }
+  if(panel){                        // hovering inside an open panel — hold it
+    clearTimeout(closeTimer);
+    return;
+  }
+  if(inNav){                        // hovering elsewhere in the navbar
+    if(openMenu) scheduleClose();
+    return;
+  }
+  if(openMenu) scheduleClose();     // left the whole area
+});
+
+/* Click to toggle (useful on touch/hybrid devices) */
+megaItems.forEach(li => {
+  li.querySelector('a').addEventListener('click', e => {
+    e.preventDefault();
+    if(openMenu === li.dataset.menu) closeAll();
+    else openMega(li.dataset.menu);
+  });
+});
+
+/* Outside click + Escape */
+document.addEventListener('click', e => {
+  if(!e.target.closest('.nav-links') && !e.target.closest('.mega')) closeAll();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+
+/* ── BURGER + MOBILE ACCORDION ── */
+const bg=document.getElementById('burger'),mb=document.getElementById('mob');
+bg.addEventListener('click',()=>{
+  bg.classList.toggle('on');mb.classList.toggle('open');
+  document.body.style.overflow=mb.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('.mob-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const g=h.parentElement, wasOpen=g.classList.contains('open');
+    document.querySelectorAll('.mob-group').forEach(x=>x.classList.remove('open'));
+    if(!wasOpen) g.classList.add('open');
+  });
+});
+mb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  bg.classList.remove('on');mb.classList.remove('open');document.body.style.overflow='';
+}));
+
+/* ── HERO SLIDESHOW: text + visual in sync ── */
+const SLIDES=[
+ {sub:'Enjoy super fast bank transfers and make seamless bill payments using ComePay.',
+  badge:'Trusted by 5000+ users worldwide', cta:'Get Started',
+  statL:'Active Users', statV:'5K+', avs:true},
+ {sub:'Send money to any Nigerian bank in seconds. Zero fees on the ComePay network.',
+  badge:'Average transfer time — 4 seconds', cta:'Send Money',
+  statL:'Processed Daily', statV:'₦2.4B+', avs:false},
+ {sub:'Pay electricity, cable TV, airtime, data and school fees without leaving the app.',
+  badge:'Over 200 billers supported', cta:'Pay a Bill',
+  statL:'Billers Connected', statV:'200+', avs:false},
+ {sub:'Sign up with your BVN and start transacting in minutes. No branch visit, no paperwork.',
+  badge:'Account ready in under 3 minutes', cta:'Open Account',
+  statL:'Signup Time', statV:'3 min', avs:false}
+];
+const tslides=document.querySelectorAll('.tslide');
+const vslides=document.querySelectorAll('.vslide');
+const hdots=document.querySelectorAll('.hdot');
+const hsub=document.getElementById('hsub');
+const hbadge=document.getElementById('hbadge');
+const hcta=document.getElementById('hcta');
+const hstatL=document.getElementById('hstatl');
+const hstatV=document.getElementById('hstatv');
+const havs=document.getElementById('havs');
+let hi=0,hTimer=null;
+const HOLD=3000;
+
+function swapText(el,val){
+  if(!el)return;
+  el.style.transition='opacity .22s ease, transform .22s ease';
+  el.style.opacity='0';el.style.transform='translateY(7px)';
+  setTimeout(()=>{el.textContent=val;el.style.opacity='1';el.style.transform='translateY(0)';},220);
+}
+
+function goSlide(next){
+  if(next===hi||!tslides[next])return;
+  // text
+  const tc=tslides[hi],tn=tslides[next];
+  tc.classList.remove('on');tc.classList.add('out');
+  setTimeout(()=>tc.classList.remove('out'),520);
+  tn.classList.remove('out');void tn.offsetWidth;tn.classList.add('on');
+  // visual — replay its entrance animations
+  const vc=vslides[hi],vn=vslides[next];
+  vc.classList.remove('on');vc.classList.add('out');
+  setTimeout(()=>vc.classList.remove('out'),520);
+  vn.classList.remove('out');
+  void vn.offsetWidth;
+  vn.classList.add('on');
+  // supporting copy
+  const d=SLIDES[next];
+  swapText(hsub,d.sub); swapText(hbadge,d.badge); swapText(hcta,d.cta);
+  swapText(hstatL,d.statL); swapText(hstatV,d.statV);
+  if(havs){
+    havs.style.transition='opacity .3s ease';
+    havs.style.opacity=d.avs?'1':'0';
+    havs.style.pointerEvents=d.avs?'auto':'none';
+  }
+  // dots
+  hdots.forEach((x,i)=>{x.classList.remove('on');void x.offsetWidth;if(i===next)x.classList.add('on');});
+  hi=next;
+}
+function nextSlide(){goSlide((hi+1)%tslides.length);}
+function startSlider(){clearInterval(hTimer);hTimer=setInterval(nextSlide,HOLD);}
+hdots.forEach(d=>d.addEventListener('click',()=>{goSlide(parseInt(d.dataset.i,10));startSlider();}));
+
+const heroEl=document.querySelector('.hero');
+if(heroEl){
+  heroEl.addEventListener('mouseenter',()=>{clearInterval(hTimer);
+    document.querySelectorAll('.hdot.on').forEach(d=>d.style.animationPlayState='paused');});
+  heroEl.addEventListener('mouseleave',()=>{
+    document.querySelectorAll('.hdot.on').forEach(d=>d.style.animationPlayState='running');
+    startSlider();});
+}
+setTimeout(startSlider,1000);
+
+/* subtle parallax on the active visual */
+if(window.innerWidth>1050){
+  document.querySelector('.hero').addEventListener('mousemove',e=>{
+    const x=(e.clientX/window.innerWidth-.5),y=(e.clientY/window.innerHeight-.5);
+    const act=document.querySelector('.vslide.on');
+    if(!act)return;
+    act.querySelectorAll('.hcard').forEach((c,i)=>{
+      const d=(i+1)*6;c.style.marginLeft=(x*d)+'px';c.style.marginTop=(y*d)+'px';
+    });
+    const solo=act.querySelector('.hand-wrap,.bill-panel,.sav-panel');
+    if(solo){solo.style.transform=`translate(${x*-11}px,${y*-9}px)`;}
+  });
+}
+
+/* ── SCROLL POP REVEAL ── */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.pop,.pop-l,.pop-r').forEach(el=>io.observe(el));
+
+/* ── FOOTER SLIDE UP ── */
+const fio=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); fio.unobserve(e.target); } });
+},{threshold:.05});
+fio.observe(document.getElementById('foot'));
+
+/* ── COUNTERS ── */
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, target=parseFloat(el.dataset.count);
+    let t0=null;
+    const run=ts=>{
+      if(!t0)t0=ts;
+      const p=Math.min((ts-t0)/1600,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target);
+      if(p<1)requestAnimationFrame(run);
+    };
+    requestAnimationFrame(run);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ── INVOICE BAR ── */
+const bio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const f=document.getElementById('invFill');
+      if(f) setTimeout(()=>{f.style.width='67%';},250);
+      bio.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const ic=document.getElementById('invCard'); if(ic)bio.observe(ic);
+
+/* ── ACCORDION ── */
+document.querySelectorAll('.acc-row').forEach(row=>{
+  row.addEventListener('click',()=>{
+    const wrap=row.parentElement;
+    const isOpen=wrap.classList.contains('open');
+    document.querySelectorAll('.acc-row-wrap').forEach(w=>{
+      w.classList.remove('open');
+      w.querySelector('.acc-row').classList.remove('act');
+    });
+    if(!isOpen){ wrap.classList.add('open'); row.classList.add('act'); }
+  });
+});
+
+/* ── BENEFIT DOTS ── */
+const dots=document.querySelectorAll('.ben-dots i');
+let dIdx=0;
+function cycleDots(){
+  dots.forEach((d,i)=>d.classList.toggle('on',i===dIdx));
+  dIdx=(dIdx+1)%dots.length;
+}
+if(dots.length) setInterval(cycleDots,2200);
+dots.forEach((d,i)=>d.addEventListener('click',()=>{dIdx=i;cycleDots();}));
+
+/* ── TESTIMONIALS ── */
+const T=[
+  {q:'"I opened my ComePay account on a Sunday evening and was sending money within five minutes. No branch, no forms, no waiting for a reference letter."',
+   n:'Adeola Okonkwo', r:'Business Owner, Lagos',
+   i:'AO', g:'linear-gradient(135deg,#af0e0e,#6b0000)'},
+  {q:'"Transfers land before I have even put my phone down. I moved ₦300,000 to my supplier last week and he called me back within seconds to confirm."',
+   n:'Chioma Fashola', r:'Trader, Onitsha',
+   i:'CF', g:'linear-gradient(135deg,#0549a8,#022660)'},
+  {q:'"My old bank made a transfer feel like a gamble. With ComePay it just works, every single time. I have not had one failed transaction all year."',
+   n:'Tunde Musa', r:'Freelance Developer, Abuja',
+   i:'TM', g:'linear-gradient(135deg,#af0e0e,#033579)'},
+  {q:'"Signing up took under three minutes with just my BVN. My sister in Port Harcourt opened hers the same night and I sent her money immediately."',
+   n:'Bisi Adewale', r:'Teacher, Ibadan',
+   i:'BA', g:'linear-gradient(135deg,#059669,#0d9488)'}
+];
+let ti=0;
+function paintT(){
+  const t=T[ti];
+  const q=document.getElementById('tq');
+  q.style.opacity='0';q.style.transform='translateY(12px)';
+  setTimeout(()=>{
+    q.textContent=t.q;
+    document.getElementById('tnm').textContent=t.n;
+    document.getElementById('trl').textContent=t.r;
+    const av=document.getElementById('tav');
+    av.textContent=t.i; av.style.background=t.g;
+    q.style.transition='opacity .45s ease, transform .45s ease';
+    q.style.opacity='1';q.style.transform='translateY(0)';
+  },230);
+}
+function tNext(){ti=(ti+1)%T.length;paintT();}
+function tPrev(){ti=(ti-1+T.length)%T.length;paintT();}
+setInterval(tNext,7000);
+
+/* ── PARTNER TILE TILT ── */
+document.querySelectorAll('.pstat,.stat').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const rx=((e.clientY-r.top)/r.height-.5)*7;
+    const ry=(.5-(e.clientX-r.left)/r.width)*7;
+    el.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-7px)`;
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+});
+
+/* ── FEATURE SECTION VISUALS ── */
+document.querySelectorAll('.fvis').forEach(v=>{
+  const o=new IntersectionObserver(en=>{en.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('shown');
+    o.unobserve(e.target);
+  });},{threshold:.3});
+  o.observe(v);
+});
+
+</script>
+</body>
+</html>

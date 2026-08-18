@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Start of cometstartechnologieslimited Zendesk Widget script -->
+<script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=bae13b94-fc17-4a1f-89fa-f591258130d2"> </script>
+<!-- End of cometstartechnologieslimited Zendesk Widget script -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --red:#af0e0e; --red-l:#d41212; --red-d:#8a0b0b;
+  --blue:#033579; --blue-l:#0549a8; --blue-d:#022660;
+  --black:#033579; --near:#022660;
+  --deep:#021d4d;
+  --white:#fff; --grey:#f4f7fc; --grey2:#e9eff8;
+  --text:#0d1b33; --muted:#61738f;
+  /* hero type scale — one source of truth */
+  --hfs: clamp(1.7rem, 4.6vw, 3.9rem);
+  --hlh: 1.06;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em;line-height:.92;text-transform:uppercase;}
+h1,h2,h3,h4{font-family:'Archivo Black',sans-serif;line-height:1;letter-spacing:-.01em;}
+
+/* ── KEYFRAMES ── */
+@keyframes cardUp{
+  0%   {opacity:0; transform:translateY(240px) rotate(calc(var(--rot,0deg) * .3)) scale(.82);}
+  45%  {opacity:1; transform:translateY(-34px) rotate(calc(var(--rot,0deg) * 1.14)) scale(1.05);}
+  62%  {transform:translateY(12px) rotate(calc(var(--rot,0deg) * .93)) scale(.985);}
+  76%  {transform:translateY(-12px) rotate(calc(var(--rot,0deg) * 1.05)) scale(1.015);}
+  88%  {transform:translateY(4px) rotate(calc(var(--rot,0deg) * .98)) scale(.996);}
+  95%  {transform:translateY(-2px) rotate(calc(var(--rot,0deg) * 1.01)) scale(1.002);}
+  100% {opacity:1; transform:translateY(0) rotate(var(--rot,0deg)) scale(1);}
+}
+@keyframes starDown{
+  0%{opacity:0;transform:translateY(-120px) scale(.3) rotate(-90deg);}
+  70%{transform:translateY(8px) scale(1.15) rotate(10deg);}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);}
+}
+@keyframes textUp{from{opacity:0;transform:translateY(38px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(var(--rot,0deg));}50%{transform:translateY(-14px) rotate(var(--rot,0deg));}}
+@keyframes twinkle{0%,100%{opacity:.85;transform:scale(1) rotate(0deg);}50%{opacity:1;transform:scale(1.15) rotate(14deg);}}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes barGrow{from{width:0;}to{width:var(--w);}}
+@keyframes spinSlow{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+/* ── SCROLL REVEAL (pop up) ── */
+.pop{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop.in{opacity:1;transform:translateY(0) scale(1);}
+.pop-l{opacity:0;transform:translateX(-50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop-l.in{opacity:1;transform:translateX(0);}
+.pop-r{opacity:0;transform:translateX(50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop-r.in{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.09s!important;} .d2{transition-delay:.18s!important;}
+.d3{transition-delay:.27s!important;} .d4{transition-delay:.36s!important;}
+.d5{transition-delay:.45s!important;} .d6{transition-delay:.54s!important;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:74px;padding:0 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border-bottom:1px solid rgba(3,53,121,.08);transition:box-shadow .35s;}
+nav.scrolled{box-shadow:0 4px 26px rgba(3,53,121,.09);}
+.logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;}
+.logo img{display:block;height:44px;width:auto;}
+
+/* nav links */
+.nav-links{display:flex;gap:.35rem;list-style:none;align-items:center;}
+.nav-links > li{position:static;}
+.nav-links > li > a{font-size:.86rem;font-weight:600;color:var(--text);text-decoration:none;
+  padding:.55rem .85rem;border-radius:9px;display:flex;align-items:center;gap:.35rem;
+  transition:background .28s,color .28s;white-space:nowrap;}
+.nav-links > li > a:hover,.nav-links > li.open > a{background:rgba(3,53,121,.06);color:var(--blue);}
+.nav-links > li > a .caret{font-size:.55rem;opacity:.55;transition:transform .3s;}
+.nav-links > li.open > a .caret{transform:rotate(180deg);}
+
+/* ── MEGA DROPDOWN ── */
+.mega{position:fixed;top:74px;left:4%;right:4%;background:#fff;border-radius:16px;
+  border:1px solid rgba(3,53,121,.09);box-shadow:0 22px 60px rgba(3,53,121,.14);
+  padding:1.5rem;opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility .3s;
+  z-index:999;}
+.mega.show{opacity:1;visibility:visible;transform:translateY(0);}
+/* invisible bridge above the panel so the pointer never crosses dead space */
+.mega::before{content:'';position:absolute;top:-22px;left:-4%;right:-4%;height:24px;}
+/* each trigger keeps a hover zone extending to the panel */
+.nav-links > li[data-menu]{position:relative;}
+.nav-links > li[data-menu]::after{content:'';position:absolute;left:-6px;right:-6px;top:100%;
+  height:22px;display:none;}
+.nav-links > li[data-menu]:hover::after,
+.nav-links > li[data-menu].open::after{display:block;}
+.mega-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:2rem;}
+.mega-side{background:linear-gradient(150deg,var(--blue),var(--deep));border-radius:13px;
+  padding:1.4rem;color:#fff;display:flex;flex-direction:column;justify-content:space-between;}
+.mega-side h4{font-family:'Archivo Black',sans-serif;font-size:1.02rem;line-height:1.2;margin-bottom:.5rem;}
+.mega-side p{font-size:.74rem;line-height:1.6;color:rgba(255,255,255,.6);margin-bottom:1.1rem;}
+.mega-side a{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;
+  color:#fff;text-decoration:none;background:var(--red);padding:.5rem 1rem;border-radius:50px;
+  width:fit-content;transition:all .3s;}
+.mega-side a:hover{background:var(--red-l);transform:translateX(3px);}
+.mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;align-content:start;}
+.mega-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:10px;
+  text-decoration:none;transition:background .25s,transform .25s;}
+.mega-item:hover{background:rgba(3,53,121,.05);transform:translateX(3px);}
+.mega-item:hover .mi-ic{transform:scale(1.1);}
+.mi-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;flex-shrink:0;transition:transform .3s;}
+.mi-red{background:rgba(175,14,14,.09);color:var(--red);}
+.mi-blue{background:rgba(3,53,121,.08);color:var(--blue);}
+.mi-green{background:rgba(5,150,105,.09);color:#059669;}
+.mi-gold{background:rgba(217,119,6,.1);color:#d97706;}
+.mi-purple{background:rgba(124,58,237,.09);color:#7c3aed;}
+.mi-teal{background:rgba(8,145,178,.09);color:#0891b2;}
+.mi-txt b{display:block;font-size:.78rem;font-weight:700;color:var(--text);line-height:1.25;}
+.mi-txt span{display:block;font-size:.65rem;color:var(--muted);line-height:1.35;margin-top:.1rem;}
+
+/* nav right */
+.nav-cta-group{display:flex;align-items:center;gap:.6rem;}
+.nav-login{font-size:.82rem;font-weight:600;color:var(--blue);text-decoration:none;padding:.45rem 1.05rem;
+  border:1px solid rgba(3,53,121,.2);border-radius:50px;transition:all .3s;white-space:nowrap;}
+.nav-login:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.nav-signup{font-size:.82rem;font-weight:700;color:#fff;text-decoration:none;padding:.48rem 1.2rem;
+  background:var(--red);border-radius:50px;transition:all .3s;white-space:nowrap;}
+.nav-signup:hover{background:var(--red-l);transform:translateY(-1px);box-shadow:0 6px 18px rgba(175,14,14,.42);}
+
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.burger.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.burger.on span:nth-child(2){opacity:0;}
+.burger.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* mobile menu */
+.mob{display:none;position:fixed;top:74px;left:0;right:0;bottom:0;background:#fff;padding:1.2rem 5% 3rem;
+  flex-direction:column;gap:.2rem;z-index:999;overflow-y:auto;border-top:1px solid rgba(3,53,121,.07);}
+.mob.open{display:flex;}
+.mob-group{border-bottom:1px solid rgba(3,53,121,.07);}
+.mob-head{display:flex;align-items:center;justify-content:space-between;padding:.9rem .2rem;
+  font-size:.92rem;font-weight:700;color:var(--text);cursor:pointer;}
+.mob-head i{font-size:.7rem;color:var(--muted);transition:transform .3s;}
+.mob-group.open .mob-head i{transform:rotate(180deg);}
+.mob-sub{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1);
+  display:grid;grid-template-columns:1fr 1fr;gap:.2rem;}
+.mob-group.open .mob-sub{max-height:520px;padding-bottom:.7rem;}
+.mob-sub a{display:flex;align-items:center;gap:.5rem;padding:.55rem .2rem;font-size:.78rem;
+  color:var(--muted);text-decoration:none;border:none;}
+.mob-sub a i{width:22px;height:22px;border-radius:6px;background:rgba(3,53,121,.06);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;}
+.mob > a{color:var(--text);text-decoration:none;font-size:.92rem;font-weight:700;padding:.9rem .2rem;
+  border-bottom:1px solid rgba(3,53,121,.07);}
+.mob-actions{display:flex;gap:.6rem;margin-top:1.2rem;}
+.mob-actions a{flex:1;text-align:center;padding:.75rem;border-radius:50px;font-size:.85rem;
+  font-weight:700;text-decoration:none;}
+
+
+/* ── SECTION HELPERS ── */
+.sec{padding:90px 4%;}
+.wrap{max-width:1400px;margin:0 auto;}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.4rem;}
+.eyebrow.on-dark{color:rgba(255,255,255,.4);}
+.eyebrow.red{color:var(--red);}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-bottom:2.6rem;}
+.sec-title{font-size:clamp(1.7rem,3.4vw,2.7rem);color:var(--black);}
+.sec-title.w{color:#fff;}
+.sec-note{font-size:.9rem;line-height:1.72;color:var(--muted);max-width:420px;justify-self:end;}
+.sec-note.w{color:rgba(255,255,255,.5);}
+
+
+/* ── BIG WORDMARK + FOOTER ── */
+.mark-sec{background:#fff;padding:2rem 0 0;overflow:hidden;position:relative;}
+.big-mark{font-family:'Archivo Black',sans-serif;font-size:clamp(4.5rem,17.5vw,15rem);
+  color:var(--red);line-height:.78;text-align:center;letter-spacing:-.035em;
+  text-shadow:0 5px 0 var(--red-d),0 10px 0 rgba(138,11,11,.7),0 22px 44px rgba(175,14,14,.3);
+  transform:translateY(28px);}
+footer{background:linear-gradient(160deg,#022047,#01152f);color:#fff;padding:2.4rem 4% 1.6rem;position:relative;z-index:2;}
+.f-wrap{max-width:1400px;margin:0 auto;}
+.f-social{display:flex;gap:1.1rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.09);}
+.f-social a{color:rgba(255,255,255,.5);font-size:.95rem;text-decoration:none;transition:all .3s;}
+.f-social a:hover{color:var(--red);transform:translateY(-2px);}
+.f-main{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:2.5rem;padding:2.4rem 0;}
+.f-logo img{height:42px;width:auto;display:block;margin-bottom:1.1rem;}
+.f-cta h3{font-size:clamp(1.05rem,2.1vw,1.5rem);color:#fff;line-height:1.24;margin-bottom:.85rem;}
+.f-blurb{font-size:.78rem;line-height:1.7;color:rgba(255,255,255,.42);max-width:280px;margin-bottom:1.3rem;}
+.f-stores{display:flex;gap:.6rem;flex-wrap:wrap;}
+.store-btn{display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:.5rem .85rem;text-decoration:none;
+  transition:all .3s;}
+.store-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);transform:translateY(-2px);}
+.store-btn img{height:24px;width:auto;object-fit:contain;}
+.store-btn span{display:flex;flex-direction:column;line-height:1.15;}
+.store-btn small{font-size:.5rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;}
+.store-btn b{font-size:.76rem;color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;}
+.f-col h5{font-size:.76rem;font-weight:700;color:#fff;margin-bottom:1rem;font-family:'DM Sans',sans-serif;
+  letter-spacing:.02em;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.f-col a{font-size:.76rem;color:rgba(255,255,255,.42);text-decoration:none;transition:color .3s;}
+.f-col a:hover{color:#fff;}
+.f-bot{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.09);font-size:.7rem;color:rgba(255,255,255,.32);
+  flex-wrap:wrap;gap:1rem;}
+.f-bot-links{display:flex;gap:1.6rem;}
+.f-bot-links a{color:rgba(255,255,255,.32);text-decoration:none;transition:color .3s;}
+.f-bot-links a:hover{color:#fff;}
+
+/* footer slide up */
+.foot-slide{transform:translateY(90px);opacity:0;
+  transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s cubic-bezier(.22,1,.36,1);}
+.foot-slide.in{transform:translateY(0);opacity:1;}
+
+
+
+
+/* ── restored entrance keyframes ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(-44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes popIn{from{opacity:0;transform:scale(.6) translateY(14px);}
+  to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes barRise{to{transform:scaleY(1);}}
+
+@keyframes flyDot{0%{offset-distance:0%;opacity:0;}10%{opacity:1;}90%{opacity:1;}
+  100%{offset-distance:100%;opacity:0;}}
+@keyframes ripple{0%{transform:scale(.7);opacity:.85;}100%{transform:scale(2.4);opacity:0;}}
+@keyframes tick{0%{stroke-dashoffset:40;}100%{stroke-dashoffset:0;}}
+@keyframes slideRow{from{opacity:0;transform:translateX(22px);}to{opacity:1;transform:translateX(0);}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4);}
+  70%{box-shadow:0 0 0 14px rgba(74,222,128,0);}}
+@keyframes countFlash{0%,100%{color:#fff;}50%{color:#4ade80;}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══════ E-SIM PAGE ═══════ */
+@keyframes chipIn{from{opacity:0;transform:scale(.7) translateY(12px);}to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4);}70%{box-shadow:0 0 0 14px rgba(74,222,128,0);}}
+@keyframes ripple{0%{transform:scale(.7);opacity:.85;}100%{transform:scale(2.4);opacity:0;}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes tileIn{from{opacity:0;transform:scale(.72) rotate(-4deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-13px);}}
+@keyframes orbitSpin{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+@keyframes qrIn{0%{opacity:0;transform:scale(.6) rotate(-9deg);filter:blur(8px);}
+  100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);}}
+@keyframes qrScan{0%{top:4%;opacity:0;}12%{opacity:1;}88%{opacity:1;}100%{top:92%;opacity:0;}}
+@keyframes simSlot{0%,100%{transform:translateX(0);}50%{transform:translateX(5px);}}
+@keyframes barGrow{from{width:0;}to{width:var(--w);}}
+@keyframes flagPop{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+
+/* ── HERO ── */
+.shero{background:linear-gradient(150deg,#04262e 0%,#053d47 20%,#022047 58%,#01152f 100%);
+  position:relative;overflow:hidden;padding:calc(74px + 4.5rem) 4% 5rem;}
+.shero::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:52px 52px;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);z-index:0;}
+.orb-teal{background:rgba(8,145,178,.4);}
+.orb-red{background:rgba(175,14,14,.26);}
+.orb-blue{background:rgba(5,73,168,.38);}
+.shero-in{position:relative;z-index:2;max-width:1400px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+.crumb{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:rgba(255,255,255,.42);
+  margin-bottom:1.3rem;opacity:0;animation:fadeUp .7s .1s forwards;}
+.crumb a{color:rgba(255,255,255,.42);text-decoration:none;transition:color .3s;}
+.crumb a:hover{color:#fff;} .crumb i{font-size:.5rem;}
+.shero h1{font-size:clamp(2rem,4.6vw,3.7rem);color:#fff;line-height:1.06;margin-bottom:1.1rem;
+  opacity:0;animation:fadeUp .8s .22s forwards;}
+.shero h1 em{font-style:normal;color:#22d3ee;}
+.shero-p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.75;max-width:430px;
+  margin-bottom:1.9rem;opacity:0;animation:fadeUp .8s .36s forwards;}
+.shero-btns{display:flex;gap:.6rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .5s forwards;}
+.btn-pill{background:var(--red);color:#fff;border:none;border-radius:50px;padding:.8rem 1.7rem;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.btn-pill:hover{background:var(--red-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(175,14,14,.45);}
+.btn-teal{background:#0891b2;}
+.btn-teal:hover{background:#0aa5c9;box-shadow:0 10px 30px rgba(8,145,178,.5);}
+.btn-out{background:transparent;border:2px solid rgba(255,255,255,.28);color:#fff;border-radius:50px;
+  padding:.78rem 1.7rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .3s;display:inline-block;}
+.btn-out:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.08);}
+.shero-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.9rem;opacity:0;animation:fadeUp .8s .62s forwards;}
+.schip{padding:.3rem .8rem;border-radius:50px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);font-size:.68rem;color:rgba(255,255,255,.7);
+  font-weight:500;display:flex;align-items:center;gap:.32rem;}
+
+/* ── WIDGET ── */
+.sw-wrap{position:relative;display:flex;justify-content:center;opacity:0;animation:fadeLeft .9s .55s forwards;}
+.sw{width:min(410px,100%);background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.15);
+  border-radius:24px;padding:1.7rem;backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.45);}
+.sw-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.sw-title{font-family:'Archivo Black',sans-serif;font-size:.92rem;color:#fff;}
+.sw-live{display:flex;align-items:center;gap:.32rem;font-size:.62rem;color:#4ade80;font-weight:700;}
+.sw-live i{width:6px;height:6px;border-radius:50%;background:#4ade80;display:block;animation:pulse 2s infinite;}
+.sw-lbl{font-size:.58rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;
+  display:block;margin-bottom:.4rem;}
+/* country picker */
+.ctry-pick{display:flex;align-items:center;gap:.65rem;background:rgba(255,255,255,.07);
+  border:1.5px solid transparent;border-radius:14px;padding:.8rem 1rem;cursor:pointer;
+  transition:all .3s;margin-bottom:.55rem;}
+.ctry-pick:hover{background:rgba(255,255,255,.11);}
+.ctry-pick.open{border-color:rgba(8,145,178,.6);}
+.ctry-flag{font-size:1.5rem;line-height:1;}
+.ctry-n{font-size:.88rem;color:#fff;font-weight:700;}
+.ctry-s{font-size:.6rem;color:rgba(255,255,255,.42);}
+.ctry-pick > i{margin-left:auto;font-size:.6rem;color:rgba(255,255,255,.4);transition:transform .3s;}
+.ctry-pick.open > i{transform:rotate(180deg);}
+.ctry-menu{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1);
+  margin-bottom:0;}
+.ctry-menu.show{max-height:220px;overflow-y:auto;margin-bottom:.55rem;}
+.ctry-menu::-webkit-scrollbar{width:4px;}
+.ctry-menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px;}
+.ctry-opt{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:10px;
+  cursor:pointer;transition:background .25s;}
+.ctry-opt:hover{background:rgba(255,255,255,.1);}
+.ctry-opt span.fl{font-size:1.15rem;}
+.ctry-opt span.nm{font-size:.76rem;color:rgba(255,255,255,.82);}
+.ctry-opt span.pr{margin-left:auto;font-size:.66rem;color:#22d3ee;font-weight:700;}
+/* plan list */
+.plan-list{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.85rem;}
+.plan{display:flex;align-items:center;gap:.65rem;background:rgba(255,255,255,.06);
+  border:1.5px solid transparent;border-radius:12px;padding:.65rem .85rem;cursor:pointer;transition:all .28s;}
+.plan:hover{background:rgba(255,255,255,.11);}
+.plan.on{background:rgba(8,145,178,.2);border-color:#0891b2;}
+.plan-radio{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.3);
+  flex-shrink:0;position:relative;transition:border-color .28s;}
+.plan.on .plan-radio{border-color:#22d3ee;}
+.plan.on .plan-radio::after{content:'';position:absolute;inset:2.5px;border-radius:50%;background:#22d3ee;}
+.plan-n{font-family:'Archivo Black',sans-serif;font-size:.82rem;color:#fff;}
+.plan-d{font-size:.58rem;color:rgba(255,255,255,.42);}
+.plan-p{margin-left:auto;font-family:'Archivo Black',sans-serif;font-size:.78rem;color:#fff;}
+.sw-sum{background:rgba(8,145,178,.16);border:1px solid rgba(8,145,178,.32);border-radius:12px;
+  padding:.7rem .9rem;margin-bottom:.9rem;display:flex;justify-content:space-between;align-items:center;}
+.sw-sum-l{font-size:.66rem;color:rgba(255,255,255,.6);}
+.sw-sum-v{font-family:'Archivo Black',sans-serif;font-size:.78rem;color:#fff;}
+.sw-btn{width:100%;padding:.9rem;background:#0891b2;border:none;border-radius:14px;color:#fff;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.86rem;cursor:pointer;transition:all .3s;}
+.sw-btn:hover{background:#0aa5c9;box-shadow:0 8px 26px rgba(8,145,178,.5);}
+.sw-btn.load{background:#0549a8;pointer-events:none;}
+.sw-btn.ok{background:#059669;animation:glowPulse 1.4s ease-out;}
+/* QR overlay */
+.qrp{position:absolute;inset:0;background:rgba(4,38,46,.96);backdrop-filter:blur(10px);
+  border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.7rem;padding:1.5rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:5;}
+.qrp.show{opacity:1;visibility:visible;}
+.qrp-t{font-family:'Archivo Black',sans-serif;font-size:.96rem;color:#fff;}
+.qrp-s{font-size:.68rem;color:rgba(255,255,255,.5);text-align:center;}
+.qr-box{width:132px;height:132px;background:#fff;border-radius:14px;padding:9px;position:relative;
+  overflow:hidden;animation:qrIn .65s cubic-bezier(.34,1.4,.64,1) both;
+  box-shadow:0 16px 40px rgba(0,0,0,.4);}
+.qr-box svg{width:100%;height:100%;display:block;}
+.qr-scan{position:absolute;left:6%;right:6%;height:2px;background:#22d3ee;border-radius:2px;
+  box-shadow:0 0 12px #22d3ee;animation:qrScan 2.2s ease-in-out infinite;}
+.qrp-tag{font-size:.64rem;color:#4ade80;background:rgba(74,222,128,.14);border-radius:50px;
+  padding:.28rem .85rem;font-weight:700;}
+.qrp-close{font-size:.64rem;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.18);
+  border-radius:50px;padding:.3rem .9rem;cursor:pointer;background:transparent;
+  font-family:'DM Sans',sans-serif;transition:all .3s;}
+.qrp-close:hover{background:rgba(255,255,255,.12);color:#fff;}
+.schip-f{position:absolute;background:#fff;border-radius:13px;padding:.55rem .8rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+  z-index:6;opacity:0;animation:chipIn .6s forwards;}
+.scf-1{top:-3%;left:-6%;animation-delay:1.3s;}
+.scf-2{bottom:2%;right:-6%;animation-delay:1.55s;background:linear-gradient(135deg,#0891b2,#0e7490);}
+.schip-f b{display:block;font-size:.66rem;font-weight:700;color:var(--text);}
+.schip-f small{display:block;font-size:.48rem;color:var(--muted);}
+.scf-2 b{color:#fff;} .scf-2 small{color:rgba(255,255,255,.66);}
+
+/* ── STATS ── */
+.sstats{background:#fdf9f4;border-bottom:1px solid rgba(3,53,121,.08);padding:2.6rem 4%;}
+.sstats-in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.sstat{background:#fff;border:1px solid rgba(3,53,121,.09);border-radius:18px;padding:1.5rem 1.2rem;
+  text-align:center;transition:all .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;}
+.sstat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#0891b2,var(--red));transform:scaleX(0);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);transform-origin:left;}
+.sstat:hover{transform:translateY(-5px);box-shadow:0 14px 38px rgba(3,53,121,.11);}
+.sstat:hover::after{transform:scaleX(1);}
+.sstat i{font-size:1.4rem;color:#0891b2;margin-bottom:.65rem;display:block;}
+.sstat b{font-family:'Archivo Black',sans-serif;font-size:1.9rem;color:var(--blue);display:block;line-height:1;}
+.sstat span{margin-top:.3rem;display:block;}
+
+/* ── DESTINATIONS ── */
+.dests{background:#fff;padding:90px 4%;}
+.dests-in{max-width:1300px;margin:0 auto;}
+.s-head{text-align:center;margin-bottom:2.8rem;}
+.s-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--blue);margin-bottom:.8rem;}
+.s-head p{font-size:.96rem;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto;}
+.dest-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;}
+.dest{background:#f4f7fc;border:1px solid rgba(3,53,121,.08);border-radius:18px;padding:1.4rem .9rem;
+  text-align:center;transition:all .4s cubic-bezier(.22,1,.36,1);cursor:pointer;position:relative;
+  overflow:hidden;}
+.dest::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(8,145,178,.09),transparent 65%);opacity:0;transition:opacity .4s;}
+.dest:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(3,53,121,.13);background:#fff;
+  border-color:rgba(8,145,178,.35);}
+.dest:hover::before{opacity:1;}
+.dest:hover .dest-fl{transform:scale(1.18) rotate(-6deg);}
+.dest-fl{font-size:2.1rem;display:block;margin-bottom:.6rem;transition:transform .4s;
+  position:relative;z-index:1;}
+.dest b{font-size:.8rem;color:var(--text);display:block;position:relative;z-index:1;}
+.dest span{font-size:.66rem;color:#0891b2;display:block;margin-top:.2rem;font-weight:700;
+  position:relative;z-index:1;}
+
+/* ── PLANS ── */
+.splans{background:#f0f4ff;padding:90px 4%;}
+.sp-in{max-width:1300px;margin:0 auto;}
+.sp-tabs{display:flex;gap:.4rem;background:#fff;border:1px solid rgba(3,53,121,.08);border-radius:16px;
+  padding:.4rem;max-width:640px;margin:0 auto 2.6rem;flex-wrap:wrap;justify-content:center;}
+.sp-tab{flex:1;min-width:120px;padding:.68rem .9rem;border-radius:12px;border:none;background:transparent;
+  font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;
+  transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.sp-tab.on{background:#0891b2;color:#fff;box-shadow:0 5px 16px rgba(8,145,178,.3);}
+.sp-tab:not(.on):hover{color:#0891b2;background:rgba(8,145,178,.07);}
+.sp-panel{display:none;}
+.sp-panel.on{display:block;animation:fadeUp .5s cubic-bezier(.22,1,.36,1);}
+.sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.spc{background:#fff;border:1.5px solid rgba(3,53,121,.08);border-radius:20px;padding:1.7rem 1.4rem;
+  transition:all .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;opacity:0;text-align:center;}
+.sp-panel.on .spc{animation:tileIn .55s cubic-bezier(.34,1.4,.64,1) forwards;}
+.spc:hover{transform:translateY(-7px);box-shadow:0 18px 46px rgba(8,145,178,.16);
+  border-color:rgba(8,145,178,.38);}
+.spc.best{background:linear-gradient(160deg,#04262e,#012029);border-color:#0891b2;}
+.spc-badge{position:absolute;top:.8rem;right:.8rem;font-size:.5rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;background:#0891b2;color:#fff;border-radius:50px;padding:.15rem .52rem;}
+.spc-size{font-family:'Archivo Black',sans-serif;font-size:1.85rem;color:var(--blue);line-height:1;}
+.spc.best .spc-size{color:#22d3ee;}
+.spc-days{font-size:.68rem;color:var(--muted);margin-top:.3rem;}
+.spc.best .spc-days{color:rgba(255,255,255,.5);}
+.spc-p{font-family:'Archivo Black',sans-serif;font-size:1.25rem;color:var(--text);margin:.95rem 0 .2rem;}
+.spc.best .spc-p{color:#fff;}
+.spc-sub{font-size:.6rem;color:var(--muted);}
+.spc.best .spc-sub{color:rgba(255,255,255,.42);}
+.spc-btn{width:100%;margin-top:1.1rem;padding:.58rem;border-radius:50px;
+  border:1.5px solid rgba(3,53,121,.16);background:transparent;color:var(--blue);
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.72rem;cursor:pointer;transition:all .3s;}
+.spc-btn:hover{background:#0891b2;border-color:#0891b2;color:#fff;}
+.spc.best .spc-btn{background:#0891b2;border-color:#0891b2;color:#fff;}
+.spc.best .spc-btn:hover{background:#0aa5c9;}
+
+/* ── COMPARE ── */
+.scomp{background:linear-gradient(150deg,#04262e,#053d47 42%,#022047);padding:90px 4%;
+  position:relative;overflow:hidden;}
+.scomp::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;}
+.sc-in{max-width:1300px;margin:0 auto;position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.sc-txt h2{font-size:clamp(1.7rem,3.2vw,2.5rem);color:#fff;margin-bottom:.9rem;line-height:1.16;}
+.sc-txt > p{font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:1.5rem;}
+.sc-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.8rem;}
+.sc-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;
+  color:rgba(255,255,255,.78);line-height:1.6;}
+.sc-dot{width:20px;height:20px;border-radius:6px;background:rgba(8,145,178,.32);
+  border:1px solid rgba(8,145,178,.55);color:#67e8f9;display:flex;align-items:center;
+  justify-content:center;font-size:.58rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+/* comparison bars */
+.cmp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;
+  padding:1.8rem;backdrop-filter:blur(14px);box-shadow:0 26px 60px rgba(0,0,0,.45);}
+.cmp-t{font-family:'Archivo Black',sans-serif;font-size:.9rem;color:#fff;margin-bottom:.3rem;}
+.cmp-s{font-size:.66rem;color:rgba(255,255,255,.42);margin-bottom:1.5rem;}
+.cmp-row{margin-bottom:1.25rem;}
+.cmp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;}
+.cmp-n{font-size:.78rem;color:rgba(255,255,255,.8);font-weight:600;}
+.cmp-v{font-family:'Archivo Black',sans-serif;font-size:.94rem;}
+.cmp-v.bad{color:#f87171;} .cmp-v.mid{color:#fbbf24;} .cmp-v.good{color:#4ade80;}
+.cmp-track{background:rgba(255,255,255,.1);border-radius:5px;height:8px;overflow:hidden;}
+.cmp-fill{height:100%;border-radius:5px;width:0;}
+.cmp-fill.bad{background:linear-gradient(90deg,#dc2626,#f87171);}
+.cmp-fill.mid{background:linear-gradient(90deg,#d97706,#fbbf24);}
+.cmp-fill.good{background:linear-gradient(90deg,#059669,#4ade80);}
+.cmp.shown .cmp-fill{animation:barGrow 1s cubic-bezier(.22,1,.36,1) forwards;}
+.cmp-save{background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.3);border-radius:13px;
+  padding:.85rem 1rem;text-align:center;margin-top:.5rem;}
+.cmp-save b{font-family:'Archivo Black',sans-serif;font-size:1.15rem;color:#4ade80;display:block;}
+.cmp-save span{font-size:.66rem;color:rgba(255,255,255,.5);}
+
+/* ── HOW ── */
+.show-sec{background:#fff;padding:90px 4%;}
+.show-in{max-width:1400px;margin:0 auto;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;position:relative;margin-top:3.2rem;}
+.steps::before{content:'';position:absolute;top:34px;left:11%;right:11%;height:2px;background:rgba(3,53,121,.12);}
+.steps::after{content:'';position:absolute;top:34px;left:11%;height:2px;width:0;
+  background:linear-gradient(90deg,#0891b2,#4ade80);transition:width 1.8s cubic-bezier(.22,1,.36,1);}
+.steps.go::after{width:78%;}
+.step{text-align:center;position:relative;}
+.step-n{width:68px;height:68px;border-radius:50%;margin:0 auto 1.2rem;display:flex;align-items:center;
+  justify-content:center;font-family:'Archivo Black',sans-serif;font-size:1.05rem;position:relative;
+  z-index:2;background:#fff;border:2px solid rgba(3,53,121,.14);color:var(--muted);transition:all .5s;}
+.step.lit .step-n{background:#0891b2;border-color:#0891b2;color:#fff;box-shadow:0 0 0 8px rgba(8,145,178,.16);}
+.step h4{font-size:.98rem;color:var(--blue);margin-bottom:.4rem;}
+.step p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* ── FEATURES ── */
+.sfeat{background:#f0f4ff;padding:90px 4%;}
+.sf-in{max-width:1300px;margin:0 auto;}
+.sf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem;}
+.sfc{background:#fff;border:1px solid rgba(3,53,121,.08);border-radius:20px;padding:1.8rem;
+  transition:all .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;}
+.sfc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);
+  transition:transform .4s;transform-origin:left;}
+.sfc.t::after{background:linear-gradient(90deg,#0891b2,#22d3ee);}
+.sfc.r::after{background:linear-gradient(90deg,var(--red),#f87171);}
+.sfc.b::after{background:linear-gradient(90deg,var(--blue),#4d8de8);}
+.sfc.g::after{background:linear-gradient(90deg,#059669,#4ade80);}
+.sfc.o::after{background:linear-gradient(90deg,#d97706,#fbbf24);}
+.sfc.p::after{background:linear-gradient(90deg,#7c3aed,#a78bfa);}
+.sfc:hover{transform:translateY(-6px);box-shadow:0 16px 42px rgba(3,53,121,.11);}
+.sfc:hover::after{transform:scaleX(1);}
+.sfc:hover .sfc-ic{transform:scale(1.1) rotate(-6deg);}
+.sfc-ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;margin-bottom:1rem;transition:transform .4s;}
+.sfc h4{font-size:1rem;color:var(--blue);margin-bottom:.45rem;}
+.sfc p{font-size:.85rem;color:var(--muted);line-height:1.68;}
+
+/* ── FAQ ── */
+.faq{background:#fdf9f4;padding:90px 4%;}
+.faq-in{max-width:860px;margin:0 auto;}
+.faq-head{text-align:center;margin-bottom:2.4rem;}
+.faq-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--blue);margin-bottom:.8rem;}
+.faq-head p{font-size:.95rem;color:var(--muted);}
+.fq{background:#fff;border:1px solid rgba(3,53,121,.1);border-radius:14px;margin-bottom:.6rem;
+  overflow:hidden;transition:border-color .3s,box-shadow .3s;}
+.fq.open{border-color:rgba(8,145,178,.38);box-shadow:0 8px 26px rgba(8,145,178,.09);}
+.fq-q{padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  cursor:pointer;font-size:.92rem;font-weight:700;color:var(--text);transition:color .3s;}
+.fq.open .fq-q{color:#0891b2;}
+.fq-ic{width:28px;height:28px;border-radius:50%;background:rgba(3,53,121,.07);display:flex;
+  align-items:center;justify-content:center;font-size:.66rem;color:var(--blue);flex-shrink:0;transition:all .35s;}
+.fq.open .fq-ic{background:#0891b2;color:#fff;transform:rotate(135deg);}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1),padding .35s;
+  padding:0 1.3rem;}
+.fq.open .fq-a{max-height:250px;padding:0 1.3rem 1.2rem;}
+.fq-a p{font-size:.86rem;color:var(--muted);line-height:1.75;}
+
+/* ── CTA ── */
+.scta{background:linear-gradient(135deg,#053d47,#04262e 42%,#022047);padding:5.5rem 4%;
+  text-align:center;position:relative;overflow:hidden;}
+.scta-in{position:relative;z-index:2;max-width:620px;margin:0 auto;}
+.scta-globe{font-size:2.6rem;margin-bottom:1rem;display:inline-block;animation:floatY 4s ease-in-out infinite;}
+.scta h2{font-size:clamp(1.9rem,3.8vw,3rem);color:#fff;margin-bottom:.9rem;}
+.scta p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.72;margin-bottom:2rem;}
+.scta-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1050px){
+  .nav-links,.nav-cta-group{display:none;}
+  .burger{display:flex;} .mega{display:none;}
+  .shero-in{grid-template-columns:1fr;gap:2.6rem;}
+  .sc-in{grid-template-columns:1fr;gap:2.6rem;}
+  .sstats-in{grid-template-columns:1fr 1fr;}
+  .dest-grid{grid-template-columns:repeat(4,1fr);}
+  .sp-grid{grid-template-columns:1fr 1fr;}
+  .sf-grid{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .steps::before,.steps::after{display:none;}
+  .f-main{grid-template-columns:1fr 1fr 1fr;} .f-cta{grid-column:span 3;} .f-blurb{max-width:none;}
+  .schip-f{display:none;}
+}
+@media(max-width:640px){
+  nav{padding:0 5%;height:68px;} .logo img{height:38px;}
+  .mob{top:68px;} .mega{top:68px;}
+  .shero{padding:calc(68px + 3rem) 5% 3.5rem;}
+  .dests,.splans,.scomp,.show-sec,.sfeat,.faq{padding:60px 5%;}
+  .scta{padding:4rem 5%;} .sstats{padding:2rem 5%;}
+  .sstats-in{grid-template-columns:1fr 1fr;gap:.7rem;}
+  .sstat{padding:1.1rem .8rem;} .sstat b{font-size:1.5rem;}
+  .dest-grid{grid-template-columns:repeat(3,1fr);gap:.7rem;}
+  .dest{padding:1rem .5rem;} .dest-fl{font-size:1.6rem;}
+  .sp-grid{grid-template-columns:1fr 1fr;}
+  .sf-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .sp-tab{font-size:.74rem;padding:.58rem .5rem;min-width:0;}
+  .f-main{grid-template-columns:1fr 1fr;} .f-cta{grid-column:span 2;}
+  .f-bot{flex-direction:column;text-align:center;gap:.7rem;}
+  .f-bot-links{flex-wrap:wrap;justify-content:center;}
+}
+/* fail-safe */
+@media (prefers-reduced-motion: reduce){
+  .crumb,.shero h1,.shero-p,.shero-btns,.shero-chips,.sw-wrap,.schip-f{
+    opacity:1!important;animation:none!important;transform:none!important;}
+}
+.hero-ready .crumb,.hero-ready .shero h1,.hero-ready .shero-p,
+.hero-ready .shero-btns,.hero-ready .shero-chips,.hero-ready .sw-wrap{opacity:1;}
+
+
+/* ══ STAT NUMBER SIZING FIX ══
+   Archivo Black has no ₦ glyph, so browsers substitute another font for it —
+   which renders at different metrics to the digits beside it. Forcing a
+   matching heavy fallback and making the inner <span> inherit everything
+   keeps symbol and number identical in size, weight and baseline. */
+.tstat b, .ustat b, .cstat b, .estat b, .astat b, .kstat b,
+.rstat b, .gstat b, .sstat b, .mstat b, .bstat b, .stat-num,
+.hu-num, .curc-rate, .bunc-p, .spc-p, .pkc-p, .ktc-price,
+.tier-amt, .bp-bv, .rw-ev, .cb-ov, .sav-hero-v, .lcd-v{
+  font-family:'Archivo Black','Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:400;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-synthesis:none;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:0;
+}
+/* the counter span must match its parent exactly */
+[data-count]{
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  font-style:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  color:inherit;
+  font-variant-numeric:inherit;
+  font-feature-settings:inherit;
+  display:inline;
+}
+/* left-aligned stat blocks shouldn't be centred by the flex above */
+.hu-num,.curc-rate,.bp-bv,.rw-ev,.sav-hero-v,.lcd-v{justify-content:flex-start;}
+.cb-ov{justify-content:center;}
+
+/* ══ FOOTER: 5-COLUMN LAYOUT + ADDRESS BLOCK ══
+   Paste this near the END of your <style> block (after the existing
+   footer rules) on every page, so it overrides the old 4-column grid. */
+
+/* the footer now carries an extra column, so widen the CTA and
+   let the four link columns share the rest evenly */
+.f-main{grid-template-columns:1.5fr 1fr 1fr 1fr 1.15fr;gap:2rem;}
+
+/* ── address column ── */
+.f-addr address{font-style:normal;display:flex;flex-direction:column;gap:1rem;}
+.fa-row{display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;
+  color:rgba(255,255,255,.55);line-height:1.65;}
+.fa-row i{color:var(--red);font-size:.78rem;width:14px;margin-top:.28rem;flex-shrink:0;}
+.fa-row b{display:block;color:#fff;font-size:.76rem;font-weight:700;margin-bottom:.15rem;}
+.fa-row a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .3s;}
+.fa-row a:hover{color:#fff;}
+.fa-note{color:#4ade80;font-size:.72rem;font-weight:600;}
+.f-offices{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);
+  font-size:.75rem;color:rgba(255,255,255,.4);}
+.f-offices b{color:rgba(255,255,255,.75);font-weight:600;}
+
+/* ── responsive ── */
+@media(max-width:1250px){
+  .f-main{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+  .f-addr{grid-column:2 / -1;}
+  .f-addr address{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .f-offices{grid-column:1/-1;}
+}
+@media(max-width:1050px){
+  .f-main{grid-template-columns:1fr 1fr 1fr;}
+  .f-cta{grid-column:span 3;}
+  .f-addr{grid-column:span 3;}
+  .f-addr address{grid-template-columns:repeat(3,1fr);}
+  .f-blurb{max-width:none;}
+}
+@media(max-width:640px){
+  .f-main{grid-template-columns:1fr 1fr;}
+  .f-cta{grid-column:span 2;}
+  .f-addr{grid-column:span 2;}
+  .f-addr address{grid-template-columns:1fr;gap:.9rem;}
+  .f-bot{flex-direction:column;text-align:center;gap:.7rem;}
+  .f-bot-links{flex-wrap:wrap;justify-content:center;}
+}
+/* ══ NAV DOWNLOAD BUTTON ══
+   Paste with your other nav rules. */
+.nav-download{display:inline-flex;align-items:center;gap:.42rem;
+  background:transparent;border:1.5px solid rgba(3,53,121,.22);border-radius:50px;
+  padding:.5rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;
+  color:var(--blue);text-decoration:none;transition:all .3s;white-space:nowrap;}
+.nav-download i{font-size:.72rem;transition:transform .3s;}
+.nav-download:hover{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 6px 18px rgba(3,53,121,.28);}
+.nav-download:hover i{transform:translateY(2px);}
+
+/* mobile action row: let the download button span both columns */
+.mob-actions a[href="./download.html"]{display:flex;align-items:center;
+  justify-content:center;gap:.45rem;}
+
+/* keep the bar from crowding on mid-size screens */
+@media(max-width:1240px){
+  .nav-download{padding:.46rem .8rem;font-size:.73rem;}
+  .nav-download span{display:none;}
+}
+.nav-links > li.has-badge{position:relative;}
+.nav-badge{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;background:linear-gradient(135deg,var(--red-l),var(--red-d));color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;line-height:1;padding:.24rem .52rem;border-radius:50px;
+  box-shadow:0 3px 10px rgba(175,14,14,.38);pointer-events:none;z-index:3;
+  animation:badgeIn .5s .8s cubic-bezier(.34,1.56,.64,1) both;}
+.nav-badge::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:3.5px solid transparent;border-top-color:var(--red-d);}
+@keyframes badgeIn{
+  from{opacity:0;transform:translateX(-50%) translateY(5px) scale(.82);}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}}
+.nav-links > li.has-badge:hover .nav-badge{box-shadow:0 4px 14px rgba(175,14,14,.55);}
+@media(max-width:1300px){.nav-badge{font-size:.46rem;padding:.2rem .44rem;letter-spacing:.03em;}}
+@media(max-width:1050px){.nav-badge{display:none;}}
+.mob-head .mh-label{display:flex;flex-direction:column;align-items:flex-start;gap:.34rem;}
+.mob-head .m-badge{display:inline-block;background:var(--red);color:#fff;font-size:.5rem;
+  font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1;
+  padding:.22rem .5rem;border-radius:50px;align-self:flex-start;}
+/* ── red Log In button ── */
+.nav-login-red{background:var(--red);color:#fff;border-radius:50px;padding:.55rem 1.4rem;
+  font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;text-decoration:none;
+  transition:all .3s;white-space:nowrap;display:inline-block;}
+.nav-login-red:hover{background:var(--red-l);transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(175,14,14,.42);}
+
+/* ── Company dropdown has only 4 items: narrower panel, 2 columns ── */
+#mega-company .mega-inner{max-width:760px;}
+#mega-company .mega-grid{grid-template-columns:repeat(2,1fr);}
+
+/* ── 7 top-level items now: tighten spacing so the bar doesn't wrap ── */
+.nav-links{gap:.15rem;}
+.nav-links > li > a{font-size:.82rem;padding:.55rem .68rem;}
+
+@media(max-width:1400px){
+  .nav-links > li > a{font-size:.78rem;padding:.5rem .55rem;}
+  .nav-download{padding:.46rem .78rem;font-size:.73rem;}
+  .nav-login-red{padding:.5rem 1.1rem;font-size:.76rem;}
+}
+
+/* IMPORTANT: the bar runs out of room around 1200px, but the original
+   burger breakpoint was 1050px — that gap made the nav overflow.
+   Switch to the mobile menu earlier. */
+@media(max-width:1200px){
+  .nav-links,.nav-cta-group{display:none;}
+  .burger{display:flex;}
+  .mega{display:none;}
+  .nav-badge{display:none;}
+}
+</style>
+<title>Travel eSIM Nigeria — Data in 190+ Countries | ComePay</title>
+<meta name="description" content="Buy a travel eSIM before you fly and land already connected. 190+ countries, pay in naira, install in 60 seconds. Up to 90% cheaper than roaming.">
+<meta name="keywords" content="travel esim nigeria, esim for travel, international data plan nigeria, roaming alternative nigeria, buy esim naira, esim uk usa dubai">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="ComePay Technologies Ltd">
+<link rel="canonical" href="https://www.comepayapp.com/e-sim">
+<meta name="theme-color" content="#033579">
+<meta name="geo.region" content="NG">
+<meta name="geo.placename" content="Lagos, Nigeria">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ComePay">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Travel eSIM Nigeria — Data in 190+ Countries | ComePay">
+<meta property="og:description" content="Buy a travel eSIM before you fly and land already connected. 190+ countries, pay in naira, install in 60 seconds. Up to 90% cheaper than roaming.">
+<meta property="og:url" content="https://www.comepayapp.com/e-sim">
+<meta property="og:image" content="https://www.comepayapp.com/img/og-e-sim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@comepayng">
+<meta name="twitter:title" content="Travel eSIM Nigeria — Data in 190+ Countries | ComePay">
+<meta name="twitter:description" content="Buy a travel eSIM before you fly and land already connected. 190+ countries, pay in naira, install in 60 seconds. Up to 90% cheaper than roaming.">
+<meta name="twitter:image" content="https://www.comepayapp.com/img/og-e-sim.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.comepayapp.com"}, {"@type": "ListItem", "position": 2, "name": "Travel eSIM Nigeria", "item": "https://www.comepayapp.com/e-sim"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my phone support eSIM?", "acceptedAnswer": {"@type": "Answer", "text": "Most phones from 2019 onwards do — iPhone XS and newer, Samsung Galaxy S20 and newer, Google Pixel 3 and newer, and most recent Tecno, Infinix and Xiaomi models. The app checks your device automatically before you buy, so you'll never purchase something incompatible."}}, {"@type": "Question", "name": "Will I lose my Nigerian number?", "acceptedAnswer": {"@type": "Answer", "text": "No. An eSIM sits alongside your physical SIM, so your MTN, Airtel, Glo or 9mobile line stays fully active. You'll still receive calls, SMS and bank OTPs on your Nigerian number while your data runs through the eSIM."}}, {"@type": "Question", "name": "When does the plan start counting down?", "acceptedAnswer": {"@type": "Answer", "text": "The validity period begins when the eSIM first connects to a network at your destination — not when you buy it. So you can safely purchase weeks before you fly and install it at home."}}, {"@type": "Question", "name": "What happens if I run out of data abroad?", "acceptedAnswer": {"@type": "Answer", "text": "Top up instantly from the ComePay app using your existing wallet balance. The new data is added to the same eSIM — there's no need to reinstall anything or scan another QR code."}}, {"@type": "Question", "name": "Can I use one eSIM for multiple countries?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a regional bundle. Our Europe plan covers 30+ countries on one eSIM, and there are similar bundles for Asia, the Americas and Africa. Perfect if you're doing a multi-country trip or a layover stopover."}}]}</script>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="./index.html" class="logo"><img src="./img/logo.png" alt="ComePay"></a>
+
+  <ul class="nav-links">
+    <li><a href="./index.html">Home</a></li>
+    <li data-menu="company"><a href="#">Company <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="personal"><a href="#">For Individuals <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="business"><a href="#">For Businesses <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="multi" class="has-badge"><span class="nav-badge">Send money abroad</span><a href="./multicurrency.html">Multi Currency <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li><a href="./become-an-agent.html">Become an Agent</a></li>
+    <li><a href="./contact-us.html">Contact Us</a></li>
+  </ul>
+
+  <div class="nav-cta-group">
+    <a href="./download.html" class="nav-download"><i class="fa-solid fa-download"></i> Download App</a>
+    <a href="#" class="nav-login-red">Log In</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ─── MEGA: COMPANY ─── -->
+<div class="mega" id="mega-company">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>About<br>ComePay</h4>
+        <p>Who we are, what we're building, and where we're going next.</p>
+      </div>
+      <a href="./about.html">Our Story <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./about.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-circle-info"></i></span><span class="mi-txt"><b>About Us</b><span>Our story &amp; mission</span></span></a>
+      <a class="mega-item" href="https://blog.comepayapp.com/"><span class="mi-ic mi-green"><i class="fa-solid fa-newspaper"></i></span><span class="mi-txt"><b>Blog</b><span>Money tips &amp; guides</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-red"><i class="fa-solid fa-bullhorn"></i></span><span class="mi-txt"><b>Press Release</b><span>News &amp; announcements</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-gold"><i class="fa-solid fa-briefcase"></i></span><span class="mi-txt"><b>Career</b><span>Join the team</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: PERSONAL ─── -->
+<div class="mega" id="mega-personal">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Personal<br>Banking</h4>
+        <p>Everything you need to move, spend and grow your money — in one app.</p>
+      </div>
+      <a href="#">Open Account <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./transfer.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span class="mi-txt"><b>Transfer</b><span>Send to any bank instantly</span></span></a>
+      <a class="mega-item" href="./utility-bills.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-bolt"></i></span><span class="mi-txt"><b>Utility Bills</b><span>Electricity &amp; water</span></span></a>
+      <a class="mega-item" href="./cable-tv.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-tv"></i></span><span class="mi-txt"><b>Cable TV</b><span>DStv, GOtv &amp; more</span></span></a>
+      <a class="mega-item" href="./betting.html"><span class="mi-ic mi-green"><i class="fa-solid fa-dice"></i></span><span class="mi-txt"><b>Betting</b><span>Fund all betting wallets</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-red"><i class="fa-solid fa-phone"></i></span><span class="mi-txt"><b>Airtime</b><span>Top up any network</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-wifi"></i></span><span class="mi-txt"><b>Data</b><span>Cheap data bundles</span></span></a>
+      <a class="mega-item" href="./cards.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Cards</b><span>Virtual &amp; physical cards</span></span></a>
+      <a class="mega-item" href="./refer-earn.html"><span class="mi-ic mi-red"><i class="fa-solid fa-gift"></i></span><span class="mi-txt"><b>Refer &amp; Earn</b><span>Invite friends, get paid</span></span></a>
+      <a class="mega-item" href="./education.html"><span class="mi-ic mi-green"><i class="fa-solid fa-graduation-cap"></i></span><span class="mi-txt"><b>Education</b><span>WAEC, JAMB, school fees</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: BUSINESS ─── -->
+<div class="mega" id="mega-business">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Business<br>Banking</h4>
+        <p>Collect payments, pay staff and grow your operations with ComePay Business.</p>
+      </div>
+      <a href="#">Explore Business <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./pos-terminal.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-store"></i></span><span class="mi-txt"><b>POS</b><span>Accept card payments</span></span></a>
+      <a class="mega-item" href="./payroll.html"><span class="mi-ic mi-green"><i class="fa-solid fa-users"></i></span><span class="mi-txt"><b>Payroll</b><span>Pay your whole team</span></span></a>
+      <a class="mega-item" href="./e-shop.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-bag-shopping"></i></span><span class="mi-txt"><b>E-Shop</b><span>Sell online in minutes</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-teal"><i class="fa-solid fa-link"></i></span><span class="mi-txt"><b>Payment Links</b><span>Get paid with a link</span></span></a>
+      <a class="mega-item" href="./invoice.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-file-invoice"></i></span><span class="mi-txt"><b>Invoice</b><span>Bill clients &amp; track it</span></span></a>
+      <a class="mega-item" href="./utility-bills.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-bolt"></i></span><span class="mi-txt"><b>Utility Bills</b><span>Electricity &amp; water</span></span></a>
+      <a class="mega-item" href="./cable-tv.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-tv"></i></span><span class="mi-txt"><b>Cable TV</b><span>DStv, GOtv &amp; more</span></span></a>
+      <a class="mega-item" href="./education.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-graduation-cap"></i></span><span class="mi-txt"><b>Education</b><span>WAEC, JAMB, school fees</span></span></a>
+      <a class="mega-item" href="./giftcards.html"><span class="mi-ic mi-red"><i class="fa-solid fa-gift"></i></span><span class="mi-txt"><b>Giftcards</b><span>Buy &amp; redeem giftcards</span></span></a>
+      <a class="mega-item" href="./e-sim.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-sim-card"></i></span><span class="mi-txt"><b>E-SIM</b><span>International airtime</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-red"><i class="fa-solid fa-phone"></i></span><span class="mi-txt"><b>Airtime</b><span>Bulk airtime purchase</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-wifi"></i></span><span class="mi-txt"><b>Data</b><span>Bulk data bundles</span></span></a>
+      <a class="mega-item" href="./cards.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Cards</b><span>Expense &amp; team cards</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: MULTI CURRENCY ─── -->
+<div class="mega" id="mega-multi">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Multi<br>Currency</h4>
+        <p>Hold, send and convert money in 7 global currencies at interbank rates.</p>
+      </div>
+      <a href="#">Open FX Wallet <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./multicurrency.html#usd-wallet"><span class="mi-ic mi-blue"><i class="fa-solid fa-dollar-sign"></i></span><span class="mi-txt"><b>USD Wallet</b><span>US Dollar account</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#gbp-wallet"><span class="mi-ic mi-purple"><i class="fa-solid fa-sterling-sign"></i></span><span class="mi-txt"><b>GBP Wallet</b><span>British Pound account</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#eur-wallet"><span class="mi-ic mi-green"><i class="fa-solid fa-euro-sign"></i></span><span class="mi-txt"><b>EUR Wallet</b><span>Euro account with IBAN</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#converter"><span class="mi-ic mi-red"><i class="fa-solid fa-arrows-rotate"></i></span><span class="mi-txt"><b>Currency Converter</b><span>Live interbank rates</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#transfers"><span class="mi-ic mi-gold"><i class="fa-solid fa-paper-plane"></i></span><span class="mi-txt"><b>Intl. Transfers</b><span>Send to 180+ countries</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#virtual-accounts"><span class="mi-ic mi-teal"><i class="fa-solid fa-building-columns"></i></span><span class="mi-txt"><b>Virtual Accounts</b><span>Foreign account numbers</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#dollar-card"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Dollar Card</b><span>Shop internationally</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#rate-alerts"><span class="mi-ic mi-red"><i class="fa-solid fa-bell"></i></span><span class="mi-txt"><b>Rate Alerts</b><span>Get notified on rates</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#rate-lock"><span class="mi-ic mi-green"><i class="fa-solid fa-lock"></i></span><span class="mi-txt"><b>Rate Lock</b><span>Freeze rates for 5mins</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mob" id="mob">
+  <a href="./index.html">Home</a>
+  <div class="mob-group">
+    <div class="mob-head">Company <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./about.html"><i class="fa-solid fa-circle-info"></i>About Us</a>
+      <a href="https://blog.comepayapp.com/"><i class="fa-solid fa-newspaper"></i>Blog</a>
+      <a href="#"><i class="fa-solid fa-bullhorn"></i>Press Release</a>
+      <a href="#"><i class="fa-solid fa-briefcase"></i>Career</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head">For Individuals <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./transfer.html"><i class="fa-solid fa-arrow-right-arrow-left"></i>Transfer</a>
+      <a href="./utility-bills.html"><i class="fa-solid fa-bolt"></i>Utility Bills</a>
+      <a href="./cable-tv.html"><i class="fa-solid fa-tv"></i>Cable TV</a>
+      <a href="./betting.html"><i class="fa-solid fa-dice"></i>Betting</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-phone"></i>Airtime</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-wifi"></i>Data</a>
+      <a href="./cards.html"><i class="fa-solid fa-credit-card"></i>Cards</a>
+      <a href="./refer-earn.html"><i class="fa-solid fa-gift"></i>Refer &amp; Earn</a>
+      <a href="./education.html"><i class="fa-solid fa-graduation-cap"></i>Education</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head">For Businesses <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./pos-terminal.html"><i class="fa-solid fa-store"></i>POS</a>
+      <a href="./payroll.html"><i class="fa-solid fa-users"></i>Payroll</a>
+      <a href="./e-shop.html"><i class="fa-solid fa-bag-shopping"></i>E-Shop</a>
+      <a href="#"><i class="fa-solid fa-link"></i>Payment Links</a>
+      <a href="./invoice.html"><i class="fa-solid fa-file-invoice"></i>Invoice</a>
+      <a href="./utility-bills.html"><i class="fa-solid fa-bolt"></i>Utility Bills</a>
+      <a href="./cable-tv.html"><i class="fa-solid fa-tv"></i>Cable TV</a>
+      <a href="./education.html"><i class="fa-solid fa-graduation-cap"></i>Education</a>
+      <a href="./giftcards.html"><i class="fa-solid fa-gift"></i>Giftcards</a>
+      <a href="./e-sim.html"><i class="fa-solid fa-sim-card"></i>E-SIM</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-phone"></i>Airtime</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-wifi"></i>Data</a>
+      <a href="./cards.html"><i class="fa-solid fa-credit-card"></i>Cards</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head"><span class="mh-label"><span class="m-badge">Send money abroad</span>Multi Currency</span> <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./multicurrency.html#usd-wallet"><i class="fa-solid fa-dollar-sign"></i>USD Wallet</a>
+      <a href="./multicurrency.html#gbp-wallet"><i class="fa-solid fa-sterling-sign"></i>GBP Wallet</a>
+      <a href="./multicurrency.html#eur-wallet"><i class="fa-solid fa-euro-sign"></i>EUR Wallet</a>
+      <a href="./multicurrency.html#converter"><i class="fa-solid fa-arrows-rotate"></i>Converter</a>
+      <a href="./multicurrency.html#transfers"><i class="fa-solid fa-paper-plane"></i>Intl. Transfers</a>
+      <a href="./multicurrency.html#virtual-accounts"><i class="fa-solid fa-building-columns"></i>Virtual Accounts</a>
+      <a href="./multicurrency.html#dollar-card"><i class="fa-solid fa-credit-card"></i>Dollar Card</a>
+      <a href="./multicurrency.html#rate-alerts"><i class="fa-solid fa-bell"></i>Rate Alerts</a>
+      <a href="./multicurrency.html#rate-lock"><i class="fa-solid fa-lock"></i>Rate Lock</a>
+    </div>
+  </div>
+  <a href="./become-an-agent.html">Become an Agent</a>
+  <a href="./contact-us.html">Contact Us</a>
+  <div class="mob-actions">
+    <a href="./download.html" style="background:var(--blue);color:#fff;grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:.45rem"><i class="fa-solid fa-download"></i> Download the App</a>
+    <a href="#" style="background:var(--red);color:#fff;grid-column:span 2">Log In</a>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="shero">
+  <div class="orb orb-teal" style="width:470px;height:470px;top:-150px;left:-70px;"></div>
+  <div class="orb orb-blue" style="width:410px;height:410px;bottom:-140px;right:-90px;"></div>
+  <div class="orb orb-red" style="width:220px;height:220px;top:42%;left:42%;"></div>
+  <div class="shero-in">
+    <div>
+      <div class="crumb"><a href="./index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="#">Business</a><i class="fa-solid fa-chevron-right"></i><span style="color:#fff">E-SIM</span></div>
+      <h1 class="display">Land abroad<br>already <em>online</em>.</h1>
+      <p class="shero-p">Buy an eSIM before you travel and connect the moment your plane touches down. No SIM swap, no roaming bill, no hunting for a kiosk at arrivals.</p>
+      <div class="shero-btns">
+        <a href="#" class="btn-pill btn-teal">Get an eSIM</a>
+        <a href="#plans" class="btn-out">View Plans</a>
+      </div>
+      <div class="shero-chips">
+        <div class="schip"><i class="fa-solid fa-globe"></i> 190+ countries</div>
+        <div class="schip"><i class="fa-solid fa-bolt"></i> Activates instantly</div>
+        <div class="schip"><i class="fa-solid fa-sim-card"></i> Keep your Nigerian line</div>
+        <div class="schip"><i class="fa-solid fa-tags"></i> Up to 90% off roaming</div>
+      </div>
+    </div>
+
+    <!-- WIDGET -->
+    <div class="sw-wrap">
+      <div style="position:relative;width:min(410px,100%)">
+        <div class="sw">
+          <div class="sw-head">
+            <div class="sw-title">Buy Travel eSIM</div>
+            <div class="sw-live"><i></i> Live</div>
+          </div>
+
+          <span class="sw-lbl">Where are you going?</span>
+          <div class="ctry-pick" id="esCtry">
+            <span class="ctry-flag" id="esFlag">🇬🇧</span>
+            <div><div class="ctry-n" id="esName">United Kingdom</div>
+                 <div class="ctry-s" id="esNet">EE · Vodafone · Three</div></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="ctry-menu" id="esMenu">
+            <div class="ctry-opt" data-c="us"><span class="fl">🇺🇸</span><span class="nm">United States</span><span class="pr">from ₦5,200</span></div>
+            <div class="ctry-opt" data-c="ca"><span class="fl">🇨🇦</span><span class="nm">Canada</span><span class="pr">from ₦5,200</span></div>
+            <div class="ctry-opt" data-c="ae"><span class="fl">🇦🇪</span><span class="nm">United Arab Emirates</span><span class="pr">from ₦3,900</span></div>
+            <div class="ctry-opt" data-c="fr"><span class="fl">🇫🇷</span><span class="nm">France</span><span class="pr">from ₦4,500</span></div>
+            <div class="ctry-opt" data-c="za"><span class="fl">🇿🇦</span><span class="nm">South Africa</span><span class="pr">from ₦3,200</span></div>
+            <div class="ctry-opt" data-c="cn"><span class="fl">🇨🇳</span><span class="nm">China</span><span class="pr">from ₦3,900</span></div>
+            <div class="ctry-opt" data-c="tr"><span class="fl">🇹🇷</span><span class="nm">Türkiye</span><span class="pr">from ₦4,100</span></div>
+            <div class="ctry-opt" data-c="gh"><span class="fl">🇬🇭</span><span class="nm">Ghana</span><span class="pr">from ₦3,200</span></div>
+          </div>
+
+          <span class="sw-lbl">Choose a plan</span>
+          <div class="plan-list" id="esPlans"></div>
+
+          <div class="sw-sum">
+            <span class="sw-sum-l">vs. Nigerian roaming</span>
+            <span class="sw-sum-v" style="color:#4ade80">You save <span id="esSave">₦41,500</span></span>
+          </div>
+
+          <button class="sw-btn" id="esBtn">Buy eSIM — ₦14,500</button>
+        </div>
+
+        <!-- QR overlay -->
+        <div class="qrp" id="esQr">
+          <div class="qrp-t">eSIM Ready</div>
+          <div class="qr-box"><svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="7" height="7" fill="#0d1117"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3" fill="#0d1117"/><rect x="14" y="0" width="7" height="7" fill="#0d1117"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3" fill="#0d1117"/><rect x="0" y="14" width="7" height="7" fill="#0d1117"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3" fill="#0d1117"/><rect x="8" y="0" width="1" height="1" fill="#0d1117"/><rect x="9" y="0" width="1" height="1" fill="#0d1117"/><rect x="11" y="0" width="1" height="1" fill="#0d1117"/><rect x="8" y="1" width="1" height="1" fill="#0d1117"/><rect x="9" y="1" width="1" height="1" fill="#0d1117"/><rect x="11" y="1" width="1" height="1" fill="#0d1117"/><rect x="12" y="1" width="1" height="1" fill="#0d1117"/><rect x="8" y="2" width="1" height="1" fill="#0d1117"/><rect x="9" y="2" width="1" height="1" fill="#0d1117"/><rect x="10" y="2" width="1" height="1" fill="#0d1117"/><rect x="12" y="2" width="1" height="1" fill="#0d1117"/><rect x="8" y="3" width="1" height="1" fill="#0d1117"/><rect x="12" y="3" width="1" height="1" fill="#0d1117"/><rect x="9" y="4" width="1" height="1" fill="#0d1117"/><rect x="11" y="4" width="1" height="1" fill="#0d1117"/><rect x="12" y="4" width="1" height="1" fill="#0d1117"/><rect x="8" y="5" width="1" height="1" fill="#0d1117"/><rect x="9" y="5" width="1" height="1" fill="#0d1117"/><rect x="11" y="5" width="1" height="1" fill="#0d1117"/><rect x="9" y="6" width="1" height="1" fill="#0d1117"/><rect x="11" y="6" width="1" height="1" fill="#0d1117"/><rect x="12" y="6" width="1" height="1" fill="#0d1117"/><rect x="8" y="7" width="1" height="1" fill="#0d1117"/><rect x="10" y="7" width="1" height="1" fill="#0d1117"/><rect x="11" y="7" width="1" height="1" fill="#0d1117"/><rect x="0" y="8" width="1" height="1" fill="#0d1117"/><rect x="1" y="8" width="1" height="1" fill="#0d1117"/><rect x="4" y="8" width="1" height="1" fill="#0d1117"/><rect x="9" y="8" width="1" height="1" fill="#0d1117"/><rect x="11" y="8" width="1" height="1" fill="#0d1117"/><rect x="12" y="8" width="1" height="1" fill="#0d1117"/><rect x="14" y="8" width="1" height="1" fill="#0d1117"/><rect x="16" y="8" width="1" height="1" fill="#0d1117"/><rect x="0" y="9" width="1" height="1" fill="#0d1117"/><rect x="4" y="9" width="1" height="1" fill="#0d1117"/><rect x="9" y="9" width="1" height="1" fill="#0d1117"/><rect x="14" y="9" width="1" height="1" fill="#0d1117"/><rect x="15" y="9" width="1" height="1" fill="#0d1117"/><rect x="17" y="9" width="1" height="1" fill="#0d1117"/><rect x="19" y="9" width="1" height="1" fill="#0d1117"/><rect x="20" y="9" width="1" height="1" fill="#0d1117"/><rect x="0" y="10" width="1" height="1" fill="#0d1117"/><rect x="2" y="10" width="1" height="1" fill="#0d1117"/><rect x="3" y="10" width="1" height="1" fill="#0d1117"/><rect x="4" y="10" width="1" height="1" fill="#0d1117"/><rect x="6" y="10" width="1" height="1" fill="#0d1117"/><rect x="7" y="10" width="1" height="1" fill="#0d1117"/><rect x="12" y="10" width="1" height="1" fill="#0d1117"/><rect x="13" y="10" width="1" height="1" fill="#0d1117"/><rect x="14" y="10" width="1" height="1" fill="#0d1117"/><rect x="17" y="10" width="1" height="1" fill="#0d1117"/><rect x="18" y="10" width="1" height="1" fill="#0d1117"/><rect x="19" y="10" width="1" height="1" fill="#0d1117"/><rect x="20" y="10" width="1" height="1" fill="#0d1117"/><rect x="2" y="11" width="1" height="1" fill="#0d1117"/><rect x="3" y="11" width="1" height="1" fill="#0d1117"/><rect x="4" y="11" width="1" height="1" fill="#0d1117"/><rect x="5" y="11" width="1" height="1" fill="#0d1117"/><rect x="12" y="11" width="1" height="1" fill="#0d1117"/><rect x="17" y="11" width="1" height="1" fill="#0d1117"/><rect x="18" y="11" width="1" height="1" fill="#0d1117"/><rect x="19" y="11" width="1" height="1" fill="#0d1117"/><rect x="0" y="12" width="1" height="1" fill="#0d1117"/><rect x="1" y="12" width="1" height="1" fill="#0d1117"/><rect x="2" y="12" width="1" height="1" fill="#0d1117"/><rect x="3" y="12" width="1" height="1" fill="#0d1117"/><rect x="4" y="12" width="1" height="1" fill="#0d1117"/><rect x="5" y="12" width="1" height="1" fill="#0d1117"/><rect x="6" y="12" width="1" height="1" fill="#0d1117"/><rect x="7" y="12" width="1" height="1" fill="#0d1117"/><rect x="8" y="12" width="1" height="1" fill="#0d1117"/><rect x="9" y="12" width="1" height="1" fill="#0d1117"/><rect x="10" y="12" width="1" height="1" fill="#0d1117"/><rect x="13" y="12" width="1" height="1" fill="#0d1117"/><rect x="14" y="12" width="1" height="1" fill="#0d1117"/><rect x="15" y="12" width="1" height="1" fill="#0d1117"/><rect x="16" y="12" width="1" height="1" fill="#0d1117"/><rect x="17" y="12" width="1" height="1" fill="#0d1117"/><rect x="9" y="13" width="1" height="1" fill="#0d1117"/><rect x="10" y="13" width="1" height="1" fill="#0d1117"/><rect x="11" y="13" width="1" height="1" fill="#0d1117"/><rect x="12" y="13" width="1" height="1" fill="#0d1117"/><rect x="14" y="13" width="1" height="1" fill="#0d1117"/><rect x="15" y="13" width="1" height="1" fill="#0d1117"/><rect x="18" y="13" width="1" height="1" fill="#0d1117"/><rect x="20" y="13" width="1" height="1" fill="#0d1117"/><rect x="12" y="14" width="1" height="1" fill="#0d1117"/><rect x="13" y="14" width="1" height="1" fill="#0d1117"/><rect x="14" y="14" width="1" height="1" fill="#0d1117"/><rect x="18" y="14" width="1" height="1" fill="#0d1117"/><rect x="19" y="14" width="1" height="1" fill="#0d1117"/><rect x="13" y="15" width="1" height="1" fill="#0d1117"/><rect x="15" y="15" width="1" height="1" fill="#0d1117"/><rect x="16" y="15" width="1" height="1" fill="#0d1117"/><rect x="17" y="15" width="1" height="1" fill="#0d1117"/><rect x="18" y="15" width="1" height="1" fill="#0d1117"/><rect x="19" y="15" width="1" height="1" fill="#0d1117"/><rect x="9" y="16" width="1" height="1" fill="#0d1117"/><rect x="13" y="16" width="1" height="1" fill="#0d1117"/><rect x="14" y="16" width="1" height="1" fill="#0d1117"/><rect x="15" y="16" width="1" height="1" fill="#0d1117"/><rect x="16" y="16" width="1" height="1" fill="#0d1117"/><rect x="17" y="16" width="1" height="1" fill="#0d1117"/><rect x="11" y="17" width="1" height="1" fill="#0d1117"/><rect x="17" y="17" width="1" height="1" fill="#0d1117"/><rect x="19" y="17" width="1" height="1" fill="#0d1117"/><rect x="9" y="18" width="1" height="1" fill="#0d1117"/><rect x="10" y="18" width="1" height="1" fill="#0d1117"/><rect x="13" y="18" width="1" height="1" fill="#0d1117"/><rect x="14" y="18" width="1" height="1" fill="#0d1117"/><rect x="15" y="18" width="1" height="1" fill="#0d1117"/><rect x="18" y="18" width="1" height="1" fill="#0d1117"/><rect x="9" y="19" width="1" height="1" fill="#0d1117"/><rect x="11" y="19" width="1" height="1" fill="#0d1117"/><rect x="12" y="19" width="1" height="1" fill="#0d1117"/><rect x="17" y="19" width="1" height="1" fill="#0d1117"/><rect x="20" y="19" width="1" height="1" fill="#0d1117"/><rect x="8" y="20" width="1" height="1" fill="#0d1117"/><rect x="9" y="20" width="1" height="1" fill="#0d1117"/><rect x="10" y="20" width="1" height="1" fill="#0d1117"/><rect x="12" y="20" width="1" height="1" fill="#0d1117"/><rect x="13" y="20" width="1" height="1" fill="#0d1117"/><rect x="14" y="20" width="1" height="1" fill="#0d1117"/><rect x="16" y="20" width="1" height="1" fill="#0d1117"/><rect x="17" y="20" width="1" height="1" fill="#0d1117"/><rect x="20" y="20" width="1" height="1" fill="#0d1117"/></svg><div class="qr-scan"></div></div>
+          <div class="qrp-s" id="esQrMsg">Scan with your phone camera to install</div>
+          <div class="qrp-tag" id="esQrTag">🇬🇧 United Kingdom · 5GB · 30 days</div>
+          <button class="qrp-close" id="esQrClose">Done</button>
+        </div>
+
+        <div class="schip-f scf-1"><i class="fa-solid fa-bolt" style="color:#0891b2"></i><div><b>60 seconds</b><small>Install time</small></div></div>
+        <div class="schip-f scf-2"><i class="fa-solid fa-plane" style="color:#fff"></i><div><b>190+ countries</b><small>One account</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section class="sstats">
+  <div class="sstats-in">
+    <div class="sstat pop"><i class="fa-solid fa-globe"></i><b><span data-count="190">0</span>+</b><span>Countries covered</span></div>
+    <div class="sstat pop d1"><i class="fa-solid fa-bolt"></i><b><span data-count="60">0</span>s</b><span>Install to connected</span></div>
+    <div class="sstat pop d2"><i class="fa-solid fa-tags"></i><b><span data-count="90">0</span>%</b><span>Cheaper than roaming</span></div>
+    <div class="sstat pop d3"><i class="fa-solid fa-sim-card"></i><b><span data-count="0">0</span></b><span>SIM swaps needed</span></div>
+  </div>
+</section>
+
+<!-- ══ DESTINATIONS ══ -->
+<section class="dests">
+  <div class="dests-in">
+    <div class="s-head pop">
+      <div class="eyebrow red" style="justify-content:center">Popular destinations</div>
+      <h2 class="display">Where are you headed?</h2>
+      <p>Coverage in 190+ countries. Here's where Nigerians travel most — tap one to see its plans.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest pop" data-c="gb"><span class="dest-fl">🇬🇧</span><b>United Kingdom</b><span>from ₦4,500</span></div>
+      <div class="dest pop d1" data-c="us"><span class="dest-fl">🇺🇸</span><b>United States</b><span>from ₦5,200</span></div>
+      <div class="dest pop d2" data-c="ae"><span class="dest-fl">🇦🇪</span><b>UAE / Dubai</b><span>from ₦3,900</span></div>
+      <div class="dest pop d3" data-c="ca"><span class="dest-fl">🇨🇦</span><b>Canada</b><span>from ₦5,200</span></div>
+      <div class="dest pop d4" data-c="za"><span class="dest-fl">🇿🇦</span><b>South Africa</b><span>from ₦3,200</span></div>
+      <div class="dest pop" data-c="cn"><span class="dest-fl">🇨🇳</span><b>China</b><span>from ₦3,900</span></div>
+      <div class="dest pop d1" data-c="tr"><span class="dest-fl">🇹🇷</span><b>Türkiye</b><span>from ₦4,100</span></div>
+      <div class="dest pop d2" data-c="fr"><span class="dest-fl">🇫🇷</span><b>France</b><span>from ₦4,500</span></div>
+      <div class="dest pop d3" data-c="gh"><span class="dest-fl">🇬🇭</span><b>Ghana</b><span>from ₦3,200</span></div>
+      <div class="dest pop d4" data-c="sa"><span class="dest-fl">🇸🇦</span><b>Saudi Arabia</b><span>from ₦4,000</span></div>
+      <div class="dest pop" data-c="in"><span class="dest-fl">🇮🇳</span><b>India</b><span>from ₦3,500</span></div>
+      <div class="dest pop d1" data-c="ke"><span class="dest-fl">🇰🇪</span><b>Kenya</b><span>from ₦3,200</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PLANS ══ -->
+<section class="splans" id="plans">
+  <div class="sp-in">
+    <div class="s-head pop">
+      <div class="eyebrow red" style="justify-content:center">Data plans</div>
+      <h2 class="display">Pick your region.<br>Pick your plan.</h2>
+      <p>Regional bundles work across every country in that region — one eSIM for a whole trip.</p>
+    </div>
+
+    <div class="sp-tabs pop">
+      <button class="sp-tab on" data-r="0">🇪🇺 Europe</button>
+      <button class="sp-tab" data-r="1">🌎 Americas</button>
+      <button class="sp-tab" data-r="2">🌏 Asia</button>
+      <button class="sp-tab" data-r="3">🌍 Africa</button>
+    </div>
+
+    <div class="sp-panel on"><div class="sp-grid"><div class="spc" style="animation-delay:0.05s">
+          <div class="spc-size">1GB</div><div class="spc-days">7 days</div>
+          <div class="spc-p">₦4,500</div><div class="spc-sub">≈ $2.90</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.13s">
+          <div class="spc-size">3GB</div><div class="spc-days">15 days</div>
+          <div class="spc-p">₦9,800</div><div class="spc-sub">≈ $6.30</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc best" style="animation-delay:0.21s"><div class="spc-badge">Best value</div>
+          <div class="spc-size">5GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦14,500</div><div class="spc-sub">≈ $9.30</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.29s">
+          <div class="spc-size">10GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦25,000</div><div class="spc-sub">≈ $16.00</div>
+          <button class="spc-btn">Buy eSIM</button></div></div></div>
+    <div class="sp-panel"><div class="sp-grid"><div class="spc" style="animation-delay:0.05s">
+          <div class="spc-size">1GB</div><div class="spc-days">7 days</div>
+          <div class="spc-p">₦5,200</div><div class="spc-sub">≈ $3.35</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.13s">
+          <div class="spc-size">3GB</div><div class="spc-days">15 days</div>
+          <div class="spc-p">₦11,500</div><div class="spc-sub">≈ $7.40</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc best" style="animation-delay:0.21s"><div class="spc-badge">Best value</div>
+          <div class="spc-size">5GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦17,000</div><div class="spc-sub">≈ $10.90</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.29s">
+          <div class="spc-size">10GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦29,000</div><div class="spc-sub">≈ $18.60</div>
+          <button class="spc-btn">Buy eSIM</button></div></div></div>
+    <div class="sp-panel"><div class="sp-grid"><div class="spc" style="animation-delay:0.05s">
+          <div class="spc-size">1GB</div><div class="spc-days">7 days</div>
+          <div class="spc-p">₦3,900</div><div class="spc-sub">≈ $2.50</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc best" style="animation-delay:0.13s"><div class="spc-badge">Best value</div>
+          <div class="spc-size">3GB</div><div class="spc-days">15 days</div>
+          <div class="spc-p">₦8,500</div><div class="spc-sub">≈ $5.45</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.21s">
+          <div class="spc-size">5GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦13,000</div><div class="spc-sub">≈ $8.35</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.29s">
+          <div class="spc-size">10GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦22,000</div><div class="spc-sub">≈ $14.10</div>
+          <button class="spc-btn">Buy eSIM</button></div></div></div>
+    <div class="sp-panel"><div class="sp-grid"><div class="spc" style="animation-delay:0.05s">
+          <div class="spc-size">1GB</div><div class="spc-days">7 days</div>
+          <div class="spc-p">₦3,200</div><div class="spc-sub">≈ $2.05</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.13s">
+          <div class="spc-size">3GB</div><div class="spc-days">15 days</div>
+          <div class="spc-p">₦7,200</div><div class="spc-sub">≈ $4.60</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc best" style="animation-delay:0.21s"><div class="spc-badge">Best value</div>
+          <div class="spc-size">5GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦11,000</div><div class="spc-sub">≈ $7.05</div>
+          <button class="spc-btn">Buy eSIM</button></div>
+<div class="spc" style="animation-delay:0.29s">
+          <div class="spc-size">10GB</div><div class="spc-days">30 days</div>
+          <div class="spc-p">₦19,500</div><div class="spc-sub">≈ $12.50</div>
+          <button class="spc-btn">Buy eSIM</button></div></div></div>
+  </div>
+</section>
+
+<!-- ══ COMPARE ══ -->
+<section class="scomp">
+  <div class="sc-in">
+    <div class="sc-txt">
+      <div class="eyebrow on-dark">The roaming problem</div>
+      <h2 class="display">Roaming bills are<br>a scam. Quietly.</h2>
+      <p>A two-week trip to London on Nigerian roaming can cost more than the flight's baggage fee — and you still get throttled. An eSIM gives you local speeds at local prices, bought before you even leave.</p>
+      <ul class="sc-list">
+        <li><div class="sc-dot">✓</div>No bill shock when you land back home</li>
+        <li><div class="sc-dot">✓</div>Local network speeds, not throttled roaming</li>
+        <li><div class="sc-dot">✓</div>Your Nigerian number stays active for calls and OTPs</li>
+        <li><div class="sc-dot">✓</div>Top up from the app while you're still abroad</li>
+      </ul>
+      <a href="#plans" class="btn-pill btn-teal">Compare Plans</a>
+    </div>
+
+    <div class="cmp" id="esCmp">
+      <div class="cmp-t">5GB in the UK · 30 days</div>
+      <div class="cmp-s">What each option actually costs you</div>
+
+      <div class="cmp-row">
+        <div class="cmp-head"><span class="cmp-n">MTN roaming</span><span class="cmp-v bad">₦56,000</span></div>
+        <div class="cmp-track"><div class="cmp-fill bad" style="--w:100%;animation-delay:.15s"></div></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-head"><span class="cmp-n">Airport SIM kiosk</span><span class="cmp-v mid">₦32,000</span></div>
+        <div class="cmp-track"><div class="cmp-fill mid" style="--w:57%;animation-delay:.3s"></div></div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-head"><span class="cmp-n">ComePay eSIM</span><span class="cmp-v good">₦14,500</span></div>
+        <div class="cmp-track"><div class="cmp-fill good" style="--w:26%;animation-delay:.45s"></div></div>
+      </div>
+
+      <div class="cmp-save">
+        <b>You save ₦41,500</b>
+        <span>on a single two-week trip</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW ══ -->
+<section class="show-sec" id="how">
+  <div class="show-in">
+    <div class="s-head pop">
+      <div class="eyebrow red" style="justify-content:center">Simple process</div>
+      <h2 class="display">Four taps.<br>Then you're roaming free.</h2>
+      <p>Do it from your sofa before you pack. No shop visit, no plastic SIM, no paperwork.</p>
+    </div>
+    <div class="steps pop" id="steps">
+      <div class="step"><div class="step-n">01</div><h4>Pick Destination</h4><p>Choose your country or a regional bundle covering your whole trip.</p></div>
+      <div class="step"><div class="step-n">02</div><h4>Choose a Plan</h4><p>Select how much data you need and for how long. Prices shown in naira.</p></div>
+      <div class="step"><div class="step-n">03</div><h4>Scan the QR</h4><p>Your eSIM QR appears instantly. Scan it with your phone camera to install.</p></div>
+      <div class="step"><div class="step-n">04</div><h4>Land Connected</h4><p>It activates the moment you arrive. Your Nigerian line keeps working alongside it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="sfeat">
+  <div class="sf-in">
+    <div class="s-head pop">
+      <div class="eyebrow red" style="justify-content:center">Why ComePay eSIM</div>
+      <h2 class="display">Built for people<br>who actually travel</h2>
+      <p>Everything you need before, during and after the trip.</p>
+    </div>
+    <div class="sf-grid">
+      <div class="sfc t pop"><div class="sfc-ic" style="background:rgba(8,145,178,.1);color:#0891b2"><i class="fa-solid fa-sim-card"></i></div><h4>Dual SIM Ready</h4><p>Your Nigerian number stays fully active for calls, SMS and bank OTPs while the eSIM handles all your data.</p></div>
+      <div class="sfc r pop d1"><div class="sfc-ic" style="background:rgba(175,14,14,.09);color:var(--red)"><i class="fa-solid fa-naira-sign"></i></div><h4>Pay in Naira</h4><p>No dollar card needed and no FX markup. Buy with your ComePay wallet at the live interbank rate.</p></div>
+      <div class="sfc b pop d2"><div class="sfc-ic" style="background:rgba(3,53,121,.09);color:var(--blue)"><i class="fa-solid fa-earth-americas"></i></div><h4>Regional Bundles</h4><p>Touring Europe? One eSIM covers 30+ countries. No swapping plans every time you cross a border.</p></div>
+      <div class="sfc g pop"><div class="sfc-ic" style="background:rgba(5,150,105,.09);color:#059669"><i class="fa-solid fa-gauge-high"></i></div><h4>Live Usage Tracking</h4><p>Watch your remaining data in the app in real time, and get an alert before you run out mid-trip.</p></div>
+      <div class="sfc o pop d1"><div class="sfc-ic" style="background:rgba(217,119,6,.11);color:#d97706"><i class="fa-solid fa-arrows-rotate"></i></div><h4>Top Up Anywhere</h4><p>Running low in Dubai at midnight? Add more data from the app in seconds — no shop, no queue.</p></div>
+      <div class="sfc p pop d2"><div class="sfc-ic" style="background:rgba(124,58,237,.09);color:#7c3aed"><i class="fa-solid fa-headset"></i></div><h4>24/7 Travel Support</h4><p>Something not connecting? Our support team is available around the clock across every timezone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="faq-in">
+    <div class="faq-head pop">
+      <div class="eyebrow red" style="justify-content:center">Questions</div>
+      <h2 class="display">Good to know</h2>
+    </div>
+    <div class="fq pop"><div class="fq-q">Does my phone support eSIM?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Most phones from 2019 onwards do — iPhone XS and newer, Samsung Galaxy S20 and newer, Google Pixel 3 and newer, and most recent Tecno, Infinix and Xiaomi models. The app checks your device automatically before you buy, so you'll never purchase something incompatible.</p></div></div>
+    <div class="fq pop d1"><div class="fq-q">Will I lose my Nigerian number?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>No. An eSIM sits alongside your physical SIM, so your MTN, Airtel, Glo or 9mobile line stays fully active. You'll still receive calls, SMS and bank OTPs on your Nigerian number while your data runs through the eSIM.</p></div></div>
+    <div class="fq pop d2"><div class="fq-q">When does the plan start counting down?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>The validity period begins when the eSIM first connects to a network at your destination — not when you buy it. So you can safely purchase weeks before you fly and install it at home.</p></div></div>
+    <div class="fq pop d3"><div class="fq-q">What happens if I run out of data abroad?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Top up instantly from the ComePay app using your existing wallet balance. The new data is added to the same eSIM — there's no need to reinstall anything or scan another QR code.</p></div></div>
+    <div class="fq pop d4"><div class="fq-q">Can I use one eSIM for multiple countries?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Yes, with a regional bundle. Our Europe plan covers 30+ countries on one eSIM, and there are similar bundles for Asia, the Americas and Africa. Perfect if you're doing a multi-country trip or a layover stopover.</p></div></div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="scta">
+  <div class="orb orb-teal" style="width:430px;height:430px;top:-140px;left:-70px;"></div>
+  <div class="orb orb-blue" style="width:320px;height:320px;bottom:-90px;right:-60px;"></div>
+  <div class="scta-in pop">
+    <span class="scta-globe">🌍</span>
+    <h2 class="display">Never pay a roaming<br>bill again.</h2>
+    <p>Buy your eSIM before you fly and land already connected. 190+ countries, paid in naira, activated in 60 seconds.</p>
+    <div class="scta-btns">
+      <a href="#" class="btn-pill btn-teal">Get Your eSIM</a>
+      <a href="#" class="btn-out">Talk to Support</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="foot-slide" id="foot" style="overflow:hidden">
+  <div class="orb orb-red" style="width:360px;height:360px;top:-140px;right:-60px;opacity:.5;"></div>
+  <div class="f-wrap">
+    <div class="f-social">
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <div class="f-main">
+
+      <div class="f-cta">
+        <div class="f-logo"><img src="./img/logo.png" alt="ComePay"></div>
+        <h3 class="display">Ready to take<br>control of your<br>financial future</h3>
+        <p class="f-blurb">Nigeria's most trusted digital finance platform. Move money, save smart, invest boldly — all on one app.</p>
+        <div class="f-stores">
+          <a href="https://apps.apple.com/us/app/comepay-transfer-and-bills/id6755052091" class="store-btn">
+            <img src="./img/apple.png" alt="App Store" loading="lazy" decoding="async">
+            <span><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.comepay.business" class="store-btn">
+            <img src="./img/play.png" alt="Google Play" loading="lazy" decoding="async">
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="f-col">
+        <h5>Personal</h5>
+        <ul>
+          <li><a href="./transfer.html">Transfer</a></li>
+          <li><a href="./utility-bills.html">Utility Bills</a></li>
+          <li><a href="./cable-tv.html">Cable TV</a></li>
+          <li><a href="./betting.html">Betting</a></li>
+          <li><a href="./airtime-data.html">Airtime &amp; Data</a></li>
+          <li><a href="./cards.html">Cards</a></li>
+          <li><a href="./refer-earn.html">Refer &amp; Earn</a></li>
+          <li><a href="./education.html">Education</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Business</h5>
+        <ul>
+          <li><a href="./pos-terminal.html">POS Terminal</a></li>
+          <li><a href="./payroll.html">Payroll</a></li>
+          <li><a href="#">E-Shop</a></li>
+          <li><a href="#">Payment Links</a></li>
+          <li><a href="#">Invoice</a></li>
+          <li><a href="./giftcards.html">Giftcards</a></li>
+          <li><a href="./e-sim.html">E-SIM</a></li>
+          <li><a href="./multicurrency.html">Multi Currency</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="./contact-us.html">Contact Us</a></li>
+          <li><a href="./contact-us.html">Help Center</a></li>
+          <li><a href="https://blog.comepayapp.com">Blog</a></li>
+          <li><a href="./legal.html">Legal &amp; Policies</a></li>
+          <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="./terms-of-service.html">Terms of Service</a></li>
+          <li><a href="./agency-agreement.html">Agency &amp; Merchant Agreement</a></li>
+          <li><a href="./remittance-terms.html">Remittance Terms</a></li>
+          <li><a href="./cardholder-agreement.html">Cardholder Agreement</a></li>
+          <li><a href="./aml-kyc-policy.html">AML &amp; KYC Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col f-addr">
+        <h5>Company Offices</h5>
+        <address>
+          
+          <div class="fa-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              
+              <b>Nigeria Office</b>
+              226 Awolowo Road Ikoyi<br>
+              Lagos State, Nigeria
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <b>Canada Office</b>
+              1200 Bay Street, Unit 1201, <br>
+              Toronto, Ontario, M5R2A5, Canada.
+              
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <b>Call us</b>
+              <a href="tel:+2348100817985">+234 810 081 7985</a>
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <b>Email</b>
+              <a href="mailto:customercare@comepayapp.com">customercare@comepayapp.com</a>
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <b>Open</b>
+              Mon – Fri, 8am – 6pm<br>
+              <span class="fa-note">Live chat 24/7</span>
+            </div>
+          </div>
+        </address>
+        
+      </div>
+
+    </div>
+    <div class="f-bot">
+      <span style="color: #fff;">© 2026 ComePay Technologies Ltd. RC: 7885651.</span>
+      <p class="f-note" style="color: #fff;">ComePay is a financial technology company, not a bank. Banking services, deposit accounts, and card issuing are provided by our Central Bank of Nigeria (CBN)-licensed partner banks and regulated financial institutions.
+        Cometstar Technologies Limited is subsidiary of Cometstar Group working alongside our sister company, Cometstar Manufacturing Limited. <br> <br>
+        Cometstar Technologies Limited is registered as a Money Service Business (MSB) with the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC) under registration number 1001018721 to provide foreign exchange and money transfer services with its address located 
+        International money transfers and currency exchange services are conducted in compliance with applicable cross-border regulatory frameworks. Virtual cards are issued in partnership with PCI-DSS compliant infrastructure providers. Smart POS terminal operations and payment switching are facilitated through CBN-licensed merchant acquiring banks and switching partners. <br> <br>
+        Registered Canadian Business Address : 1200 Bay Street, Unit 1201, Toronto, Ontario, M5R2A5, Canada. <br>
+        Registered Nigerian Business Address : 226 Awolowo Road, Ikoyi, Lagos State,
+      </p>
+
+      <!-- ADDRESS : 1200 BAY STREET, UNIT 1201, TORONTO, ONTARIO, M5R2A5, CANADA-->
+      <div class="f-bot-links">
+        <a href="./about.html">About Us</a>
+        <a href="https://blog.comepayapp.com/">Blog</a>
+        <a href="#">Careers</a>
+        <a href="./terms-of-service.html">Terms of Service</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+
+
+
+
+/* ── NAV shadow on scroll ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10));
+
+/* ── MEGA DROPDOWNS ── */
+const megaItems = document.querySelectorAll('.nav-links > li[data-menu]');
+let openMenu = null, closeTimer = null;
+
+function closeAll(){
+  document.querySelectorAll('.mega').forEach(m => m.classList.remove('show'));
+  megaItems.forEach(li => li.classList.remove('open'));
+  openMenu = null;
+}
+
+function openMega(id){
+  clearTimeout(closeTimer);
+  if(openMenu === id) return;
+  const panel = document.getElementById('mega-' + id);
+  const li = document.querySelector(`.nav-links > li[data-menu="${id}"]`);
+  if(!panel || !li) return;
+  document.querySelectorAll('.mega').forEach(m => m.classList.remove('show'));
+  megaItems.forEach(x => x.classList.remove('open'));
+  li.classList.add('open');
+  panel.classList.add('show');
+  openMenu = id;
+}
+
+function scheduleClose(){
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(closeAll, 320);
+}
+
+/* Single document-level hover tracker — immune to gaps between
+   the nav item and the panel, which is what caused the flicker-close. */
+document.addEventListener('mouseover', e => {
+  const trigger = e.target.closest('.nav-links > li[data-menu]');
+  const panel   = e.target.closest('.mega');
+  const inNav   = e.target.closest('nav');
+
+  if(trigger){                      // hovering a dropdown trigger
+    openMega(trigger.dataset.menu);
+    return;
+  }
+  if(panel){                        // hovering inside an open panel — hold it
+    clearTimeout(closeTimer);
+    return;
+  }
+  if(inNav){                        // hovering elsewhere in the navbar
+    if(openMenu) scheduleClose();
+    return;
+  }
+  if(openMenu) scheduleClose();     // left the whole area
+});
+
+/* Click to toggle (useful on touch/hybrid devices) */
+megaItems.forEach(li => {
+  li.querySelector('a').addEventListener('click', e => {
+    e.preventDefault();
+    if(openMenu === li.dataset.menu) closeAll();
+    else openMega(li.dataset.menu);
+  });
+});
+
+/* Outside click + Escape */
+document.addEventListener('click', e => {
+  if(!e.target.closest('.nav-links') && !e.target.closest('.mega')) closeAll();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+
+/* ── BURGER + MOBILE ACCORDION ── */
+const bg=document.getElementById('burger'),mb=document.getElementById('mob');
+bg.addEventListener('click',()=>{
+  bg.classList.toggle('on');mb.classList.toggle('open');
+  document.body.style.overflow=mb.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('.mob-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const g=h.parentElement, wasOpen=g.classList.contains('open');
+    document.querySelectorAll('.mob-group').forEach(x=>x.classList.remove('open'));
+    if(!wasOpen) g.classList.add('open');
+  });
+});
+mb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  bg.classList.remove('on');mb.classList.remove('open');document.body.style.overflow='';
+}));
+
+
+/* ── SCROLL POP REVEAL ── */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.pop,.pop-l,.pop-r').forEach(el=>io.observe(el));
+
+/* ── FOOTER SLIDE UP ── */
+const fio=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); fio.unobserve(e.target); } });
+},{threshold:.05});
+fio.observe(document.getElementById('foot'));
+
+
+/* ── COUNTERS ── */
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, target=parseFloat(el.dataset.count);
+    let t0=null;
+    const run=ts=>{
+      if(!t0)t0=ts;
+      const p=Math.min((ts-t0)/1600,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target);
+      if(p<1)requestAnimationFrame(run);
+    };
+    requestAnimationFrame(run);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* fail-safe */
+setTimeout(()=>document.body.classList.add('hero-ready'),2200);
+
+/* ── COUNTRY + PLAN DATA ── */
+const ESC={
+  gb:{f:'🇬🇧',n:'United Kingdom',net:'EE · Vodafone · Three',base:4500,roam:56000},
+  us:{f:'🇺🇸',n:'United States',net:'AT&T · T-Mobile',base:5200,roam:62000},
+  ca:{f:'🇨🇦',n:'Canada',net:'Rogers · Bell',base:5200,roam:60000},
+  ae:{f:'🇦🇪',n:'United Arab Emirates',net:'Etisalat · du',base:3900,roam:48000},
+  fr:{f:'🇫🇷',n:'France',net:'Orange · SFR',base:4500,roam:54000},
+  za:{f:'🇿🇦',n:'South Africa',net:'Vodacom · MTN SA',base:3200,roam:39000},
+  cn:{f:'🇨🇳',n:'China',net:'China Unicom',base:3900,roam:51000},
+  tr:{f:'🇹🇷',n:'Türkiye',net:'Turkcell · Vodafone',base:4100,roam:47000},
+  gh:{f:'🇬🇭',n:'Ghana',net:'MTN Ghana · Telecel',base:3200,roam:34000},
+  sa:{f:'🇸🇦',n:'Saudi Arabia',net:'STC · Mobily',base:4000,roam:49000},
+  in:{f:'🇮🇳',n:'India',net:'Airtel · Jio',base:3500,roam:43000},
+  ke:{f:'🇰🇪',n:'Kenya',net:'Safaricom',base:3200,roam:36000}
+};
+const ESPLANS=[
+  {n:'1GB',d:'7 days',mult:1},
+  {n:'3GB',d:'15 days',mult:2.18},
+  {n:'5GB',d:'30 days',mult:3.22},
+  {n:'10GB',d:'30 days',mult:5.56}
+];
+let esCountry='gb', esPlan=2;
+
+function esMoney(n){return '₦'+(Math.round(n/100)*100).toLocaleString('en-NG');}
+
+function esRenderPlans(){
+  const cfg=ESC[esCountry], box=document.getElementById('esPlans');
+  if(!box)return;
+  box.innerHTML=ESPLANS.map((p,i)=>{
+    const price=cfg.base*p.mult;
+    return '<div class="plan'+(i===esPlan?' on':'')+'" data-i="'+i+'">'+
+      '<span class="plan-radio"></span>'+
+      '<span><span class="plan-n">'+p.n+'</span>'+
+      '<span class="plan-d" style="display:block">'+p.d+'</span></span>'+
+      '<span class="plan-p">'+esMoney(price)+'</span></div>';
+  }).join('');
+  box.querySelectorAll('.plan').forEach(el=>{
+    el.addEventListener('click',()=>{ esPlan=+el.dataset.i; esRenderPlans(); });
+  });
+  esSync();
+}
+
+function esSync(){
+  const cfg=ESC[esCountry], p=ESPLANS[esPlan];
+  const price=cfg.base*p.mult;
+  document.getElementById('esFlag').textContent=cfg.f;
+  document.getElementById('esName').textContent=cfg.n;
+  document.getElementById('esNet').textContent=cfg.net;
+  document.getElementById('esBtn').textContent='Buy eSIM — '+esMoney(price);
+  const save=Math.max(0,cfg.roam*(p.mult/3.22)-price);
+  document.getElementById('esSave').textContent=esMoney(save);
+}
+
+/* country dropdown */
+const esPick=document.getElementById('esCtry'), esMenu=document.getElementById('esMenu');
+if(esPick){
+  esPick.addEventListener('click',()=>{
+    esPick.classList.toggle('open'); esMenu.classList.toggle('show');
+  });
+  esMenu.querySelectorAll('.ctry-opt').forEach(o=>{
+    o.addEventListener('click',ev=>{
+      ev.stopPropagation();
+      esCountry=o.dataset.c; esPlan=2;
+      esPick.classList.remove('open'); esMenu.classList.remove('show');
+      esRenderPlans();
+    });
+  });
+}
+esRenderPlans();
+
+/* destination cards -> widget */
+document.querySelectorAll('.dest').forEach(d=>{
+  d.addEventListener('click',()=>{
+    const c=d.dataset.c;
+    if(ESC[c]){ esCountry=c; esPlan=2; esRenderPlans(); }
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ── BUY -> QR ── */
+const esBtn=document.getElementById('esBtn'), esQr=document.getElementById('esQr');
+if(esBtn){
+  esBtn.addEventListener('click',()=>{
+    const cfg=ESC[esCountry], p=ESPLANS[esPlan];
+    esBtn.classList.add('load');
+    esBtn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Generating eSIM…';
+    setTimeout(()=>{
+      esBtn.classList.remove('load'); esBtn.classList.add('ok');
+      esBtn.innerHTML='<i class="fa-solid fa-check"></i> eSIM ready!';
+      document.getElementById('esQrTag').textContent =
+        cfg.f+' '+cfg.n+' · '+p.n+' · '+p.d;
+      const qb=esQr.querySelector('.qr-box');
+      qb.style.animation='none'; void qb.offsetWidth; qb.style.animation='';
+      esQr.classList.add('show');
+    },1600);
+  });
+}
+const esQrClose=document.getElementById('esQrClose');
+if(esQrClose){
+  esQrClose.addEventListener('click',()=>{
+    esQr.classList.remove('show');
+    esBtn.classList.remove('ok');
+    esSync();
+  });
+}
+
+/* ── REGION TABS ── */
+const esTabs=document.querySelectorAll('.sp-tab'), esPanels=document.querySelectorAll('.sp-panel');
+esTabs.forEach(t=>t.addEventListener('click',()=>{
+  const k=+t.dataset.r;
+  esTabs.forEach(x=>x.classList.remove('on'));
+  esPanels.forEach(x=>x.classList.remove('on'));
+  t.classList.add('on'); esPanels[k].classList.add('on');
+  esPanels[k].querySelectorAll('.spc').forEach(c=>{c.style.animation='none';void c.offsetWidth;c.style.animation='';});
+}));
+document.querySelectorAll('.spc-btn').forEach(b=>{
+  b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+});
+
+/* ── COMPARISON BARS ── */
+const esCmp=document.getElementById('esCmp');
+if(esCmp){
+  const esCo=new IntersectionObserver(en=>{en.forEach(e=>{
+    if(!e.isIntersecting)return;
+    esCmp.classList.add('shown');
+    esCo.unobserve(e.target);
+  });},{threshold:.35});
+  esCo.observe(esCmp);
+}
+
+/* ── STEPS ── */
+const esSteps=document.getElementById('steps');
+if(esSteps){
+  const esSo=new IntersectionObserver(en=>{en.forEach(e=>{
+    if(!e.isIntersecting)return;
+    esSteps.classList.add('go');
+    esSteps.querySelectorAll('.step').forEach((st,i)=>setTimeout(()=>st.classList.add('lit'),380*i+250));
+    esSo.unobserve(e.target);
+  });},{threshold:.35});
+  esSo.observe(esSteps);
+}
+
+/* ── FAQ ── */
+document.querySelectorAll('.fq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement, was=item.classList.contains('open');
+    document.querySelectorAll('.fq').forEach(f=>f.classList.remove('open'));
+    if(!was) item.classList.add('open');
+  });
+});
+
+/* ── TILT ── */
+document.querySelectorAll('.sstat,.sfc,.dest,.spc').forEach(cd=>{
+  cd.addEventListener('mousemove',ev=>{
+    const rc=cd.getBoundingClientRect();
+    const ax=((ev.clientY-rc.top)/rc.height-.5)*7, ay=(.5-(ev.clientX-rc.left)/rc.width)*7;
+    cd.style.transform=`perspective(900px) rotateX(${ax}deg) rotateY(${ay}deg) translateY(-6px)`;
+  });
+  cd.addEventListener('mouseleave',()=>cd.style.transform='');
+});
+
+</script>
+</body>
+</html>

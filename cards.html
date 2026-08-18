@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Start of cometstartechnologieslimited Zendesk Widget script -->
+<script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=bae13b94-fc17-4a1f-89fa-f591258130d2"> </script>
+<!-- End of cometstartechnologieslimited Zendesk Widget script -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --red:#af0e0e; --red-l:#d41212; --red-d:#8a0b0b;
+  --blue:#033579; --blue-l:#0549a8; --blue-d:#022660;
+  --black:#033579; --near:#022660;
+  --deep:#021d4d;
+  --white:#fff; --grey:#f4f7fc; --grey2:#e9eff8;
+  --text:#0d1b33; --muted:#61738f;
+  /* hero type scale — one source of truth */
+  --hfs: clamp(1.7rem, 4.6vw, 3.9rem);
+  --hlh: 1.06;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em;line-height:.92;text-transform:uppercase;}
+h1,h2,h3,h4{font-family:'Archivo Black',sans-serif;line-height:1;letter-spacing:-.01em;}
+
+/* ── KEYFRAMES ── */
+@keyframes cardUp{
+  0%   {opacity:0; transform:translateY(240px) rotate(calc(var(--rot,0deg) * .3)) scale(.82);}
+  45%  {opacity:1; transform:translateY(-34px) rotate(calc(var(--rot,0deg) * 1.14)) scale(1.05);}
+  62%  {transform:translateY(12px) rotate(calc(var(--rot,0deg) * .93)) scale(.985);}
+  76%  {transform:translateY(-12px) rotate(calc(var(--rot,0deg) * 1.05)) scale(1.015);}
+  88%  {transform:translateY(4px) rotate(calc(var(--rot,0deg) * .98)) scale(.996);}
+  95%  {transform:translateY(-2px) rotate(calc(var(--rot,0deg) * 1.01)) scale(1.002);}
+  100% {opacity:1; transform:translateY(0) rotate(var(--rot,0deg)) scale(1);}
+}
+@keyframes starDown{
+  0%{opacity:0;transform:translateY(-120px) scale(.3) rotate(-90deg);}
+  70%{transform:translateY(8px) scale(1.15) rotate(10deg);}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);}
+}
+@keyframes textUp{from{opacity:0;transform:translateY(38px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(var(--rot,0deg));}50%{transform:translateY(-14px) rotate(var(--rot,0deg));}}
+@keyframes twinkle{0%,100%{opacity:.85;transform:scale(1) rotate(0deg);}50%{opacity:1;transform:scale(1.15) rotate(14deg);}}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes barGrow{from{width:0;}to{width:var(--w);}}
+@keyframes spinSlow{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+/* ── SCROLL REVEAL (pop up) ── */
+.pop{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop.in{opacity:1;transform:translateY(0) scale(1);}
+.pop-l{opacity:0;transform:translateX(-50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop-l.in{opacity:1;transform:translateX(0);}
+.pop-r{opacity:0;transform:translateX(50px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.pop-r.in{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.09s!important;} .d2{transition-delay:.18s!important;}
+.d3{transition-delay:.27s!important;} .d4{transition-delay:.36s!important;}
+.d5{transition-delay:.45s!important;} .d6{transition-delay:.54s!important;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:74px;padding:0 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border-bottom:1px solid rgba(3,53,121,.08);transition:box-shadow .35s;}
+nav.scrolled{box-shadow:0 4px 26px rgba(3,53,121,.09);}
+.logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;}
+.logo img{display:block;height:44px;width:auto;}
+
+/* nav links */
+.nav-links{display:flex;gap:.35rem;list-style:none;align-items:center;}
+.nav-links > li{position:static;}
+.nav-links > li > a{font-size:.86rem;font-weight:600;color:var(--text);text-decoration:none;
+  padding:.55rem .85rem;border-radius:9px;display:flex;align-items:center;gap:.35rem;
+  transition:background .28s,color .28s;white-space:nowrap;}
+.nav-links > li > a:hover,.nav-links > li.open > a{background:rgba(3,53,121,.06);color:var(--blue);}
+.nav-links > li > a .caret{font-size:.55rem;opacity:.55;transition:transform .3s;}
+.nav-links > li.open > a .caret{transform:rotate(180deg);}
+
+/* ── MEGA DROPDOWN ── */
+.mega{position:fixed;top:74px;left:4%;right:4%;background:#fff;border-radius:16px;
+  border:1px solid rgba(3,53,121,.09);box-shadow:0 22px 60px rgba(3,53,121,.14);
+  padding:1.5rem;opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility .3s;
+  z-index:999;}
+.mega.show{opacity:1;visibility:visible;transform:translateY(0);}
+/* invisible bridge above the panel so the pointer never crosses dead space */
+.mega::before{content:'';position:absolute;top:-22px;left:-4%;right:-4%;height:24px;}
+/* each trigger keeps a hover zone extending to the panel */
+.nav-links > li[data-menu]{position:relative;}
+.nav-links > li[data-menu]::after{content:'';position:absolute;left:-6px;right:-6px;top:100%;
+  height:22px;display:none;}
+.nav-links > li[data-menu]:hover::after,
+.nav-links > li[data-menu].open::after{display:block;}
+.mega-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:2rem;}
+.mega-side{background:linear-gradient(150deg,var(--blue),var(--deep));border-radius:13px;
+  padding:1.4rem;color:#fff;display:flex;flex-direction:column;justify-content:space-between;}
+.mega-side h4{font-family:'Archivo Black',sans-serif;font-size:1.02rem;line-height:1.2;margin-bottom:.5rem;}
+.mega-side p{font-size:.74rem;line-height:1.6;color:rgba(255,255,255,.6);margin-bottom:1.1rem;}
+.mega-side a{display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;
+  color:#fff;text-decoration:none;background:var(--red);padding:.5rem 1rem;border-radius:50px;
+  width:fit-content;transition:all .3s;}
+.mega-side a:hover{background:var(--red-l);transform:translateX(3px);}
+.mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;align-content:start;}
+.mega-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:10px;
+  text-decoration:none;transition:background .25s,transform .25s;}
+.mega-item:hover{background:rgba(3,53,121,.05);transform:translateX(3px);}
+.mega-item:hover .mi-ic{transform:scale(1.1);}
+.mi-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;flex-shrink:0;transition:transform .3s;}
+.mi-red{background:rgba(175,14,14,.09);color:var(--red);}
+.mi-blue{background:rgba(3,53,121,.08);color:var(--blue);}
+.mi-green{background:rgba(5,150,105,.09);color:#059669;}
+.mi-gold{background:rgba(217,119,6,.1);color:#d97706;}
+.mi-purple{background:rgba(124,58,237,.09);color:#7c3aed;}
+.mi-teal{background:rgba(8,145,178,.09);color:#0891b2;}
+.mi-txt b{display:block;font-size:.78rem;font-weight:700;color:var(--text);line-height:1.25;}
+.mi-txt span{display:block;font-size:.65rem;color:var(--muted);line-height:1.35;margin-top:.1rem;}
+
+/* nav right */
+.nav-cta-group{display:flex;align-items:center;gap:.6rem;}
+.nav-login{font-size:.82rem;font-weight:600;color:var(--blue);text-decoration:none;padding:.45rem 1.05rem;
+  border:1px solid rgba(3,53,121,.2);border-radius:50px;transition:all .3s;white-space:nowrap;}
+.nav-login:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.nav-signup{font-size:.82rem;font-weight:700;color:#fff;text-decoration:none;padding:.48rem 1.2rem;
+  background:var(--red);border-radius:50px;transition:all .3s;white-space:nowrap;}
+.nav-signup:hover{background:var(--red-l);transform:translateY(-1px);box-shadow:0 6px 18px rgba(175,14,14,.42);}
+
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;}
+.burger.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.burger.on span:nth-child(2){opacity:0;}
+.burger.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* mobile menu */
+.mob{display:none;position:fixed;top:74px;left:0;right:0;bottom:0;background:#fff;padding:1.2rem 5% 3rem;
+  flex-direction:column;gap:.2rem;z-index:999;overflow-y:auto;border-top:1px solid rgba(3,53,121,.07);}
+.mob.open{display:flex;}
+.mob-group{border-bottom:1px solid rgba(3,53,121,.07);}
+.mob-head{display:flex;align-items:center;justify-content:space-between;padding:.9rem .2rem;
+  font-size:.92rem;font-weight:700;color:var(--text);cursor:pointer;}
+.mob-head i{font-size:.7rem;color:var(--muted);transition:transform .3s;}
+.mob-group.open .mob-head i{transform:rotate(180deg);}
+.mob-sub{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1);
+  display:grid;grid-template-columns:1fr 1fr;gap:.2rem;}
+.mob-group.open .mob-sub{max-height:520px;padding-bottom:.7rem;}
+.mob-sub a{display:flex;align-items:center;gap:.5rem;padding:.55rem .2rem;font-size:.78rem;
+  color:var(--muted);text-decoration:none;border:none;}
+.mob-sub a i{width:22px;height:22px;border-radius:6px;background:rgba(3,53,121,.06);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;}
+.mob > a{color:var(--text);text-decoration:none;font-size:.92rem;font-weight:700;padding:.9rem .2rem;
+  border-bottom:1px solid rgba(3,53,121,.07);}
+.mob-actions{display:flex;gap:.6rem;margin-top:1.2rem;}
+.mob-actions a{flex:1;text-align:center;padding:.75rem;border-radius:50px;font-size:.85rem;
+  font-weight:700;text-decoration:none;}
+
+
+/* ── SECTION HELPERS ── */
+.sec{padding:90px 4%;}
+.wrap{max-width:1400px;margin:0 auto;}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.4rem;}
+.eyebrow.on-dark{color:rgba(255,255,255,.4);}
+.eyebrow.red{color:var(--red);}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-bottom:2.6rem;}
+.sec-title{font-size:clamp(1.7rem,3.4vw,2.7rem);color:var(--black);}
+.sec-title.w{color:#fff;}
+.sec-note{font-size:.9rem;line-height:1.72;color:var(--muted);max-width:420px;justify-self:end;}
+.sec-note.w{color:rgba(255,255,255,.5);}
+
+
+/* ── BIG WORDMARK + FOOTER ── */
+.mark-sec{background:#fff;padding:2rem 0 0;overflow:hidden;position:relative;}
+.big-mark{font-family:'Archivo Black',sans-serif;font-size:clamp(4.5rem,17.5vw,15rem);
+  color:var(--red);line-height:.78;text-align:center;letter-spacing:-.035em;
+  text-shadow:0 5px 0 var(--red-d),0 10px 0 rgba(138,11,11,.7),0 22px 44px rgba(175,14,14,.3);
+  transform:translateY(28px);}
+footer{background:linear-gradient(160deg,#022047,#01152f);color:#fff;padding:2.4rem 4% 1.6rem;position:relative;z-index:2;}
+.f-wrap{max-width:1400px;margin:0 auto;}
+.f-social{display:flex;gap:1.1rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.09);}
+.f-social a{color:rgba(255,255,255,.5);font-size:.95rem;text-decoration:none;transition:all .3s;}
+.f-social a:hover{color:var(--red);transform:translateY(-2px);}
+.f-main{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:2.5rem;padding:2.4rem 0;}
+.f-logo img{height:42px;width:auto;display:block;margin-bottom:1.1rem;}
+.f-cta h3{font-size:clamp(1.05rem,2.1vw,1.5rem);color:#fff;line-height:1.24;margin-bottom:.85rem;}
+.f-blurb{font-size:.78rem;line-height:1.7;color:rgba(255,255,255,.42);max-width:280px;margin-bottom:1.3rem;}
+.f-stores{display:flex;gap:.6rem;flex-wrap:wrap;}
+.store-btn{display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:.5rem .85rem;text-decoration:none;
+  transition:all .3s;}
+.store-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);transform:translateY(-2px);}
+.store-btn img{height:24px;width:auto;object-fit:contain;}
+.store-btn span{display:flex;flex-direction:column;line-height:1.15;}
+.store-btn small{font-size:.5rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;}
+.store-btn b{font-size:.76rem;color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;}
+.f-col h5{font-size:.76rem;font-weight:700;color:#fff;margin-bottom:1rem;font-family:'DM Sans',sans-serif;
+  letter-spacing:.02em;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.f-col a{font-size:.76rem;color:rgba(255,255,255,.42);text-decoration:none;transition:color .3s;}
+.f-col a:hover{color:#fff;}
+.f-bot{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.09);font-size:.7rem;color:rgba(255,255,255,.32);
+  flex-wrap:wrap;gap:1rem;}
+.f-bot-links{display:flex;gap:1.6rem;}
+.f-bot-links a{color:rgba(255,255,255,.32);text-decoration:none;transition:color .3s;}
+.f-bot-links a:hover{color:#fff;}
+
+/* footer slide up */
+.foot-slide{transform:translateY(90px);opacity:0;
+  transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s cubic-bezier(.22,1,.36,1);}
+.foot-slide.in{transform:translateY(0);opacity:1;}
+
+
+
+
+/* ── restored entrance keyframes ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(-44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes popIn{from{opacity:0;transform:scale(.6) translateY(14px);}
+  to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes barRise{to{transform:scaleY(1);}}
+
+@keyframes flyDot{0%{offset-distance:0%;opacity:0;}10%{opacity:1;}90%{opacity:1;}
+  100%{offset-distance:100%;opacity:0;}}
+@keyframes ripple{0%{transform:scale(.7);opacity:.85;}100%{transform:scale(2.4);opacity:0;}}
+@keyframes tick{0%{stroke-dashoffset:40;}100%{stroke-dashoffset:0;}}
+@keyframes slideRow{from{opacity:0;transform:translateX(22px);}to{opacity:1;transform:translateX(0);}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4);}
+  70%{box-shadow:0 0 0 14px rgba(74,222,128,0);}}
+@keyframes countFlash{0%,100%{color:#fff;}50%{color:#4ade80;}}
+
+
+
+
+
+
+
+
+
+
+/* ═══════ CARDS PAGE ═══════ */
+@keyframes chipIn{from{opacity:0;transform:scale(.7) translateY(12px);}to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.4);}70%{box-shadow:0 0 0 14px rgba(74,222,128,0);}}
+@keyframes ripple{0%{transform:scale(.7);opacity:.85;}100%{transform:scale(2.4);opacity:0;}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+@keyframes tileIn{from{opacity:0;transform:scale(.72) rotate(-4deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotateX(6deg) rotateY(-11deg);}
+  50%{transform:translateY(-13px) rotateX(4deg) rotateY(-8deg);}}
+@keyframes shine{0%{transform:translateX(-130%) skewX(-22deg);}
+  60%,100%{transform:translateX(230%) skewX(-22deg);}}
+@keyframes cardDrop{0%{opacity:0;transform:translateY(-140px) rotateX(48deg) rotateY(-24deg) scale(.86);}
+  55%{opacity:1;transform:translateY(16px) rotateX(0deg) rotateY(-6deg) scale(1.03);}
+  74%{transform:translateY(-8px) rotateX(8deg) rotateY(-13deg) scale(.99);}
+  88%{transform:translateY(4px) rotateX(4deg) rotateY(-9deg) scale(1.005);}
+  100%{opacity:1;transform:translateY(0) rotateX(6deg) rotateY(-11deg) scale(1);}}
+@keyframes lockShut{0%{transform:translateY(-4px) rotate(-8deg);}100%{transform:translateY(0) rotate(0);}}
+
+/* ── HERO ── */
+.khero{background:linear-gradient(150deg,#2b0708 0%,#3d0a0c 20%,#022047 60%,#01152f 100%);
+  position:relative;overflow:hidden;padding:calc(74px + 4.5rem) 4% 5rem;}
+.khero::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:52px 52px;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);z-index:0;}
+.orb-red{background:rgba(175,14,14,.4);}
+.orb-blue{background:rgba(5,73,168,.4);}
+.orb-gold{background:rgba(217,119,6,.22);}
+.khero-in{position:relative;z-index:2;max-width:1400px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+.crumb{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:rgba(255,255,255,.42);
+  margin-bottom:1.3rem;opacity:0;animation:fadeUp .7s .1s forwards;}
+.crumb a{color:rgba(255,255,255,.42);text-decoration:none;transition:color .3s;}
+.crumb a:hover{color:#fff;} .crumb i{font-size:.5rem;}
+.khero h1{font-size:clamp(2rem,4.6vw,3.7rem);color:#fff;line-height:1.06;margin-bottom:1.1rem;
+  opacity:0;animation:fadeUp .8s .22s forwards;}
+.khero h1 em{font-style:normal;color:#f87171;}
+.khero-p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.75;max-width:430px;
+  margin-bottom:1.9rem;opacity:0;animation:fadeUp .8s .36s forwards;}
+.khero-btns{display:flex;gap:.6rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .5s forwards;}
+.btn-pill{background:var(--red);color:#fff;border:none;border-radius:50px;padding:.8rem 1.7rem;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.btn-pill:hover{background:var(--red-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(175,14,14,.45);}
+.btn-out{background:transparent;border:2px solid rgba(255,255,255,.28);color:#fff;border-radius:50px;
+  padding:.78rem 1.7rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .3s;display:inline-block;}
+.btn-out:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.08);}
+.khero-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.9rem;opacity:0;animation:fadeUp .8s .62s forwards;}
+.kchip{padding:.3rem .8rem;border-radius:50px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);font-size:.68rem;color:rgba(255,255,255,.7);
+  font-weight:500;display:flex;align-items:center;gap:.32rem;}
+
+/* ── 3D CARD STAGE ── */
+.kstage{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.6rem;
+  perspective:1300px;opacity:0;animation:fadeLeft .9s .5s forwards;}
+.kcard-shell{position:relative;width:min(360px,88vw);aspect-ratio:1.586/1;
+  transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1);
+  animation:cardDrop 1.5s .55s cubic-bezier(.4,.05,.35,1) both;}
+.kcard-shell.settled{animation:cardFloat 7s ease-in-out infinite;}
+.kcard-shell.flip{transform:rotateY(180deg)!important;animation:none!important;}
+.kface{position:absolute;inset:0;border-radius:19px;backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 34px 74px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09);
+  padding:1.5rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;
+  transition:background .55s;}
+.kface.back{transform:rotateY(180deg);padding:0;}
+/* colour themes */
+.kface.red{background:linear-gradient(135deg,#d41212 0%,#af0e0e 46%,#5e0707 100%);}
+.kface.blue{background:linear-gradient(135deg,#0e4ba6 0%,#033579 46%,#01152f 100%);}
+.kface.dark{background:linear-gradient(135deg,#2b3040 0%,#14171f 46%,#05070c 100%);}
+.kface.gold{background:linear-gradient(135deg,#e0a83c 0%,#b07d17 46%,#5c3f06 100%);}
+.kface::after{content:'';position:absolute;top:0;bottom:0;width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  animation:shine 5.5s ease-in-out infinite;pointer-events:none;}
+.kf-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.kf-brand{font-family:'Archivo Black',sans-serif;font-size:1.18rem;color:#fff;letter-spacing:-.02em;}
+.kf-type{font-size:.52rem;color:rgba(255,255,255,.55);letter-spacing:.16em;text-transform:uppercase;
+  margin-top:.2rem;}
+.kf-chip{width:42px;height:32px;border-radius:6px;
+  background:linear-gradient(135deg,#f7d774,#d9a520 42%,#a9760c);position:relative;overflow:hidden;}
+.kf-chip::before,.kf-chip::after{content:'';position:absolute;background:rgba(0,0,0,.22);}
+.kf-chip::before{left:0;right:0;top:33%;height:1px;}
+.kf-chip::after{left:0;right:0;top:66%;height:1px;}
+.kf-wifi{font-size:.95rem;color:rgba(255,255,255,.6);transform:rotate(90deg);}
+.kf-num{font-family:'DM Sans',sans-serif;font-size:clamp(.88rem,2.3vw,1.15rem);color:#fff;
+  letter-spacing:.16em;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.35);}
+.kf-bot{display:flex;justify-content:space-between;align-items:flex-end;}
+.kf-lbl{font-size:.44rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.13em;}
+.kf-val{font-size:.72rem;color:#fff;font-weight:700;letter-spacing:.05em;margin-top:.12rem;}
+.kf-net{font-family:'Archivo Black',sans-serif;font-style:italic;font-size:1rem;color:#fff;
+  letter-spacing:-.02em;}
+/* back face */
+.kb-strip{height:20%;background:#0b0d12;margin-top:9%;}
+.kb-sig{margin:7% 6% 0;background:#e8e8e8;height:15%;border-radius:3px;display:flex;
+  align-items:center;justify-content:flex-end;padding-right:.6rem;}
+.kb-cvv{font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;color:#111;letter-spacing:.1em;}
+.kb-txt{margin:5% 6% 0;font-size:.44rem;color:rgba(255,255,255,.4);line-height:1.5;}
+.kb-foot{margin:auto 6% 6%;display:flex;justify-content:space-between;align-items:flex-end;}
+.kb-brand{font-family:'Archivo Black',sans-serif;font-size:.75rem;color:rgba(255,255,255,.75);}
+/* controls */
+.kctrl{display:flex;flex-direction:column;gap:.9rem;align-items:center;width:min(360px,88vw);}
+.kswatch{display:flex;gap:.55rem;}
+.ksw{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.2);cursor:pointer;
+  transition:all .3s;position:relative;}
+.ksw:hover{transform:scale(1.12);}
+.ksw.on{border-color:#fff;transform:scale(1.16);}
+.ksw.on::after{content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.32);}
+.ksw.red{background:linear-gradient(135deg,#d41212,#5e0707);}
+.ksw.blue{background:linear-gradient(135deg,#0e4ba6,#01152f);}
+.ksw.dark{background:linear-gradient(135deg,#2b3040,#05070c);}
+.ksw.gold{background:linear-gradient(135deg,#e0a83c,#5c3f06);}
+.kflip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:50px;
+  padding:.48rem 1.15rem;color:rgba(255,255,255,.8);font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;
+  align-items:center;gap:.42rem;}
+.kflip:hover{background:rgba(255,255,255,.18);color:#fff;}
+/* currency + type toggles */
+.ktoggles{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;}
+.ktog{display:flex;gap:.25rem;background:rgba(255,255,255,.07);border-radius:11px;padding:.25rem;}
+.ktog button{padding:.42rem .85rem;border:none;background:transparent;border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5);
+  cursor:pointer;transition:all .3s;}
+.ktog button.on{background:var(--red);color:#fff;}
+.kcta{width:100%;padding:.85rem;background:var(--red);border:none;border-radius:14px;color:#fff;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .3s;}
+.kcta:hover{background:var(--red-l);box-shadow:0 8px 26px rgba(175,14,14,.5);}
+.kcta.load{background:#0549a8;pointer-events:none;}
+.kcta.ok{background:#059669;animation:glowPulse 1.4s ease-out;}
+.kfee{font-size:.66rem;color:rgba(255,255,255,.45);text-align:center;}
+.kfee b{color:#4ade80;}
+/* float chips */
+.kchip-f{position:absolute;background:#fff;border-radius:13px;padding:.55rem .8rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+  z-index:6;opacity:0;animation:chipIn .6s forwards;}
+.kcf-1{top:2%;left:-8%;animation-delay:1.5s;}
+.kcf-2{top:34%;right:-9%;animation-delay:1.7s;background:linear-gradient(135deg,#059669,#0d9488);}
+.kchip-f b{display:block;font-size:.66rem;font-weight:700;color:var(--text);}
+.kchip-f small{display:block;font-size:.48rem;color:var(--muted);}
+.kcf-2 b{color:#fff;} .kcf-2 small{color:rgba(255,255,255,.66);}
+
+/* ── STATS ── */
+.kstats{background:#fdf9f4;border-bottom:1px solid rgba(3,53,121,.08);padding:2.6rem 4%;}
+.kstats-in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.kstat{background:#fff;border:1px solid rgba(3,53,121,.09);border-radius:18px;padding:1.5rem 1.2rem;
+  text-align:center;transition:all .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;}
+.kstat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--blue));transform:scaleX(0);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);transform-origin:left;}
+.kstat:hover{transform:translateY(-5px);box-shadow:0 14px 38px rgba(3,53,121,.11);}
+.kstat:hover::after{transform:scaleX(1);}
+.kstat i{font-size:1.4rem;color:var(--red);margin-bottom:.65rem;display:block;}
+.kstat b{font-family:'Archivo Black',sans-serif;font-size:1.9rem;color:var(--blue);display:block;line-height:1;}
+.kstat span{margin-top:.3rem;display:block;}
+
+/* ── CARD TYPES ── */
+.ktypes{background:#fff;padding:90px 4%;}
+.kt-in{max-width:1300px;margin:0 auto;}
+.k-head{text-align:center;margin-bottom:2.8rem;}
+.k-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--blue);margin-bottom:.8rem;}
+.k-head p{font-size:.96rem;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto;}
+.kt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.ktc{border-radius:22px;padding:1.9rem 1.7rem;transition:all .4s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;border:1.5px solid rgba(3,53,121,.09);background:#f4f7fc;}
+.ktc:hover{transform:translateY(-8px);box-shadow:0 22px 52px rgba(3,53,121,.15);background:#fff;}
+.ktc.feat{background:linear-gradient(160deg,#3d0a0c,#1a0405);border-color:var(--red);}
+.ktc-badge{position:absolute;top:1rem;right:1rem;font-size:.52rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;background:var(--red);color:#fff;border-radius:50px;padding:.16rem .58rem;}
+/* mini card preview */
+.ktc-mini{width:100%;aspect-ratio:1.586/1;border-radius:13px;padding:.9rem 1rem;margin-bottom:1.3rem;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);}
+.ktc-mini.m-red{background:linear-gradient(135deg,#d41212,#af0e0e 46%,#5e0707);}
+.ktc-mini.m-blue{background:linear-gradient(135deg,#0e4ba6,#033579 46%,#01152f);}
+.ktc-mini.m-dark{background:linear-gradient(135deg,#2b3040,#14171f 46%,#05070c);}
+.ktc-mini::after{content:'';position:absolute;top:0;bottom:0;width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  animation:shine 6s ease-in-out infinite;}
+.km-top{display:flex;justify-content:space-between;align-items:center;}
+.km-brand{font-family:'Archivo Black',sans-serif;font-size:.72rem;color:#fff;}
+.km-chip{width:24px;height:18px;border-radius:4px;background:linear-gradient(135deg,#f7d774,#a9760c);}
+.km-num{font-size:.56rem;letter-spacing:.14em;color:rgba(255,255,255,.7);}
+.km-bot{display:flex;justify-content:space-between;align-items:flex-end;}
+.km-val{font-size:.48rem;color:rgba(255,255,255,.78);font-weight:600;letter-spacing:.04em;}
+.km-net{font-family:'Archivo Black',sans-serif;font-style:italic;font-size:.62rem;color:#fff;}
+.ktc h3{font-size:1.15rem;color:var(--blue);margin-bottom:.35rem;}
+.ktc.feat h3{color:#fff;}
+.ktc-sub{font-size:.78rem;color:var(--muted);margin-bottom:1.1rem;}
+.ktc.feat .ktc-sub{color:rgba(255,255,255,.5);}
+.ktc-price{font-family:'Archivo Black',sans-serif;font-size:1.55rem;color:var(--text);margin-bottom:.2rem;}
+.ktc.feat .ktc-price{color:#fff;}
+.ktc-price small{font-family:'DM Sans',sans-serif;font-size:.6rem;font-weight:500;color:var(--muted);}
+.ktc.feat .ktc-price small{color:rgba(255,255,255,.42);}
+.ktc-list{list-style:none;margin:1.2rem 0 1.4rem;display:flex;flex-direction:column;gap:.48rem;}
+.ktc-list li{font-size:.79rem;color:var(--muted);display:flex;gap:.55rem;align-items:flex-start;line-height:1.5;}
+.ktc.feat .ktc-list li{color:rgba(255,255,255,.68);}
+.ktc-list i{color:var(--red);font-size:.6rem;margin-top:.26rem;flex-shrink:0;}
+.ktc.feat .ktc-list i{color:#f87171;}
+.ktc-btn{width:100%;padding:.68rem;border-radius:50px;border:1.5px solid rgba(3,53,121,.16);
+  background:transparent;color:var(--blue);font-family:'DM Sans',sans-serif;font-weight:700;
+  font-size:.75rem;cursor:pointer;transition:all .3s;}
+.ktc-btn:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.ktc.feat .ktc-btn{background:var(--red);border-color:var(--red);color:#fff;}
+.ktc.feat .ktc-btn:hover{background:var(--red-l);}
+
+/* ── CONTROL SECTION ── */
+.kctrl-sec{background:linear-gradient(150deg,#2b0708,#3d0a0c 42%,#022047);padding:90px 4%;
+  position:relative;overflow:hidden;}
+.kctrl-sec::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;}
+.kc-in{max-width:1300px;margin:0 auto;position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.kc-txt h2{font-size:clamp(1.7rem,3.2vw,2.5rem);color:#fff;margin-bottom:.9rem;line-height:1.16;}
+.kc-txt > p{font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:1.5rem;}
+.kc-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.8rem;}
+.kc-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;
+  color:rgba(255,255,255,.78);line-height:1.6;}
+.kc-dot{width:20px;height:20px;border-radius:6px;background:rgba(175,14,14,.35);
+  border:1px solid rgba(175,14,14,.55);color:#fca5a5;display:flex;align-items:center;
+  justify-content:center;font-size:.58rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+/* control panel mock */
+.kpanel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;
+  padding:1.6rem;backdrop-filter:blur(14px);box-shadow:0 26px 60px rgba(0,0,0,.42);
+  width:min(370px,100%);margin:0 auto;}
+.kp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.kp-t{font-family:'Archivo Black',sans-serif;font-size:.88rem;color:#fff;}
+.kp-status{font-size:.58rem;color:#4ade80;background:rgba(74,222,128,.14);border-radius:50px;
+  padding:.18rem .58rem;font-weight:700;transition:all .3s;}
+.kp-status.frozen{color:#7dd3fc;background:rgba(125,211,252,.16);}
+.kp-row{display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.06);
+  border-radius:13px;padding:.8rem .9rem;margin-bottom:.5rem;}
+.kp-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;flex-shrink:0;}
+.kp-n{font-size:.78rem;color:#fff;font-weight:700;}
+.kp-d{font-size:.6rem;color:rgba(255,255,255,.42);}
+/* switch */
+.ksw-t{margin-left:auto;width:40px;height:22px;border-radius:50px;background:rgba(255,255,255,.16);
+  cursor:pointer;position:relative;transition:background .3s;flex-shrink:0;}
+.ksw-t::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:transform .3s cubic-bezier(.22,1,.36,1);}
+.ksw-t.on{background:#059669;}
+.ksw-t.on::after{transform:translateX(18px);}
+.kp-limit{background:rgba(255,255,255,.06);border-radius:13px;padding:.9rem;margin-top:.5rem;}
+.kpl-top{display:flex;justify-content:space-between;margin-bottom:.55rem;}
+.kpl-l{font-size:.68rem;color:rgba(255,255,255,.55);}
+.kpl-v{font-family:'Archivo Black',sans-serif;font-size:.78rem;color:#fff;}
+.kpl-track{background:rgba(255,255,255,.12);border-radius:5px;height:6px;overflow:hidden;}
+.kpl-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--red),#f87171);
+  width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1);}
+.kpl-s{font-size:.58rem;color:rgba(255,255,255,.38);margin-top:.42rem;}
+
+/* ── SECURITY ── */
+.ksec{background:#f0f4ff;padding:90px 4%;}
+.ks-in{max-width:1300px;margin:0 auto;}
+.ks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem;}
+.ksc{background:#fff;border:1px solid rgba(3,53,121,.08);border-radius:20px;padding:1.8rem;
+  transition:all .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;}
+.ksc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);
+  transition:transform .4s;transform-origin:left;}
+.ksc.r::after{background:linear-gradient(90deg,var(--red),#f87171);}
+.ksc.b::after{background:linear-gradient(90deg,var(--blue),#4d8de8);}
+.ksc.g::after{background:linear-gradient(90deg,#059669,#4ade80);}
+.ksc.o::after{background:linear-gradient(90deg,#d97706,#fbbf24);}
+.ksc.p::after{background:linear-gradient(90deg,#7c3aed,#a78bfa);}
+.ksc.t::after{background:linear-gradient(90deg,#0891b2,#22d3ee);}
+.ksc:hover{transform:translateY(-6px);box-shadow:0 16px 42px rgba(3,53,121,.11);}
+.ksc:hover::after{transform:scaleX(1);}
+.ksc:hover .ksc-ic{transform:scale(1.1) rotate(-6deg);}
+.ksc-ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;margin-bottom:1rem;transition:transform .4s;}
+.ksc h4{font-size:1rem;color:var(--blue);margin-bottom:.45rem;}
+.ksc p{font-size:.85rem;color:var(--muted);line-height:1.68;}
+
+/* ── LIMITS TABLE ── */
+.klim{background:#fff;padding:90px 4%;}
+.kl-in{max-width:1000px;margin:0 auto;}
+.ktable{background:#fff;border-radius:22px;overflow:hidden;border:1px solid rgba(3,53,121,.09);
+  box-shadow:0 6px 28px rgba(3,53,121,.07);}
+.kth{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;background:#f4f7fc;
+  border-bottom:1px solid rgba(3,53,121,.09);}
+.ktc-cell{padding:1rem 1.2rem;font-size:.8rem;font-weight:700;color:var(--muted);}
+.ktr{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border-bottom:1px solid rgba(3,53,121,.07);
+  transition:background .25s;}
+.ktr:last-child{border-bottom:none;}
+.ktr:hover{background:#f9faff;}
+.ktr .ktc-cell{font-weight:400;font-size:.86rem;color:var(--text);display:flex;align-items:center;}
+.ktr .ktc-cell:first-child{font-weight:600;}
+.kfree{color:#059669;font-weight:700;}
+
+/* ── FAQ ── */
+.faq{background:#fdf9f4;padding:90px 4%;}
+.faq-in{max-width:860px;margin:0 auto;}
+.faq-head{text-align:center;margin-bottom:2.4rem;}
+.faq-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--blue);margin-bottom:.8rem;}
+.faq-head p{font-size:.95rem;color:var(--muted);}
+.fq{background:#fff;border:1px solid rgba(3,53,121,.1);border-radius:14px;margin-bottom:.6rem;
+  overflow:hidden;transition:border-color .3s,box-shadow .3s;}
+.fq.open{border-color:rgba(175,14,14,.35);box-shadow:0 8px 26px rgba(175,14,14,.08);}
+.fq-q{padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  cursor:pointer;font-size:.92rem;font-weight:700;color:var(--text);transition:color .3s;}
+.fq.open .fq-q{color:var(--red);}
+.fq-ic{width:28px;height:28px;border-radius:50%;background:rgba(3,53,121,.07);display:flex;
+  align-items:center;justify-content:center;font-size:.66rem;color:var(--blue);flex-shrink:0;transition:all .35s;}
+.fq.open .fq-ic{background:var(--red);color:#fff;transform:rotate(135deg);}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1),padding .35s;
+  padding:0 1.3rem;}
+.fq.open .fq-a{max-height:240px;padding:0 1.3rem 1.2rem;}
+.fq-a p{font-size:.86rem;color:var(--muted);line-height:1.75;}
+
+/* ── CTA ── */
+.kcta-sec{background:linear-gradient(135deg,#3d0a0c,#2b0708 42%,#022047);padding:5.5rem 4%;
+  text-align:center;position:relative;overflow:hidden;}
+.kcta-in{position:relative;z-index:2;max-width:620px;margin:0 auto;}
+.kcta-sec h2{font-size:clamp(1.9rem,3.8vw,3rem);color:#fff;margin-bottom:.9rem;}
+.kcta-sec p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.72;margin-bottom:2rem;}
+.kcta-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1050px){
+  .nav-links,.nav-cta-group{display:none;}
+  .burger{display:flex;} .mega{display:none;}
+  .khero-in{grid-template-columns:1fr;gap:3rem;}
+  .kc-in{grid-template-columns:1fr;gap:2.6rem;}
+  .kstats-in{grid-template-columns:1fr 1fr;}
+  .kt-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}
+  .ks-grid{grid-template-columns:1fr 1fr;}
+  .f-main{grid-template-columns:1fr 1fr 1fr;} .f-cta{grid-column:span 3;} .f-blurb{max-width:none;}
+  .kcf-1,.kcf-2{display:none;}
+}
+@media(max-width:640px){
+  nav{padding:0 5%;height:68px;} .logo img{height:38px;}
+  .mob{top:68px;} .mega{top:68px;}
+  .khero{padding:calc(68px + 3rem) 5% 3.5rem;}
+  .ktypes,.kctrl-sec,.ksec,.klim,.faq{padding:60px 5%;}
+  .kcta-sec{padding:4rem 5%;} .kstats{padding:2rem 5%;}
+  .kstats-in{grid-template-columns:1fr 1fr;gap:.7rem;}
+  .kstat{padding:1.1rem .8rem;} .kstat b{font-size:1.5rem;}
+  .ks-grid{grid-template-columns:1fr;}
+  .kth,.ktr{grid-template-columns:1.4fr 1fr 1fr;}
+  .kth .ktc-cell:nth-child(4),.ktr .ktc-cell:nth-child(4){display:none;}
+  .ktc-cell{padding:.85rem .9rem;font-size:.78rem;}
+  .f-main{grid-template-columns:1fr 1fr;} .f-cta{grid-column:span 2;}
+  .f-bot{flex-direction:column;text-align:center;gap:.7rem;}
+  .f-bot-links{flex-wrap:wrap;justify-content:center;}
+}
+/* fail-safe */
+@media (prefers-reduced-motion: reduce){
+  .crumb,.khero h1,.khero-p,.khero-btns,.khero-chips,.kstage,.kchip-f{
+    opacity:1!important;animation:none!important;transform:none!important;}
+}
+.hero-ready .crumb,.hero-ready .khero h1,.hero-ready .khero-p,
+.hero-ready .khero-btns,.hero-ready .khero-chips,.hero-ready .kstage{opacity:1;}
+
+
+/* ══ STAT NUMBER SIZING FIX ══
+   Archivo Black has no ₦ glyph, so browsers substitute another font for it —
+   which renders at different metrics to the digits beside it. Forcing a
+   matching heavy fallback and making the inner <span> inherit everything
+   keeps symbol and number identical in size, weight and baseline. */
+.tstat b, .ustat b, .cstat b, .estat b, .astat b, .kstat b,
+.rstat b, .gstat b, .sstat b, .mstat b, .bstat b, .stat-num,
+.hu-num, .curc-rate, .bunc-p, .spc-p, .pkc-p, .ktc-price,
+.tier-amt, .bp-bv, .rw-ev, .cb-ov, .sav-hero-v, .lcd-v{
+  font-family:'Archivo Black','Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight:400;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  font-synthesis:none;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:0;
+}
+/* the counter span must match its parent exactly */
+[data-count]{
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  font-style:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  color:inherit;
+  font-variant-numeric:inherit;
+  font-feature-settings:inherit;
+  display:inline;
+}
+/* left-aligned stat blocks shouldn't be centred by the flex above */
+.hu-num,.curc-rate,.bp-bv,.rw-ev,.sav-hero-v,.lcd-v{justify-content:flex-start;}
+.cb-ov{justify-content:center;}
+
+/* ══ FOOTER: 5-COLUMN LAYOUT + ADDRESS BLOCK ══
+   Paste this near the END of your <style> block (after the existing
+   footer rules) on every page, so it overrides the old 4-column grid. */
+
+/* the footer now carries an extra column, so widen the CTA and
+   let the four link columns share the rest evenly */
+.f-main{grid-template-columns:1.5fr 1fr 1fr 1fr 1.15fr;gap:2rem;}
+
+/* ── address column ── */
+.f-addr address{font-style:normal;display:flex;flex-direction:column;gap:1rem;}
+.fa-row{display:flex;gap:.65rem;align-items:flex-start;font-size:.8rem;
+  color:rgba(255,255,255,.55);line-height:1.65;}
+.fa-row i{color:var(--red);font-size:.78rem;width:14px;margin-top:.28rem;flex-shrink:0;}
+.fa-row b{display:block;color:#fff;font-size:.76rem;font-weight:700;margin-bottom:.15rem;}
+.fa-row a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .3s;}
+.fa-row a:hover{color:#fff;}
+.fa-note{color:#4ade80;font-size:.72rem;font-weight:600;}
+.f-offices{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);
+  font-size:.75rem;color:rgba(255,255,255,.4);}
+.f-offices b{color:rgba(255,255,255,.75);font-weight:600;}
+
+/* ── responsive ── */
+@media(max-width:1250px){
+  .f-main{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+  .f-addr{grid-column:2 / -1;}
+  .f-addr address{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .f-offices{grid-column:1/-1;}
+}
+@media(max-width:1050px){
+  .f-main{grid-template-columns:1fr 1fr 1fr;}
+  .f-cta{grid-column:span 3;}
+  .f-addr{grid-column:span 3;}
+  .f-addr address{grid-template-columns:repeat(3,1fr);}
+  .f-blurb{max-width:none;}
+}
+@media(max-width:640px){
+  .f-main{grid-template-columns:1fr 1fr;}
+  .f-cta{grid-column:span 2;}
+  .f-addr{grid-column:span 2;}
+  .f-addr address{grid-template-columns:1fr;gap:.9rem;}
+  .f-bot{flex-direction:column;text-align:center;gap:.7rem;}
+  .f-bot-links{flex-wrap:wrap;justify-content:center;}
+}
+/* ══ NAV DOWNLOAD BUTTON ══
+   Paste with your other nav rules. */
+.nav-download{display:inline-flex;align-items:center;gap:.42rem;
+  background:transparent;border:1.5px solid rgba(3,53,121,.22);border-radius:50px;
+  padding:.5rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;
+  color:var(--blue);text-decoration:none;transition:all .3s;white-space:nowrap;}
+.nav-download i{font-size:.72rem;transition:transform .3s;}
+.nav-download:hover{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 6px 18px rgba(3,53,121,.28);}
+.nav-download:hover i{transform:translateY(2px);}
+
+/* mobile action row: let the download button span both columns */
+.mob-actions a[href="./download.html"]{display:flex;align-items:center;
+  justify-content:center;gap:.45rem;}
+
+/* keep the bar from crowding on mid-size screens */
+@media(max-width:1240px){
+  .nav-download{padding:.46rem .8rem;font-size:.73rem;}
+  .nav-download span{display:none;}
+}
+.nav-links > li.has-badge{position:relative;}
+.nav-badge{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;background:linear-gradient(135deg,var(--red-l),var(--red-d));color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;line-height:1;padding:.24rem .52rem;border-radius:50px;
+  box-shadow:0 3px 10px rgba(175,14,14,.38);pointer-events:none;z-index:3;
+  animation:badgeIn .5s .8s cubic-bezier(.34,1.56,.64,1) both;}
+.nav-badge::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:3.5px solid transparent;border-top-color:var(--red-d);}
+@keyframes badgeIn{
+  from{opacity:0;transform:translateX(-50%) translateY(5px) scale(.82);}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}}
+.nav-links > li.has-badge:hover .nav-badge{box-shadow:0 4px 14px rgba(175,14,14,.55);}
+@media(max-width:1300px){.nav-badge{font-size:.46rem;padding:.2rem .44rem;letter-spacing:.03em;}}
+@media(max-width:1050px){.nav-badge{display:none;}}
+.mob-head .mh-label{display:flex;flex-direction:column;align-items:flex-start;gap:.34rem;}
+.mob-head .m-badge{display:inline-block;background:var(--red);color:#fff;font-size:.5rem;
+  font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1;
+  padding:.22rem .5rem;border-radius:50px;align-self:flex-start;}
+/* ── red Log In button ── */
+.nav-login-red{background:var(--red);color:#fff;border-radius:50px;padding:.55rem 1.4rem;
+  font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;text-decoration:none;
+  transition:all .3s;white-space:nowrap;display:inline-block;}
+.nav-login-red:hover{background:var(--red-l);transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(175,14,14,.42);}
+
+/* ── Company dropdown has only 4 items: narrower panel, 2 columns ── */
+#mega-company .mega-inner{max-width:760px;}
+#mega-company .mega-grid{grid-template-columns:repeat(2,1fr);}
+
+/* ── 7 top-level items now: tighten spacing so the bar doesn't wrap ── */
+.nav-links{gap:.15rem;}
+.nav-links > li > a{font-size:.82rem;padding:.55rem .68rem;}
+
+@media(max-width:1400px){
+  .nav-links > li > a{font-size:.78rem;padding:.5rem .55rem;}
+  .nav-download{padding:.46rem .78rem;font-size:.73rem;}
+  .nav-login-red{padding:.5rem 1.1rem;font-size:.76rem;}
+}
+
+/* IMPORTANT: the bar runs out of room around 1200px, but the original
+   burger breakpoint was 1050px — that gap made the nav overflow.
+   Switch to the mobile menu earlier. */
+@media(max-width:1200px){
+  .nav-links,.nav-cta-group{display:none;}
+  .burger{display:flex;}
+  .mega{display:none;}
+  .nav-badge{display:none;}
+}
+</style>
+<title>Virtual Dollar Card Nigeria — Netflix &amp; Amazon | ComePay</title>
+<meta name="description" content="Get a virtual dollar card in 30 seconds that works on Netflix, Spotify, Amazon and AWS. Naira cards too, physical delivery in 48 hours. Freeze anytime.">
+<meta name="keywords" content="virtual dollar card nigeria, dollar card for netflix, virtual card nigeria, naira debit card, atm card nigeria, usd card nigeria">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="ComePay Technologies Ltd">
+<link rel="canonical" href="https://www.comepayapp.com/cards">
+<meta name="theme-color" content="#033579">
+<meta name="geo.region" content="NG">
+<meta name="geo.placename" content="Lagos, Nigeria">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ComePay">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Virtual Dollar Card Nigeria — Netflix &amp; Amazon | ComePay">
+<meta property="og:description" content="Get a virtual dollar card in 30 seconds that works on Netflix, Spotify, Amazon and AWS. Naira cards too, physical delivery in 48 hours. Freeze anytime.">
+<meta property="og:url" content="https://www.comepayapp.com/cards">
+<meta property="og:image" content="https://www.comepayapp.com/img/og-cards.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@comepayng">
+<meta name="twitter:title" content="Virtual Dollar Card Nigeria — Netflix &amp; Amazon | ComePay">
+<meta name="twitter:description" content="Get a virtual dollar card in 30 seconds that works on Netflix, Spotify, Amazon and AWS. Naira cards too, physical delivery in 48 hours. Freeze anytime.">
+<meta name="twitter:image" content="https://www.comepayapp.com/img/og-cards.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.comepayapp.com"}, {"@type": "ListItem", "position": 2, "name": "Virtual Dollar Card Nigeria", "item": "https://www.comepayapp.com/cards"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast do I get my card?", "acceptedAnswer": {"@type": "Answer", "text": "Virtual cards are created in about 30 seconds — you can start using the details immediately. Physical cards are printed and dispatched the same day, arriving within 48 hours in Lagos, Abuja and Port Harcourt, and 3–5 working days elsewhere in Nigeria."}}, {"@type": "Question", "name": "Does the dollar card work on Netflix and Spotify?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ComePay dollar card is a full Visa card accepted on Netflix, Spotify, Apple, Google, Adobe, AWS, Steam, Amazon and any other international merchant that takes Visa — over 200 countries in total."}}, {"@type": "Question", "name": "Can I have more than one card?", "acceptedAnswer": {"@type": "Answer", "text": "You can create up to 5 virtual cards plus one physical card on a personal account. Many people keep a separate virtual card for subscriptions so they can delete it instantly if a merchant starts overcharging."}}, {"@type": "Question", "name": "What happens if my card is stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Open the app and tap Freeze — all transactions stop immediately, no phone call needed. Order a replacement from the same screen for ₦1,500. Any fraudulent charge made before you froze it is refunded while we investigate."}}, {"@type": "Question", "name": "How do I fund my dollar card?", "acceptedAnswer": {"@type": "Answer", "text": "Fund it directly from your naira wallet at live interbank exchange rates, or from your USD wallet if you already hold dollars. Conversion happens instantly with no markup, and you see the exact rate before confirming."}}]}</script>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="./index.html" class="logo"><img src="./img/logo.png" alt="ComePay"></a>
+
+  <ul class="nav-links">
+    <li><a href="./index.html">Home</a></li>
+    <li data-menu="company"><a href="#">Company <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="personal"><a href="#">For Individuals <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="business"><a href="#">For Businesses <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li data-menu="multi" class="has-badge"><span class="nav-badge">Send money abroad</span><a href="./multicurrency.html">Multi Currency <i class="fa-solid fa-chevron-down caret"></i></a></li>
+    <li><a href="./become-an-agent.html">Become an Agent</a></li>
+    <li><a href="./contact-us.html">Contact Us</a></li>
+  </ul>
+
+  <div class="nav-cta-group">
+    <a href="./download.html" class="nav-download"><i class="fa-solid fa-download"></i> Download App</a>
+    <a href="#" class="nav-login-red">Log In</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ─── MEGA: COMPANY ─── -->
+<div class="mega" id="mega-company">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>About<br>ComePay</h4>
+        <p>Who we are, what we're building, and where we're going next.</p>
+      </div>
+      <a href="./about.html">Our Story <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./about.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-circle-info"></i></span><span class="mi-txt"><b>About Us</b><span>Our story &amp; mission</span></span></a>
+      <a class="mega-item" href="https://blog.comepayapp.com/"><span class="mi-ic mi-green"><i class="fa-solid fa-newspaper"></i></span><span class="mi-txt"><b>Blog</b><span>Money tips &amp; guides</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-red"><i class="fa-solid fa-bullhorn"></i></span><span class="mi-txt"><b>Press Release</b><span>News &amp; announcements</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-gold"><i class="fa-solid fa-briefcase"></i></span><span class="mi-txt"><b>Career</b><span>Join the team</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: PERSONAL ─── -->
+<div class="mega" id="mega-personal">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Personal<br>Banking</h4>
+        <p>Everything you need to move, spend and grow your money — in one app.</p>
+      </div>
+      <a href="#">Open Account <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./transfer.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span class="mi-txt"><b>Transfer</b><span>Send to any bank instantly</span></span></a>
+      <a class="mega-item" href="./utility-bills.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-bolt"></i></span><span class="mi-txt"><b>Utility Bills</b><span>Electricity &amp; water</span></span></a>
+      <a class="mega-item" href="./cable-tv.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-tv"></i></span><span class="mi-txt"><b>Cable TV</b><span>DStv, GOtv &amp; more</span></span></a>
+      <a class="mega-item" href="./betting.html"><span class="mi-ic mi-green"><i class="fa-solid fa-dice"></i></span><span class="mi-txt"><b>Betting</b><span>Fund all betting wallets</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-red"><i class="fa-solid fa-phone"></i></span><span class="mi-txt"><b>Airtime</b><span>Top up any network</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-wifi"></i></span><span class="mi-txt"><b>Data</b><span>Cheap data bundles</span></span></a>
+      <a class="mega-item" href="./cards.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Cards</b><span>Virtual &amp; physical cards</span></span></a>
+      <a class="mega-item" href="./refer-earn.html"><span class="mi-ic mi-red"><i class="fa-solid fa-gift"></i></span><span class="mi-txt"><b>Refer &amp; Earn</b><span>Invite friends, get paid</span></span></a>
+      <a class="mega-item" href="./education.html"><span class="mi-ic mi-green"><i class="fa-solid fa-graduation-cap"></i></span><span class="mi-txt"><b>Education</b><span>WAEC, JAMB, school fees</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: BUSINESS ─── -->
+<div class="mega" id="mega-business">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Business<br>Banking</h4>
+        <p>Collect payments, pay staff and grow your operations with ComePay Business.</p>
+      </div>
+      <a href="#">Explore Business <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./pos-terminal.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-store"></i></span><span class="mi-txt"><b>POS</b><span>Accept card payments</span></span></a>
+      <a class="mega-item" href="./payroll.html"><span class="mi-ic mi-green"><i class="fa-solid fa-users"></i></span><span class="mi-txt"><b>Payroll</b><span>Pay your whole team</span></span></a>
+      <a class="mega-item" href="./e-shop.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-bag-shopping"></i></span><span class="mi-txt"><b>E-Shop</b><span>Sell online in minutes</span></span></a>
+      <a class="mega-item" href="#"><span class="mi-ic mi-teal"><i class="fa-solid fa-link"></i></span><span class="mi-txt"><b>Payment Links</b><span>Get paid with a link</span></span></a>
+      <a class="mega-item" href="./invoice.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-file-invoice"></i></span><span class="mi-txt"><b>Invoice</b><span>Bill clients &amp; track it</span></span></a>
+      <a class="mega-item" href="./utility-bills.html"><span class="mi-ic mi-gold"><i class="fa-solid fa-bolt"></i></span><span class="mi-txt"><b>Utility Bills</b><span>Electricity &amp; water</span></span></a>
+      <a class="mega-item" href="./cable-tv.html"><span class="mi-ic mi-purple"><i class="fa-solid fa-tv"></i></span><span class="mi-txt"><b>Cable TV</b><span>DStv, GOtv &amp; more</span></span></a>
+      <a class="mega-item" href="./education.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-graduation-cap"></i></span><span class="mi-txt"><b>Education</b><span>WAEC, JAMB, school fees</span></span></a>
+      <a class="mega-item" href="./giftcards.html"><span class="mi-ic mi-red"><i class="fa-solid fa-gift"></i></span><span class="mi-txt"><b>Giftcards</b><span>Buy &amp; redeem giftcards</span></span></a>
+      <a class="mega-item" href="./e-sim.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-sim-card"></i></span><span class="mi-txt"><b>E-SIM</b><span>International airtime</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-red"><i class="fa-solid fa-phone"></i></span><span class="mi-txt"><b>Airtime</b><span>Bulk airtime purchase</span></span></a>
+      <a class="mega-item" href="./airtime-data.html"><span class="mi-ic mi-teal"><i class="fa-solid fa-wifi"></i></span><span class="mi-txt"><b>Data</b><span>Bulk data bundles</span></span></a>
+      <a class="mega-item" href="./cards.html"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Cards</b><span>Expense &amp; team cards</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEGA: MULTI CURRENCY ─── -->
+<div class="mega" id="mega-multi">
+  <div class="mega-inner">
+    <div class="mega-side">
+      <div>
+        <h4>Multi<br>Currency</h4>
+        <p>Hold, send and convert money in 7 global currencies at interbank rates.</p>
+      </div>
+      <a href="#">Open FX Wallet <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></a>
+    </div>
+    <div class="mega-grid">
+      <a class="mega-item" href="./multicurrency.html#usd-wallet"><span class="mi-ic mi-blue"><i class="fa-solid fa-dollar-sign"></i></span><span class="mi-txt"><b>USD Wallet</b><span>US Dollar account</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#gbp-wallet"><span class="mi-ic mi-purple"><i class="fa-solid fa-sterling-sign"></i></span><span class="mi-txt"><b>GBP Wallet</b><span>British Pound account</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#eur-wallet"><span class="mi-ic mi-green"><i class="fa-solid fa-euro-sign"></i></span><span class="mi-txt"><b>EUR Wallet</b><span>Euro account with IBAN</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#converter"><span class="mi-ic mi-red"><i class="fa-solid fa-arrows-rotate"></i></span><span class="mi-txt"><b>Currency Converter</b><span>Live interbank rates</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#transfers"><span class="mi-ic mi-gold"><i class="fa-solid fa-paper-plane"></i></span><span class="mi-txt"><b>Intl. Transfers</b><span>Send to 180+ countries</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#virtual-accounts"><span class="mi-ic mi-teal"><i class="fa-solid fa-building-columns"></i></span><span class="mi-txt"><b>Virtual Accounts</b><span>Foreign account numbers</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#dollar-card"><span class="mi-ic mi-blue"><i class="fa-solid fa-credit-card"></i></span><span class="mi-txt"><b>Dollar Card</b><span>Shop internationally</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#rate-alerts"><span class="mi-ic mi-red"><i class="fa-solid fa-bell"></i></span><span class="mi-txt"><b>Rate Alerts</b><span>Get notified on rates</span></span></a>
+      <a class="mega-item" href="./multicurrency.html#rate-lock"><span class="mi-ic mi-green"><i class="fa-solid fa-lock"></i></span><span class="mi-txt"><b>Rate Lock</b><span>Freeze rates for 5mins</span></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MOBILE MENU ─── -->
+<div class="mob" id="mob">
+  <a href="./index.html">Home</a>
+  <div class="mob-group">
+    <div class="mob-head">Company <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./about.html"><i class="fa-solid fa-circle-info"></i>About Us</a>
+      <a href="https://blog.comepayapp.com/"><i class="fa-solid fa-newspaper"></i>Blog</a>
+      <a href="#"><i class="fa-solid fa-bullhorn"></i>Press Release</a>
+      <a href="#"><i class="fa-solid fa-briefcase"></i>Career</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head">For Individuals <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./transfer.html"><i class="fa-solid fa-arrow-right-arrow-left"></i>Transfer</a>
+      <a href="./utility-bills.html"><i class="fa-solid fa-bolt"></i>Utility Bills</a>
+      <a href="./cable-tv.html"><i class="fa-solid fa-tv"></i>Cable TV</a>
+      <a href="./betting.html"><i class="fa-solid fa-dice"></i>Betting</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-phone"></i>Airtime</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-wifi"></i>Data</a>
+      <a href="./cards.html"><i class="fa-solid fa-credit-card"></i>Cards</a>
+      <a href="./refer-earn.html"><i class="fa-solid fa-gift"></i>Refer &amp; Earn</a>
+      <a href="./education.html"><i class="fa-solid fa-graduation-cap"></i>Education</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head">For Businesses <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./pos-terminal.html"><i class="fa-solid fa-store"></i>POS</a>
+      <a href="./payroll.html"><i class="fa-solid fa-users"></i>Payroll</a>
+      <a href="./e-shop.html"><i class="fa-solid fa-bag-shopping"></i>E-Shop</a>
+      <a href="#"><i class="fa-solid fa-link"></i>Payment Links</a>
+      <a href="./invoice.html"><i class="fa-solid fa-file-invoice"></i>Invoice</a>
+      <a href="./utility-bills.html"><i class="fa-solid fa-bolt"></i>Utility Bills</a>
+      <a href="./cable-tv.html"><i class="fa-solid fa-tv"></i>Cable TV</a>
+      <a href="./education.html"><i class="fa-solid fa-graduation-cap"></i>Education</a>
+      <a href="./giftcards.html"><i class="fa-solid fa-gift"></i>Giftcards</a>
+      <a href="./e-sim.html"><i class="fa-solid fa-sim-card"></i>E-SIM</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-phone"></i>Airtime</a>
+      <a href="./airtime-data.html"><i class="fa-solid fa-wifi"></i>Data</a>
+      <a href="./cards.html"><i class="fa-solid fa-credit-card"></i>Cards</a>
+    </div>
+  </div>
+  <div class="mob-group">
+    <div class="mob-head"><span class="mh-label"><span class="m-badge">Send money abroad</span>Multi Currency</span> <i class="fa-solid fa-chevron-down"></i></div>
+    <div class="mob-sub">
+      <a href="./multicurrency.html#usd-wallet"><i class="fa-solid fa-dollar-sign"></i>USD Wallet</a>
+      <a href="./multicurrency.html#gbp-wallet"><i class="fa-solid fa-sterling-sign"></i>GBP Wallet</a>
+      <a href="./multicurrency.html#eur-wallet"><i class="fa-solid fa-euro-sign"></i>EUR Wallet</a>
+      <a href="./multicurrency.html#converter"><i class="fa-solid fa-arrows-rotate"></i>Converter</a>
+      <a href="./multicurrency.html#transfers"><i class="fa-solid fa-paper-plane"></i>Intl. Transfers</a>
+      <a href="./multicurrency.html#virtual-accounts"><i class="fa-solid fa-building-columns"></i>Virtual Accounts</a>
+      <a href="./multicurrency.html#dollar-card"><i class="fa-solid fa-credit-card"></i>Dollar Card</a>
+      <a href="./multicurrency.html#rate-alerts"><i class="fa-solid fa-bell"></i>Rate Alerts</a>
+      <a href="./multicurrency.html#rate-lock"><i class="fa-solid fa-lock"></i>Rate Lock</a>
+    </div>
+  </div>
+  <a href="./become-an-agent.html">Become an Agent</a>
+  <a href="./contact-us.html">Contact Us</a>
+  <div class="mob-actions">
+    <a href="./download.html" style="background:var(--blue);color:#fff;grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:.45rem"><i class="fa-solid fa-download"></i> Download the App</a>
+    <a href="#" style="background:var(--red);color:#fff;grid-column:span 2">Log In</a>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="khero">
+  <div class="orb orb-red" style="width:480px;height:480px;top:-150px;left:-70px;"></div>
+  <div class="orb orb-blue" style="width:420px;height:420px;bottom:-140px;right:-90px;"></div>
+  <div class="orb orb-gold" style="width:230px;height:230px;top:42%;left:44%;"></div>
+  <div class="khero-in">
+    <div>
+      <div class="crumb"><a href="./index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="#">Personal</a><i class="fa-solid fa-chevron-right"></i><span style="color:#fff">Cards</span></div>
+      <h1 class="display">A card that<br>works <em>everywhere</em>.<br>Yours in minutes.</h1>
+      <p class="khero-p">Naira and dollar cards, virtual or physical. Shop online globally, withdraw at any ATM, and freeze it instantly the moment something feels wrong.</p>
+      <div class="khero-btns">
+        <a href="#" class="btn-pill">Get Your Card</a>
+        <a href="#types" class="btn-out">Compare Cards</a>
+      </div>
+      <div class="khero-chips">
+        <div class="kchip"><i class="fa-solid fa-bolt"></i> Virtual card instantly</div>
+        <div class="kchip"><i class="fa-solid fa-globe"></i> Works worldwide</div>
+        <div class="kchip"><i class="fa-solid fa-snowflake"></i> Freeze anytime</div>
+        <div class="kchip"><i class="fa-solid fa-shield-halved"></i> 256-bit encrypted</div>
+      </div>
+    </div>
+
+    <!-- 3D CARD STAGE -->
+    <div class="kstage">
+      <div class="kcard-shell" id="crdShell">
+        <div class="kface red" id="crdFront">
+          <div class="kf-top">
+            <div>
+              <div class="kf-brand">Come<span style="opacity:.72">Pay</span></div>
+              <div class="kf-type" id="crdType">Naira · Virtual</div>
+            </div>
+            <div class="kf-wifi"><i class="fa-solid fa-wifi"></i></div>
+          </div>
+          <div class="kf-chip"></div>
+          <div class="kf-num" id="crdNum">5399 &nbsp;4821 &nbsp;7736 &nbsp;0192</div>
+          <div class="kf-bot">
+            <div>
+              <div class="kf-lbl">Card Holder</div>
+              <div class="kf-val">JOHN ADEYEMI</div>
+            </div>
+            <div>
+              <div class="kf-lbl">Expires</div>
+              <div class="kf-val">09/29</div>
+            </div>
+            <div class="kf-net" id="crdNet">VISA</div>
+          </div>
+        </div>
+
+        <div class="kface back red" id="crdBack">
+          <div class="kb-strip"></div>
+          <div class="kb-sig"><span class="kb-cvv">318</span></div>
+          <div class="kb-txt">This card is issued by ComePay Technologies Ltd. Use is subject to the cardholder agreement. If found, please return to any ComePay branch.</div>
+          <div class="kb-foot">
+            <div class="kb-brand">Come<span style="opacity:.6">Pay</span></div>
+            <div class="kf-net" style="font-size:.8rem">VISA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kctrl">
+        <div class="kswatch" id="crdSwatch">
+          <button class="ksw red on" data-c="red" aria-label="Red"></button>
+          <button class="ksw blue" data-c="blue" aria-label="Blue"></button>
+          <button class="ksw dark" data-c="dark" aria-label="Black"></button>
+          <button class="ksw gold" data-c="gold" aria-label="Gold"></button>
+        </div>
+
+        <div class="ktoggles">
+          <div class="ktog" id="crdCur">
+            <button class="on" data-v="naira">₦ Naira</button>
+            <button data-v="dollar">$ Dollar</button>
+          </div>
+          <div class="ktog" id="crdForm">
+            <button class="on" data-v="virtual">Virtual</button>
+            <button data-v="physical">Physical</button>
+          </div>
+        </div>
+
+        <button class="kflip" id="crdFlip"><i class="fa-solid fa-rotate"></i> Flip card</button>
+        <button class="kcta" id="crdOrder">Get This Card — Free</button>
+        <div class="kfee" id="crdFee">Virtual card issued <b>instantly</b> · ₦0 to create</div>
+      </div>
+
+      <div class="kchip-f kcf-1"><i class="fa-solid fa-bolt" style="color:var(--red)"></i><div><b>Instant</b><small>Virtual card</small></div></div>
+      <div class="kchip-f kcf-2"><i class="fa-solid fa-snowflake" style="color:#fff"></i><div><b>Freeze/unfreeze</b><small>In one tap</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section class="kstats">
+  <div class="kstats-in">
+    <div class="kstat pop"><i class="fa-solid fa-bolt"></i><b><span data-count="30">0</span>s</b><span>Virtual card issued</span></div>
+    <div class="kstat pop d1"><i class="fa-solid fa-globe"></i><b><span data-count="200">0</span>+</b><span>Countries accepted</span></div>
+    <div class="kstat pop d2"><i class="fa-solid fa-truck-fast"></i><b><span data-count="48">0</span>hr</b><span>Physical card delivery</span></div>
+    <div class="kstat pop d3"><i class="fa-solid fa-naira-sign"></i><b>₦<span data-count="0">0</span></b><span>Card creation fee</span></div>
+  </div>
+</section>
+
+<!-- ══ CARD TYPES ══ -->
+<section class="ktypes" id="types">
+  <div class="kt-in">
+    <div class="k-head pop">
+      <div class="eyebrow red" style="justify-content:center">Choose your card</div>
+      <h2 class="display">Three cards.<br>Pick your fit.</h2>
+      <p>Whether you're paying for Netflix, shopping on Amazon or withdrawing cash at the ATM — there's a ComePay card for it.</p>
+    </div>
+    <div class="kt-grid">
+      <div class="ktc pop">
+        <div class="ktc-mini m-blue">
+          <div class="km-top"><div class="km-brand">Come<span style="opacity:.7">Pay</span></div><div class="km-chip"></div></div>
+          <div class="km-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;0192</div>
+          <div class="km-bot"><div class="km-val">VIRTUAL · NGN</div><div class="km-net">VISA</div></div>
+        </div>
+        <h3 class="display">Naira Virtual</h3>
+        <div class="ktc-sub">For everyday online spending</div>
+        <div class="ktc-price">₦0<small> to create</small></div>
+        <ul class="ktc-list">
+          <li><i class="fa-solid fa-check"></i>Issued instantly — no waiting</li>
+          <li><i class="fa-solid fa-check"></i>Pay on any Nigerian site or app</li>
+          <li><i class="fa-solid fa-check"></i>Create up to 5 cards for different uses</li>
+          <li><i class="fa-solid fa-check"></i>Freeze, unfreeze or delete any time</li>
+        </ul>
+        <button class="ktc-btn">Create Free Card</button>
+      </div>
+
+      <div class="ktc feat pop d1">
+        <div class="ktc-badge">Most popular</div>
+        <div class="ktc-mini m-dark">
+          <div class="km-top"><div class="km-brand">Come<span style="opacity:.7">Pay</span></div><div class="km-chip"></div></div>
+          <div class="km-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;4471</div>
+          <div class="km-bot"><div class="km-val">VIRTUAL · USD</div><div class="km-net">VISA</div></div>
+        </div>
+        <h3 class="display">Dollar Virtual</h3>
+        <div class="ktc-sub">For international subscriptions</div>
+        <div class="ktc-price">$3<small> to create</small></div>
+        <ul class="ktc-list">
+          <li><i class="fa-solid fa-check"></i>Works on Netflix, Spotify, AWS, Adobe</li>
+          <li><i class="fa-solid fa-check"></i>Fund from naira at interbank rates</li>
+          <li><i class="fa-solid fa-check"></i>No monthly maintenance fee</li>
+          <li><i class="fa-solid fa-check"></i>Accepted in 200+ countries</li>
+        </ul>
+        <button class="ktc-btn">Create Dollar Card</button>
+      </div>
+
+      <div class="ktc pop d2">
+        <div class="ktc-mini m-red">
+          <div class="km-top"><div class="km-brand">Come<span style="opacity:.7">Pay</span></div><div class="km-chip"></div></div>
+          <div class="km-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;7736</div>
+          <div class="km-bot"><div class="km-val">PHYSICAL · NGN</div><div class="km-net">VISA</div></div>
+        </div>
+        <h3 class="display">Physical Card</h3>
+        <div class="ktc-sub">For ATMs, POS and everyday life</div>
+        <div class="ktc-price">₦1,500<small> one-off</small></div>
+        <ul class="ktc-list">
+          <li><i class="fa-solid fa-check"></i>Delivered to your door in 48 hours</li>
+          <li><i class="fa-solid fa-check"></i>Withdraw at any ATM nationwide</li>
+          <li><i class="fa-solid fa-check"></i>Tap to pay on any POS terminal</li>
+          <li><i class="fa-solid fa-check"></i>Choose from four card colours</li>
+        </ul>
+        <button class="ktc-btn">Order Physical Card</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTROL ══ -->
+<section class="kctrl-sec">
+  <div class="kc-in">
+    <div class="kc-txt">
+      <div class="eyebrow on-dark">Total control</div>
+      <h2 class="display">Your card. Your rules.<br>Your one tap.</h2>
+      <p>Freeze it the second your wallet goes missing. Set a monthly cap so a forgotten subscription can't drain you. Block online payments while you sleep. It's all instant, and it's all yours.</p>
+      <ul class="kc-list">
+        <li><div class="kc-dot">✓</div>Freeze and unfreeze instantly — no phone calls</li>
+        <li><div class="kc-dot">✓</div>Set daily and monthly spending caps</li>
+        <li><div class="kc-dot">✓</div>Toggle online, ATM and international use separately</li>
+        <li><div class="kc-dot">✓</div>Instant alert on every single transaction</li>
+        <li><div class="kc-dot">✓</div>View your PIN securely in the app any time</li>
+      </ul>
+      <a href="#" class="btn-pill">Get Your Card</a>
+    </div>
+
+    <div class="kpanel">
+      <div class="kp-head">
+        <div class="kp-t">Card Controls</div>
+        <div class="kp-status" id="crdStatus">● Active</div>
+      </div>
+      <div class="kp-row">
+        <div class="kp-ic" style="background:rgba(125,211,252,.18);color:#7dd3fc"><i class="fa-solid fa-snowflake"></i></div>
+        <div><div class="kp-n">Freeze card</div><div class="kp-d">Block all transactions</div></div>
+        <div class="ksw-t" data-k="freeze"></div>
+      </div>
+      <div class="kp-row">
+        <div class="kp-ic" style="background:rgba(74,222,128,.16);color:#4ade80"><i class="fa-solid fa-globe"></i></div>
+        <div><div class="kp-n">Online payments</div><div class="kp-d">Web &amp; app purchases</div></div>
+        <div class="ksw-t on" data-k="online"></div>
+      </div>
+      <div class="kp-row">
+        <div class="kp-ic" style="background:rgba(217,119,6,.18);color:#fbbf24"><i class="fa-solid fa-money-bill"></i></div>
+        <div><div class="kp-n">ATM withdrawals</div><div class="kp-d">Cash at any machine</div></div>
+        <div class="ksw-t on" data-k="atm"></div>
+      </div>
+      <div class="kp-row">
+        <div class="kp-ic" style="background:rgba(124,58,237,.2);color:#a78bfa"><i class="fa-solid fa-plane"></i></div>
+        <div><div class="kp-n">International use</div><div class="kp-d">Spend outside Nigeria</div></div>
+        <div class="ksw-t" data-k="intl"></div>
+      </div>
+      <div class="kp-limit">
+        <div class="kpl-top"><span class="kpl-l">Monthly spend limit</span><span class="kpl-v">₦340,000 / ₦500,000</span></div>
+        <div class="kpl-track"><div class="kpl-fill" id="crdFill" style="--w:68%"></div></div>
+        <div class="kpl-s">68% used · resets in 11 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECURITY ══ -->
+<section class="ksec">
+  <div class="ks-in">
+    <div class="k-head pop">
+      <div class="eyebrow red" style="justify-content:center">Built-in protection</div>
+      <h2 class="display">Security you<br>never have to think about</h2>
+      <p>Every ComePay card ships with protection normally reserved for premium banking.</p>
+    </div>
+    <div class="ks-grid">
+      <div class="ksc r pop"><div class="ksc-ic" style="background:rgba(175,14,14,.09);color:var(--red)"><i class="fa-solid fa-snowflake"></i></div><h4>Instant Freeze</h4><p>Lost your card at a party? Freeze it in one tap before you've even left the venue. Unfreeze just as fast when it turns up.</p></div>
+      <div class="ksc b pop d1"><div class="ksc-ic" style="background:rgba(3,53,121,.09);color:var(--blue)"><i class="fa-solid fa-sliders"></i></div><h4>Spending Caps</h4><p>Set daily and monthly limits so a compromised card or runaway subscription can never drain your balance.</p></div>
+      <div class="ksc g pop d2"><div class="ksc-ic" style="background:rgba(5,150,105,.09);color:#059669"><i class="fa-solid fa-bell"></i></div><h4>Real-Time Alerts</h4><p>A push notification the instant your card is used — anywhere in the world, any amount, no delay.</p></div>
+      <div class="ksc o pop"><div class="ksc-ic" style="background:rgba(217,119,6,.11);color:#d97706"><i class="fa-solid fa-eye-slash"></i></div><h4>Hidden Card Details</h4><p>Your card number stays masked until you authenticate with fingerprint or Face ID. Nobody sees it over your shoulder.</p></div>
+      <div class="ksc p pop d1"><div class="ksc-ic" style="background:rgba(124,58,237,.09);color:#7c3aed"><i class="fa-solid fa-shield-halved"></i></div><h4>3D Secure</h4><p>Every online payment is verified with a one-time code sent to your phone, blocking fraudulent charges before they clear.</p></div>
+      <div class="ksc t pop d2"><div class="ksc-ic" style="background:rgba(8,145,178,.09);color:#0891b2"><i class="fa-solid fa-rotate-left"></i></div><h4>Fraud Refunds</h4><p>If an unauthorised charge slips through, report it in the app and we refund you while we investigate. You're never left short.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIMITS ══ -->
+<section class="klim">
+  <div class="kl-in">
+    <div class="k-head pop">
+      <div class="eyebrow red" style="justify-content:center">Fees &amp; limits</div>
+      <h2 class="display">No hidden charges</h2>
+      <p>Everything laid out plainly. What you see is what you pay.</p>
+    </div>
+    <div class="ktable pop">
+      <div class="kth">
+        <div class="ktc-cell">Card type</div><div class="ktc-cell">Creation</div>
+        <div class="ktc-cell">Monthly</div><div class="ktc-cell">Daily limit</div>
+      </div>
+      <div class="ktr"><div class="ktc-cell">Naira Virtual</div><div class="ktc-cell kfree">FREE</div><div class="ktc-cell kfree">FREE</div><div class="ktc-cell">₦1,000,000</div></div>
+      <div class="ktr"><div class="ktc-cell">Naira Physical</div><div class="ktc-cell">₦1,500</div><div class="ktc-cell kfree">FREE</div><div class="ktc-cell">₦2,000,000</div></div>
+      <div class="ktr"><div class="ktc-cell">Dollar Virtual</div><div class="ktc-cell">$2</div><div class="ktc-cell kfree">FREE</div><div class="ktc-cell">$5,000</div></div>
+      <div class="ktr"><div class="ktc-cell">ATM withdrawal</div><div class="ktc-cell">₦35 per use</div><div class="ktc-cell">—</div><div class="ktc-cell">₦150,000</div></div>
+      <div class="ktr"><div class="ktc-cell">POS payment</div><div class="ktc-cell kfree">FREE</div><div class="ktc-cell">—</div><div class="ktc-cell">₦1,000,000</div></div>
+      <div class="ktr"><div class="ktc-cell">Card replacement</div><div class="ktc-cell">₦1,500</div><div class="ktc-cell">—</div><div class="ktc-cell">—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="faq-in">
+    <div class="faq-head pop">
+      <div class="eyebrow red" style="justify-content:center">Questions</div>
+      <h2 class="display">Good to know</h2>
+    </div>
+    <div class="fq pop"><div class="fq-q">How fast do I get my card?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Virtual cards are created in about 30 seconds — you can start using the details immediately. Physical cards are printed and dispatched the same day, arriving within 48 hours in Lagos, Abuja and Port Harcourt, and 3–5 working days elsewhere in Nigeria.</p></div></div>
+    <div class="fq pop d1"><div class="fq-q">Does the dollar card work on Netflix and Spotify?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Yes. The ComePay dollar card is a full Visa card accepted on Netflix, Spotify, Apple, Google, Adobe, AWS, Steam, Amazon and any other international merchant that takes Visa — over 200 countries in total.</p></div></div>
+    <div class="fq pop d2"><div class="fq-q">Can I have more than one card?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>You can create up to 5 virtual cards plus one physical card on a personal account. Many people keep a separate virtual card for subscriptions so they can delete it instantly if a merchant starts overcharging.</p></div></div>
+    <div class="fq pop d3"><div class="fq-q">What happens if my card is stolen?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Open the app and tap Freeze — all transactions stop immediately, no phone call needed. Order a replacement from the same screen for ₦1,500. Any fraudulent charge made before you froze it is refunded while we investigate.</p></div></div>
+    <div class="fq pop d4"><div class="fq-q">How do I fund my dollar card?<span class="fq-ic"><i class="fa-solid fa-plus"></i></span></div><div class="fq-a"><p>Fund it directly from your naira wallet at live interbank exchange rates, or from your USD wallet if you already hold dollars. Conversion happens instantly with no markup, and you see the exact rate before confirming.</p></div></div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="kcta-sec">
+  <div class="orb orb-red" style="width:430px;height:430px;top:-140px;left:-70px;"></div>
+  <div class="orb orb-blue" style="width:320px;height:320px;bottom:-90px;right:-60px;"></div>
+  <div class="kcta-in pop">
+    <h2 class="display">Get a card that<br>keeps up with you.</h2>
+    <p>Join 500,000+ Nigerians spending smarter. Virtual card in 30 seconds, physical card at your door in 48 hours.</p>
+    <div class="kcta-btns">
+      <a href="#" class="btn-pill">Create Free Account</a>
+      <a href="#" class="btn-out">Talk to Support</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="foot-slide" id="foot" style="overflow:hidden">
+  <div class="orb orb-red" style="width:360px;height:360px;top:-140px;right:-60px;opacity:.5;"></div>
+  <div class="f-wrap">
+    <div class="f-social">
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <div class="f-main">
+
+      <div class="f-cta">
+        <div class="f-logo"><img src="./img/logo.png" alt="ComePay"></div>
+        <h3 class="display">Ready to take<br>control of your<br>financial future</h3>
+        <p class="f-blurb">Nigeria's most trusted digital finance platform. Move money, save smart, invest boldly — all on one app.</p>
+        <div class="f-stores">
+          <a href="https://apps.apple.com/us/app/comepay-transfer-and-bills/id6755052091" class="store-btn">
+            <img src="./img/apple.png" alt="App Store" loading="lazy" decoding="async">
+            <span><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.comepay.business" class="store-btn">
+            <img src="./img/play.png" alt="Google Play" loading="lazy" decoding="async">
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="f-col">
+        <h5>Personal</h5>
+        <ul>
+          <li><a href="./transfer.html">Transfer</a></li>
+          <li><a href="./utility-bills.html">Utility Bills</a></li>
+          <li><a href="./cable-tv.html">Cable TV</a></li>
+          <li><a href="./betting.html">Betting</a></li>
+          <li><a href="./airtime-data.html">Airtime &amp; Data</a></li>
+          <li><a href="./cards.html">Cards</a></li>
+          <li><a href="./refer-earn.html">Refer &amp; Earn</a></li>
+          <li><a href="./education.html">Education</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Business</h5>
+        <ul>
+          <li><a href="./pos-terminal.html">POS Terminal</a></li>
+          <li><a href="./payroll.html">Payroll</a></li>
+          <li><a href="#">E-Shop</a></li>
+          <li><a href="#">Payment Links</a></li>
+          <li><a href="#">Invoice</a></li>
+          <li><a href="./giftcards.html">Giftcards</a></li>
+          <li><a href="./e-sim.html">E-SIM</a></li>
+          <li><a href="./multicurrency.html">Multi Currency</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="./contact-us.html">Contact Us</a></li>
+          <li><a href="./contact-us.html">Help Center</a></li>
+          <li><a href="https://blog.comepayapp.com">Blog</a></li>
+          <li><a href="./legal.html">Legal &amp; Policies</a></li>
+          <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="./terms-of-service.html">Terms of Service</a></li>
+          <li><a href="./agency-agreement.html">Agency &amp; Merchant Agreement</a></li>
+          <li><a href="./remittance-terms.html">Remittance Terms</a></li>
+          <li><a href="./cardholder-agreement.html">Cardholder Agreement</a></li>
+          <li><a href="./aml-kyc-policy.html">AML &amp; KYC Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col f-addr">
+        <h5>Company Offices</h5>
+        <address>
+          
+          <div class="fa-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              
+              <b>Nigeria Office</b>
+              226 Awolowo Road Ikoyi<br>
+              Lagos State, Nigeria
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <b>Canada Office</b>
+              1200 Bay Street, Unit 1201, <br>
+              Toronto, Ontario, M5R2A5, Canada.
+              
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <b>Call us</b>
+              <a href="tel:+2348100817985">+234 810 081 7985</a>
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <b>Email</b>
+              <a href="mailto:customercare@comepayapp.com">customercare@comepayapp.com</a>
+            </div>
+          </div>
+          <div class="fa-row">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <b>Open</b>
+              Mon – Fri, 8am – 6pm<br>
+              <span class="fa-note">Live chat 24/7</span>
+            </div>
+          </div>
+        </address>
+        
+      </div>
+
+    </div>
+    <div class="f-bot">
+      <span style="color: #fff;">© 2026 ComePay Technologies Ltd. RC: 7885651.</span>
+      <p class="f-note" style="color: #fff;">ComePay is a financial technology company, not a bank. Banking services, deposit accounts, and card issuing are provided by our Central Bank of Nigeria (CBN)-licensed partner banks and regulated financial institutions.
+        Cometstar Technologies Limited is subsidiary of Cometstar Group working alongside our sister company, Cometstar Manufacturing Limited. <br> <br>
+        Cometstar Technologies Limited is registered as a Money Service Business (MSB) with the Financial Transactions and Reports Analysis Centre of Canada (FINTRAC) under registration number 1001018721 to provide foreign exchange and money transfer services with its address located 
+        International money transfers and currency exchange services are conducted in compliance with applicable cross-border regulatory frameworks. Virtual cards are issued in partnership with PCI-DSS compliant infrastructure providers. Smart POS terminal operations and payment switching are facilitated through CBN-licensed merchant acquiring banks and switching partners. <br> <br>
+        Registered Canadian Business Address : 1200 Bay Street, Unit 1201, Toronto, Ontario, M5R2A5, Canada. <br>
+        Registered Nigerian Business Address : 226 Awolowo Road, Ikoyi, Lagos State,
+      </p>
+
+      <!-- ADDRESS : 1200 BAY STREET, UNIT 1201, TORONTO, ONTARIO, M5R2A5, CANADA-->
+      <div class="f-bot-links">
+        <a href="./about.html">About Us</a>
+        <a href="https://blog.comepayapp.com/">Blog</a>
+        <a href="#">Careers</a>
+        <a href="./terms-of-service.html">Terms of Service</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+
+
+/* ── NAV shadow on scroll ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10));
+
+/* ── MEGA DROPDOWNS ── */
+const megaItems = document.querySelectorAll('.nav-links > li[data-menu]');
+let openMenu = null, closeTimer = null;
+
+function closeAll(){
+  document.querySelectorAll('.mega').forEach(m => m.classList.remove('show'));
+  megaItems.forEach(li => li.classList.remove('open'));
+  openMenu = null;
+}
+
+function openMega(id){
+  clearTimeout(closeTimer);
+  if(openMenu === id) return;
+  const panel = document.getElementById('mega-' + id);
+  const li = document.querySelector(`.nav-links > li[data-menu="${id}"]`);
+  if(!panel || !li) return;
+  document.querySelectorAll('.mega').forEach(m => m.classList.remove('show'));
+  megaItems.forEach(x => x.classList.remove('open'));
+  li.classList.add('open');
+  panel.classList.add('show');
+  openMenu = id;
+}
+
+function scheduleClose(){
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(closeAll, 320);
+}
+
+/* Single document-level hover tracker — immune to gaps between
+   the nav item and the panel, which is what caused the flicker-close. */
+document.addEventListener('mouseover', e => {
+  const trigger = e.target.closest('.nav-links > li[data-menu]');
+  const panel   = e.target.closest('.mega');
+  const inNav   = e.target.closest('nav');
+
+  if(trigger){                      // hovering a dropdown trigger
+    openMega(trigger.dataset.menu);
+    return;
+  }
+  if(panel){                        // hovering inside an open panel — hold it
+    clearTimeout(closeTimer);
+    return;
+  }
+  if(inNav){                        // hovering elsewhere in the navbar
+    if(openMenu) scheduleClose();
+    return;
+  }
+  if(openMenu) scheduleClose();     // left the whole area
+});
+
+/* Click to toggle (useful on touch/hybrid devices) */
+megaItems.forEach(li => {
+  li.querySelector('a').addEventListener('click', e => {
+    e.preventDefault();
+    if(openMenu === li.dataset.menu) closeAll();
+    else openMega(li.dataset.menu);
+  });
+});
+
+/* Outside click + Escape */
+document.addEventListener('click', e => {
+  if(!e.target.closest('.nav-links') && !e.target.closest('.mega')) closeAll();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+
+/* ── BURGER + MOBILE ACCORDION ── */
+const bg=document.getElementById('burger'),mb=document.getElementById('mob');
+bg.addEventListener('click',()=>{
+  bg.classList.toggle('on');mb.classList.toggle('open');
+  document.body.style.overflow=mb.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('.mob-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const g=h.parentElement, wasOpen=g.classList.contains('open');
+    document.querySelectorAll('.mob-group').forEach(x=>x.classList.remove('open'));
+    if(!wasOpen) g.classList.add('open');
+  });
+});
+mb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  bg.classList.remove('on');mb.classList.remove('open');document.body.style.overflow='';
+}));
+
+
+/* ── SCROLL POP REVEAL ── */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.pop,.pop-l,.pop-r').forEach(el=>io.observe(el));
+
+/* ── FOOTER SLIDE UP ── */
+const fio=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); fio.unobserve(e.target); } });
+},{threshold:.05});
+fio.observe(document.getElementById('foot'));
+
+
+/* ── COUNTERS ── */
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, target=parseFloat(el.dataset.count);
+    let t0=null;
+    const run=ts=>{
+      if(!t0)t0=ts;
+      const p=Math.min((ts-t0)/1600,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target);
+      if(p<1)requestAnimationFrame(run);
+    };
+    requestAnimationFrame(run);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* fail-safe */
+setTimeout(()=>document.body.classList.add('hero-ready'),2200);
+
+/* ── 3D CARD BUILDER ── */
+const crdShell=document.getElementById('crdShell');
+const crdFront=document.getElementById('crdFront');
+const crdBack=document.getElementById('crdBack');
+let crdColour='red', crdCurrency='naira', crdForm='virtual', crdFlipped=false;
+
+const CRDNUM={naira:'5399 &nbsp;4821 &nbsp;7736 &nbsp;0192',dollar:'4716 &nbsp;3390 &nbsp;5528 &nbsp;4471'};
+
+function crdPaint(){
+  ['red','blue','dark','gold'].forEach(c=>{
+    crdFront.classList.remove(c); crdBack.classList.remove(c);
+  });
+  crdFront.classList.add(crdColour); crdBack.classList.add(crdColour);
+  document.getElementById('crdType').textContent =
+    (crdCurrency==='naira'?'Naira':'Dollar')+' · '+(crdForm==='virtual'?'Virtual':'Physical');
+  document.getElementById('crdNum').innerHTML = CRDNUM[crdCurrency];
+  const fee=document.getElementById('crdFee'), btn=document.getElementById('crdOrder');
+  if(crdForm==='virtual'){
+    if(crdCurrency==='naira'){
+      fee.innerHTML='Virtual card issued <b>instantly</b> · ₦0 to create';
+      btn.textContent='Get This Card — Free';
+    }else{
+      fee.innerHTML='Dollar virtual card · <b>$2</b> one-off, no monthly fee';
+      btn.textContent='Get This Card — $2';
+    }
+  }else{
+    fee.innerHTML='Delivered to your door in <b>48 hours</b> · ₦1,500 one-off';
+    btn.textContent='Order This Card — ₦1,500';
+  }
+}
+
+/* colour swatches */
+document.querySelectorAll('.ksw').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.ksw').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); crdColour=b.dataset.c; crdPaint();
+  });
+});
+/* currency + form toggles */
+document.querySelectorAll('#crdCur button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#crdCur button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); crdCurrency=b.dataset.v; crdPaint();
+  });
+});
+document.querySelectorAll('#crdForm button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#crdForm button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); crdForm=b.dataset.v; crdPaint();
+  });
+});
+/* flip */
+const crdFlipBtn=document.getElementById('crdFlip');
+function crdDoFlip(){
+  crdFlipped=!crdFlipped;
+  crdShell.classList.toggle('flip',crdFlipped);
+  crdFlipBtn.innerHTML = crdFlipped
+    ? '<i class="fa-solid fa-rotate-left"></i> Show front'
+    : '<i class="fa-solid fa-rotate"></i> Flip card';
+}
+if(crdFlipBtn) crdFlipBtn.addEventListener('click',crdDoFlip);
+if(crdShell) crdShell.addEventListener('click',crdDoFlip);
+/* settle into float after the drop animation */
+setTimeout(()=>{ if(crdShell&&!crdFlipped) crdShell.classList.add('settled'); },2150);
+/* order */
+const crdOrderBtn=document.getElementById('crdOrder');
+if(crdOrderBtn){
+  crdOrderBtn.addEventListener('click',()=>{
+    const original=crdOrderBtn.textContent;
+    crdOrderBtn.classList.add('load');
+    crdOrderBtn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Creating card…';
+    setTimeout(()=>{
+      crdOrderBtn.classList.remove('load'); crdOrderBtn.classList.add('ok');
+      crdOrderBtn.innerHTML = crdForm==='virtual'
+        ? '<i class="fa-solid fa-check"></i> Card created!'
+        : '<i class="fa-solid fa-check"></i> Order placed!';
+      setTimeout(()=>{crdOrderBtn.classList.remove('ok');crdPaint();},2600);
+    },1500);
+  });
+}
+crdPaint();
+
+/* ── CONTROL PANEL SWITCHES ── */
+document.querySelectorAll('.ksw-t').forEach(sw=>{
+  sw.addEventListener('click',()=>{
+    sw.classList.toggle('on');
+    if(sw.dataset.k==='freeze'){
+      const frozen=sw.classList.contains('on');
+      const badge=document.getElementById('crdStatus');
+      badge.textContent = frozen ? '❄ Frozen' : '● Active';
+      badge.classList.toggle('frozen',frozen);
+      document.querySelectorAll('.ksw-t').forEach(o=>{
+        if(o.dataset.k!=='freeze'){
+          o.style.opacity = frozen ? '.35' : '1';
+          o.style.pointerEvents = frozen ? 'none' : 'auto';
+        }
+      });
+    }
+  });
+});
+
+/* ── LIMIT BAR ON SCROLL ── */
+const crdFillEl=document.getElementById('crdFill');
+if(crdFillEl){
+  const crdFo=new IntersectionObserver(es=>{es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    setTimeout(()=>{crdFillEl.style.width='68%';},250);
+    crdFo.unobserve(e.target);
+  });},{threshold:.4});
+  crdFo.observe(crdFillEl);
+}
+
+/* ── CARD TYPE CARDS -> BUILDER ── */
+document.querySelectorAll('.ktc-btn').forEach((b,i)=>{
+  b.addEventListener('click',()=>{
+    const setup=[['naira','virtual','blue'],['dollar','virtual','dark'],['naira','physical','red']][i];
+    if(setup){
+      document.querySelector('#crdCur button[data-v="'+setup[0]+'"]').click();
+      document.querySelector('#crdForm button[data-v="'+setup[1]+'"]').click();
+      document.querySelector('.ksw[data-c="'+setup[2]+'"]').click();
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ── FAQ ── */
+document.querySelectorAll('.fq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement, was=item.classList.contains('open');
+    document.querySelectorAll('.fq').forEach(f=>f.classList.remove('open'));
+    if(!was) item.classList.add('open');
+  });
+});
+
+/* ── TILT ── */
+document.querySelectorAll('.kstat,.ksc,.ktc').forEach(cd=>{
+  cd.addEventListener('mousemove',ev=>{
+    const rc=cd.getBoundingClientRect();
+    const ax=((ev.clientY-rc.top)/rc.height-.5)*7, ay=(.5-(ev.clientX-rc.left)/rc.width)*7;
+    cd.style.transform=`perspective(900px) rotateX(${ax}deg) rotateY(${ay}deg) translateY(-6px)`;
+  });
+  cd.addEventListener('mouseleave',()=>cd.style.transform='');
+});
+
+</script>
+</body>
+</html>
